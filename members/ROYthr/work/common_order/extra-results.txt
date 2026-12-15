@@ -1,0 +1,7 @@
+7-cycle block DP agrees with all 5040 permutations
+t,n,A,B,designated,paired filler,max(P_j-j): 12 423 254 168 240 0 72
+t,n,A,B,designated,paired filler,max(P_j-j): 13 458 275 182 260 198 78
+t,n,A,B,designated,paired filler,max(P_j-j): 17 598 359 238 340 258 102
+t,n,A,B,designated,paired filler,max(P_j-j): 24 843 506 336 480 0 144
+t,n,A,B,designated,paired filler,max(P_j-j): 35 1228 737 490 700 528 210
+t,n,A,B,designated,paired filler,max(P_j-j): 51 1788 1073 714 1020 768 306
