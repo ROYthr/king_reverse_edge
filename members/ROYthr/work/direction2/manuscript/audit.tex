@@ -1,0 +1,53 @@
+\topic{审计口径与适用范围}
+正文共有 48 条编号结论。28 条标为【纯数学自洽】，5 条标为【依赖旧稿接口】，14 条标为【计算机辅助证明】，1 条标为【有限实验现象】。标记描述结论的证明来源。复核记录另列，区分本次实际运行的验证、从原包读取的结果和由正文完成的论证。引用多种证据的结论还须沿依赖链向前查，例如 I.13 同时用到旧引理和有限代入，III.10 对小参数的排除也使用了模块一的证书。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.25\dimexpr\linewidth-6\tabcolsep\relax}L{0.37\dimexpr\linewidth-6\tabcolsep\relax}L{0.38\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 审计项 & \color{white}\bfseries 统一采用的前提 & \color{white}\bfseries 容易导致错误的用法\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 审计项 & \color{white}\bfseries 统一采用的前提 & \color{white}\bfseries 容易导致错误的用法\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+一天的顺序 & 兑现由罪犯在晨间决定。未兑现，国王按规则行动，然后检查出路。 & 把行动后的新图报价给当天的罪犯，或免除判定日在原规则下的合法翻边。\\
+\rowcolor{mist} 跳过与投影 & 原 A、B 均必翻。$S$ 可跳过并重翻。投影到子图时，图外翻边对内部等效于跳过。 & 直接用不许跳过的子图下界。普通 B 无报价，也不能用 $S$ 较大来判败。严格原价的同局面下界可以用 $S$。\\
+重启与用边 & B 的状态保留禁用点对集。上界须核所有合法落点，约化收尾另核备用操作。 & 位置、预算相同就拼树。若禁用点对不同，需证明余树实际可用。\\
+\rowcolor{mist} 取最大值 & $t_B(G),t_A(G)$ 分别对同一初图的所有起点取最大值。$S,s_B$ 同理。 & 用指定点的一天差断言图级失败，或只验 $S$ 的最坏点就宣布图级成功。\\
+小阶与原题 & I.2 从 4 城起。I.6 须 $n\ge18,\ \beta\ge1$。I.4、I.13 在原题 $n\ge48$ 内，I.13 另要求 $3\mid n$。 & 以 $n\ge64$ 的调度结论处理原题的 48 至 63 城，或将 I.6 直接代入传递图。\\
+\rowcolor{mist} 强连通取等 & I.5 先要 $m\ge47,d\ge1$ 和指定的三块方向、段内传递。取等另要 $3\mid n,\ m\ge3a+5$。 & 仅凭强连通或删一点传递断言取等。\\
+三日调度 & II.2 的禁点满足连续三天互异。II.3、II.4、II.8 要求 $n\ge64$。II.4 要用同一最优序满足 (II.2)。 & 将抽象禁点紧例当作某图必经的走法。分别最优化各个 $F_j$ 也不产生共同调度。\\
+\rowcolor{mist} 多星计数 & III.5 用 $m\ge2,c\ge1$。邻集取自参考图，$U$ 取自实际图，预改统一扣 $E$。 & 互斥走法的返程下界直接相加，或把同一条已改的普通边重复记费。\\
+\end{longtable}\endgroup
+\topic{五处须回查的长证明}
+页数均从相应 PDF 的第一页起算。原件和版本对照收在源包的 \src{references/\allowbreak{}} 目录。下表区分可从本报告复核的推导与必须取回的旧稿输入。主文中保留的附录编号只用于定位原证明。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.12\dimexpr\linewidth-6\tabcolsep\relax}L{0.43\dimexpr\linewidth-6\tabcolsep\relax}L{0.45\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 编号 & \color{white}\bfseries 原件与位置 & \color{white}\bfseries 调用时检查什么\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 编号 & \color{white}\bfseries 原件与位置 & \color{white}\bfseries 调用时检查什么\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+I.12 & 《逆边匹配与近最优图》第 4–6 页，公共引理版第三卷第 1–3 页公共引理 1。 & 普通轮所移去的点之间，所有未动边组成无环图。仅凭每轮移去点数的估计推不出此性质。两条数值条件须同时成立。\\
+\rowcolor{mist} III.7 & 《兑现余量与多星心调度》第 2 页及第 3–5 页定理 1。 & 核共同返回点的方向、实际首段与剩余天数。例外日的合法操作和位置选择见本报告补证。\\
+III.9 & 基础篇第 23 章第 66–71 页，前置第 17、18、20、22 章及补篇第 7 章。 & 先核任务何时确定、普通边条件及最大度门槛，再核例外边总量。不能在看完一条路径后给它重新派工。\\
+\rowcolor{mist} III.10 & 基础篇第 27 章第 80–81 页及第 13–15 章。 & 一般反例与固定正比例超额的图列分别使用。弱极限的集中结论只在后者下调用。阶估计不提供逐阶的显式截断常数。\\
+III.11 & 十一城稿第 36–50 页附录 AC–AQ，基础篇第 2–6、10 章，补篇第 7 章。 & 按本章索引查归一化、早期选择、余量分支和误差恢复。正式底稿为 \src{schedule56.md} 第 957 行起。\\
+\end{longtable}\endgroup
+III.8 的离散化论证还可对照补篇第 4 章第 18–28 页。它的有限有理组合属于计算机辅助证明，不能只引用极限直觉。IV.1–4 已在本报告重证。I.13 的共发点分支按夜间移动计时，第三夜去胜者，第四晨已位于该胜者处。历史原件完整保留以供比对，采用的时序以此处为准。\par
+\topic{统一复核入口与覆盖范围}
+单附的《四个模块的独立复核索引》逐包列出文件、工作目录、命令、预期输出与失败判据。表中以基础、补篇、数据、十一、精确、锁边简称六个原包。完整包名与校验值见独立索引第 1.1 节。原包彼此独立。同名的 \src{eleven/\allowbreak{}} 目录和核验器须分开使用。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.17\dimexpr\linewidth-6\tabcolsep\relax}L{0.39\dimexpr\linewidth-6\tabcolsep\relax}L{0.44\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 包与编号 & \color{white}\bfseries 脚本或数据入口 & \color{white}\bfseries 验证量和逻辑边界\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 包与编号 & \color{white}\bfseries 脚本或数据入口 & \color{white}\bfseries 验证量和逻辑边界\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+基础　I.7 & \src{beta2.py}，分别处理小阶和压缩模式。 & 四、五、六城分别 22、56、121 个带标号输入。七城起 126 个模式，推广另用 I.7 的补点论证。\\
+\rowcolor{mist} 补篇　I.8–10 & 三、四边记录 \src{check3.log}、\src{check4.log} 及 \src{star/\allowbreak{}verify.py}。 & 1,363 和 21,837 个根。四边中 102 个转星心，5 个叶手解。星心 10 类短前缀共 72,044 状态。任意阶由模式化及尾部恢复保证。\\
+精确　I.13 & \src{initial/\allowbreak{}count.py} 代入已证明的整数限制。 & $K=2,3$ 各 4,032、10,592 次。正差 50 次和 1 次归并为 12 行，最后均由手证排除。\\
+\rowcolor{mist} 补篇　III.8 & \src{one/\allowbreak{}linear.py} 和 \src{leaves.json.gz}。 & 50 组检验，2,201 个有理证书叶。有限对象是线性不等式的分支，图列到分支的归约另证。\\
+基础、补篇、数据　IV.5 & 小阶枚举及 \src{goal/\allowbreak{}} 中十城四表。 & 四至九城 198,944 图、1,782,468 个标记点。十城 9,733,056 图。合计 9,932,000 张非同构图，来自原包记录。\\
+\rowcolor{mist} 十一　IV.5、7、8、10 & \src{check\_roots.py}、\src{ten/\allowbreak{}replay.py}、\src{ten/\allowbreak{}replay\_ten.py}。 & 31 个核的对应关系、策略与指定点复核。十一城的反证另有投影与下界证书。\\
+精确　IV.7、10–13 & \src{mech/\allowbreak{}replay\_switches.py}，\src{budget/\allowbreak{}} 三项重放和 \src{overlap/\allowbreak{}replay\_upper.py}。 & 22 组分支切换共 44 行，涉及 12 图。前缀、尾段和重叠图的策略逐分支复核。无穷扩张另靠 IV.11–12 的数学延拓。\\
+\rowcolor{mist} 锁边　IV.13、15–16 & \src{6967145/\allowbreak{}} 下的 \src{replay.py} 与 \src{6991680/\allowbreak{}} 下的 \src{replay\_upper.py}。 & 核换序路径、缺口、两树共用状态及收尾。排除某个首翻须另查该动作的下界证据。\\
+\end{longtable}\endgroup
+\minor{本轮核验实录}
+\src{verification/\allowbreak{}audit.py} 用图号、图键、指定点和预算四项对齐各表。对账涉及 31 张十城图、310 个原起点，宽松最坏点共 156 个。只有 6991680 的最坏点唯一，为 4。补篇和数据包的清单分别核过 61 项和 4 项，另查了共用表的字节一致性。完整日志在 \src{verification/\allowbreak{}run.txt}，逐图对应见 \src{verification/\allowbreak{}roots.csv}。\par
+本轮实际重放 11 个已有验证入口。重叠部分只读已有的 24 图上界证书，其中含归档的十五城上界。没有重开超时的下界搜索，没有从头重建小阶全表，也没有重跑全部 C++ 核验。日志末尾的通过标志只覆盖该次调用所请求的项目。\par
+\minor{两组 930 项与 31 个未决起点}
+按十城核和增加零、一、两个尾点计，共有 $31(10+11+12)=1{,}023$ 个图与起点对。旧点平移记录 $310\cdot3=930$ 项。严格原价已证等于宽松值的也有 930 项，其中只有 $279\cdot3=837$ 项同属前一集合，其余 93 项是新增的尾点。\par
+另有 62 个指定点已证原价超支。余下 31 个双尾指定点的严格原价与单环修正的精确值仍未确定。全部 1,023 项均有 $t_B\le s_B^{\mathrm{ext}}\le s_B^\triangle\le S$。对 93 个图实例分别取最大值后，均有 $s_B=S$。双尾指定点的缺口不影响这些结论。正文两张 31 行的表已分别按原始记录逐行核对。\par
+\callout[cream]{\strong{复用时的判定顺序}\quad 先固定规则、指定点或整图、剩余天数和禁用边。再查对应编号究竟给上界、下界还是等号。最后检查从有限核回到任意阶的手证。日志中的通过标志不能替代其中任何一步。}

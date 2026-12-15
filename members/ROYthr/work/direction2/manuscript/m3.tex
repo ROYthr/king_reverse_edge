@@ -1,0 +1,429 @@
+\topic{同一排列的代价与双星障碍}
+模块二有两个不同的最优化问题。$F_j$ 可以随 $j$ 重选集合和内部序，而 (II.2) 只能用一个排列。记\par
+\eqline{Q=\max_{0\le j\le n}(F_j-2j/3),\qquad W_*=\min_\pi\min\{W\in\mathbb Z_{\ge0}:\pi\text{ 满足 (II.2)}\}.}{}
+定理 II.5 给 $Q\le U+1$。下面先量出由 $Q$ 直接转向 $W_*$ 会丢多少，再证明同一族图上规则 A 的实际代价能支付这个损失。\par
+\result{III.1}{定理 III.1}{嵌套前缀与混合期限之间有线性差额}{纯数学自洽}
+取 $4k$ 个按从前向后连边的普通点，每四个一组，再加入两个特殊点 $x\to y$。两个特殊点都胜每组前三点，负于第四点，故 $n=4k+2$。下称每组前三点为甲类，第四点为乙类。\par
+对 $k\ge4$，有\par
+\eqline{\frac{7k}{5}-\frac{\sqrt{36k+12}}{5}-\frac{7}{5}\le W_*\le\left\lfloor\frac{7k+2}{5}\right\rfloor.}{}
+并有 $Q\le10k/9+2$，因而 $W_*-Q=\Theta(n)$。这只是否定了由逐前缀最小值无损合并成一个排列的推理。由本例不能推出 $W_*-U$ 的正下界。\par
+\minor{可嵌套的廉价集合}
+令 $b=\lfloor k/3\rfloor$。按前 $4b$ 个普通点、$x,y$、其余普通点的次序逐个加入，得集合链 $J_j$。为计算 $F(J_j)$ 的上界，在每个集合内部将已入选的特殊点排到最前，普通点仍按原次序排列。所有内部顺序均可取自同一总序 $x,y,$ 全部普通点在各集合上的限制。该总序的前缀集合与 $J_j$ 并不相同。\par
+\point 当 $j\le4b$，费用为 $2(j-\lfloor j/4\rfloor)\le3j/2+3/2$。\par
+\point 当 $j=4b+1$，$x$ 从乙类收到 $k$ 条逆边，$y$ 向已选甲类发出 $3b$ 条逆边，合计 $k+3b$。\par
+\point 当 $j\ge4b+2$，费用为 $2k$。\par
+分别扣去 $2j/3$ 和 $j$，利用 $0\le k-3b\le2$ 得\par
+\eqline{Q\le\max_j\{F(J_j)-2j/3\}\le10k/9+2,\qquad
+\max_j\{F(J_j)-j\}\le2k/3+2.}{}
+取任一排列。第一个特殊点为 $z$，其位置为 $i=r+s+1$，之前有 $r$ 个甲、$s$ 个乙。记 $I$ 为这些普通点和后方普通点之间的逆边数，$a=3s-r$。若 $s>0$，按原序最晚的已选乙至少有 $3s-r$ 个未选甲前驱，故 $I\ge a$，$s=0$ 时也成立。第一特殊点的 $H_z(i)\ge k+r-s$。只检查对角式时，$P_i-i\ge k+r-2s+I-1\ge k-1$。这项下界可达，排成 $x$、全部普通点、$y$，首位计 $k$ 条，其后每位新增至多一条。故对角式也不足以替代完整混合条件。\par
+\minor{两处前缀共同约束同一个特殊点}
+上界由下文的显式排列给出。这里先用较松的 $W_*\le 2k$，将两特殊点放在所有普通点前面即可。此时全部任务共 $2k$ 条，每点逆度至多 $k$，所以 (II.2) 成立。\par
+取一个使 $W=W_*$ 的排列。设第二个特殊点为 $w$，在第 $j=R+s'+2$ 位，前面有 $R$ 个甲、$s'$ 个乙。置 $A=3s'-R$。只数已选乙与未选甲之间的逆边，第 $h$ 个已选乙至少贡献 $(3h-R)_+$ 条。于是\par
+\eqline{(A_+)^2/6\le\sum_{h=1}^{s'}(3h-R)_+\le P_j\le W+j\le6k+2.}{}
+第一步把递增函数的右端点和同它的积分比较。因此 $A\le\sqrt{36k+12}$。又 $H_w(j)\ge k+R-s'$，从而\par
+\eqline{H_w(j)-2j/3\ge k-2s'/3-A/3-4/3\ge k/3-A/3-4/3.}{}
+把第一个特殊点的位置 $i=r+s+1$ 和第二个特殊点的位置 $j$ 同时代入 (II.2)。在 $P_i-H_w(i)$ 中，除去涉及 $w$ 的任务，仍至少有第一个特殊点与普通点的 $k+r-s$ 条和跨界的 $I$ 条。由此得\par
+\eqline{W\ge 4k/3+2s/3-2a/3+I-A/3-5/3,
+\qquad a=3s-r.}{}
+另由第一个特殊点的单点条件，$W\ge3k/2-s-a/2-1$。给这两式分别赋权 $3/5,2/5$，消去 $s$，得到\par
+\eqline{W\ge7k/5+3(I-a)/5-A/5-7/5.}{}
+利用 $I\ge a$ 即证。结合本节嵌套链，实际上 $W_*-Q\ge 13k/45-O(\sqrt k)$。由 $n=4k+2$，这是一项随点数线性增长的差额。\par
+\minor{达到首项的显式排列}
+取 $p=\lfloor k/10\rfloor$，把 $x$ 放在前 $p$ 个完整四元组之后，$y$ 放在全序末位。考虑两个条件\par
+\eqline{\tfrac32 H_v(j)-j\le W,\qquad P_i+H_v(j)-H_v(i)-(i+2j)/3\le W\quad(0\le i\le j\le n).}{}
+当 $k\ge4$ 时，此排列所需最小实数预算恰为\par
+\eqline{M=\max\{3k/2-p-1,\ (4k+2p-1)/3\}.}{}
+令 $t$ 为前 $j$ 位中的普通点数，写 $t=4q+c$，$0\le c\le3$，其中甲类数为 $f(t)=3q+c$。逆边仅有两类，因而\par
+\eqline{Y_j=H_y(j)=f(t),\quad X_j=H_x(j)=
+\begin{cases}f(t),&j\le4p,\\k+2p,&j\ge4p+1,\end{cases}
+\qquad P_j=X_j+Y_j.}{}
+在 $x$ 之前，$P_j-j\le2p+1$，从 $x$ 起，$P_j-j\le k+p-1$。因 $k-p\ge4$，统一上界为 $k+p-1$。普通点逆度至多二，故单点约束所需预算至多二，混合约束至多 $k+p+1\le(4k+2p-1)/3$。\par
+对特殊点，$3f(t)/2-t=(q+c)/2\le k/2+1$。从 $x$ 起的 $X_j$ 为常数，单点约束在 $j=4p+1$ 处给出 $3k/2-p-1$。混合约束用\par
+\eqline{f(t)-t/3=(5q+2c)/3,\qquad f(t)-2t/3=(q+c)/3.}{}
+\point 对 $v=x$，若 $i\ge4p+1$，只需 $P_i-i$ 的上界。若 $i\le4p$，则 $Y_i-i/3\le(5p+1)/3$，$X_j-2j/3\le\max\{(p+2)/3,k-(2p+2)/3\}=k-(2p+2)/3$。其和至多 $k+p-1/3$。\par
+\point 对 $v=y$，有 $X_i-i/3\le\max\{(5p+1)/3,k+(2p-1)/3\}=k+(2p-1)/3$，又 $Y_j-2j/3\le\max\{(p+2)/3,k/3\}=k/3$。其和在 $i=4p+1,j=4k$ 处达到 $(4k+2p-1)/3$。\par
+这也给出两项各自的取等位置，故 $M$ 为精确值。写 $k=10p+b$，$b=0,\ldots,9$，则 $\lceil M\rceil-14p$ 依次为\par
+\eqline{0,1,3,4,5,7,8,10,11,13.}{}
+所以 $W=\lceil M\rceil\le\lfloor(7k+2)/5\rfloor$。\par
+\topic{双星的返程下界与直接策略}
+\result{III.2}{定理 III.2}{每四点三甲一乙的双星族满足目标上界}{纯数学自洽}
+定理 III.1 的图在 $k\ge11$ 时有 $t_B-t_A\le\delta_{4k+2}$。分别证明 A 的返程下界与 B 的逐日策略。由于 $k=11$ 对应 $n=46$，结论还覆盖原题范围外一阶。\par
+\minor{四至九组时的合法收尾}
+在 $4\le k\le9$ 时，沿用定理 III.1 的显式排列，取 $W=\lceil M\rceil$。则 $t_B\le n+W+2$。\par
+上述排列相邻点之间全部为顺边。这里只取定理 II.4 证明中的静态分批和在线优先规则，不直接套用要求 $n\ge64$ 的结论。其中涉及最优序的唯一性质是相邻两点间没有逆边。对在第 $d$ 夜被沿用的未做任务，若终点原编号为 $j$，有 $d+1\le W+j+2$。下面单独保证所用排列在每个早晨都能提供合法操作，这一步无需最优性。\par
+出现所有未做任务都接触当前位置时，挑一个不含该点的四元组，把本组原来的乙类点向左交换一位，同时翻转被交换的相邻顺边。各组可做三次，乙类点始终与此前未交换过的一个甲类点交换。乙类点从来不是任务终点，甲类点只会右移，故未做任务的终点都不会比原编号更早。交换不影响其他点对次序，向左的边恰为未做任务。\par
+至少两条任务首次全挡以后，它们共用唯一中心，其后多条任务全挡只能仍在这个中心，两次之间至少做两条任务。因最大逆度为 $3k$，多条全挡至多 $\lfloor3k/2\rfloor$ 日。最后一条任务至多再挡两日。计划共有 $3k$ 次交换，当前所在组至多挡住三次。因 $3k\ge\lfloor3k/2\rfloor+2+3$，每次需要时总有合法交换。\par
+因此，在尚有任务的阶段及最后一次修正的次晨，若当天日期为 $d'$、现位置为 $h$，始终有 $d'-h\le W+2$。这是因为每次逆行后由上述日期界及终点不左移可得此式，其他夜晚位置严格增加。若任务已经清空，总任务数为 $4k+2p$，所以清空次晨若仍在进行，\par
+\eqline{h\ge4k+2p-W-1,\qquad h-1>4p+1,\qquad h\ge5.}{}
+后两式由 $p\le k/10$、$W\le(7k+2)/5$ 和 $k\ge4$ 直接得到。\par
+此后固定排列，只翻当前位置严格左侧的未用边。为保证每天还有一条，取第 $h-1$ 位的普通点 $v$。它前面的 $h-2$ 点中只须排除 $x$，以及可能曾与 $v$ 交换而现在位于它前面的一个乙类点。确实，甲类至多被一个乙类越过，乙类自己只向左移动。其余至少 $h-4\ge1$ 个普通前驱原来就在 $v$ 之前，与它的边为未交换过的初始顺边，清任务时从未使用。固定排列阶段先前各晨的位置都比 $h$ 小，身后翻边也从未碰过 $v$。任选其中一条翻转后，仍须严格向右走或当日被困。于是直至判定日有 $d'\le n+W+2$，证明上界。\par
+\minor{先换目标，再固定目标}
+仍取 $n=4k+2$ 的双星例。普通点按原序每四点一组，前三点为甲，末点为乙。两个特殊点均胜甲负乙。下面证明 $U=t_A-2n/3\ge(11k-35)/6$。\par
+\strong{先选择返程目标。} 固定规则 A 的最优策略，罪犯从 $x$ 起步。每次停在特殊点 $z$ 时，等当日操作结束，选与普通点之间累计翻边次数较少的特殊点 $w'$ 为目标，可选自身，平局任选。若有普通点 $u$ 满足 $z\to u$，且有至少两个普通点 $v$ 满足 $u\to v\to w'$，当晚走到 $u$。次日不能翻 $u$ 的关联边，至多破坏一条 $v\to w'$，故可走到仍能返程的 $v$。第三日不能翻 $v\to w'$，当晚抵达目标。\par
+保证天数有限，故上述返程终会失败。设首次失败在第 $t_0=3h_0+1$ 日。计至当日操作后，在 $z$ 和普通点之间翻了 $M$ 次，在另一特殊点和普通点之间翻了 $N$ 次，普通点之间翻了 $D_{\rm ord}$ 次，重复照计。则 $M+N+D_{\rm ord}\le t_0$，且 $M\le N+2$，因为三天前选中 $z$ 后只有两天可翻其关联边，首日则 $M=0$。\par
+记 $q=\min(M,N)$。按原序给甲类点从 $0$ 编号，第 $i$ 点原胜 $k-\lfloor i/3\rfloor$ 个乙类点。其中至多 $q$ 个已不能去目标。对仍可从 $z$ 直达的甲类点，至多保留一条这样的两步路。至多 $M$ 个甲类点不可直达，删去最早的 $M$ 个使下界最小。各甲类点所需普通边互异，故\par
+\eqline{D_{\rm ord}\ge\sum_{i=M}^{3k-1}(k-\lfloor i/3\rfloor-q-1)_+,\qquad N+D_{\rm ord}\ge(3k-5)/4.}{}
+后式由首项 $k-1\le M/3+N+D_{\rm ord}$ 和 $M\le N+2$ 得到，若 $M\ge3k$ 也成立。\par
+\strong{再固定返程目标。} 从第 $t_0$ 日当晚起只尝试按上法返回 $z$。设首次失败为第 $t=3h+1$ 日，允许 $t=t_0$。当日操作后，$z$ 的普通入邻集 $L$ 中有 $r$ 个甲、$s$ 个乙，其余普通点构成出邻集 $R$。令 $a=3s-r$，$\lambda=k+r-s$。已有 $\lambda$ 条 $z$ 与普通点之间的边反向，而新增的每轮仅两日可翻这些边。又每个 $R$ 中的甲至多胜 $L$ 中一个乙。按原序排好 $L$ 中的乙。每个这样的甲原来胜过的乙形成后缀，扣去末项后，余下的数目是它所需的翻边数下界。第 $j$ 个乙之前有至少 $(3j-r)_+$ 个仍在 $R$ 中的甲。故至少翻过 $B=\sum_{j=1}^{s-1}(3j-r)_+=\sum_{j\ge1}(a-3j)_+\ge2a-9$ 条普通边。因此\par
+\eqline{2(h-h_0)\ge\lambda-M,\quad t\ge 3\lambda/2+N+D_{\rm ord}-M/2,\quad t\ge\max(\lambda,M)+\max(B,D_{\rm ord})+N.}{}
+当晚可任选 $R$ 中一点，此后只在 $R$ 内行走，图外操作视作跳过。由定理 I.1 的自由起点下界， $t_A\ge t+\lceil2(4k-r-s)/3\rceil$。令 $J=t_0-M$。由 $t\ge t_0+3(\lambda-M)/2$ 和 $t\ge\lambda+B+N$，分别取权重 $2/3,1/3$，再扣除 $2n/3$，得\par
+\eqline{\begin{aligned}
+U&\ge 4k/3+(B-2a)/3+2J/3+(N-M)/3-4/3\\
+&\ge 4k/3+2J/3-5\ge(11k-35)/6.
+\end{aligned}}{}
+末步用了 $J\ge N+D_{\rm ord}\ge(3k-5)/4$。\par
+\strong{保留整数信息。} 当 $k=12$ 时还有 $J\ge9$。否则 $J=8$，$M\le N+2\le10$，故 $t_0=M+8\le18$。由 $t_0\equiv1\pmod3$ 得 $t_0\le16$，即 $M\le8$，与 $11\le M/3+N+D_{\rm ord}\le8/3+8$ 矛盾。$k=13$ 时由 $J\ge(3k-5)/4$ 取整也有 $J\ge9$。\par
+\minor{两类逆边的直接调度}
+把 $4k$ 个普通点按传递序排成 $k$ 个连续四元组，每组前三点称甲类，第四点称乙类。将全部甲类依次编号为 $A_1,\ldots,A_{3k}$，第 $i$ 组的乙类点记为 $B_i$。另有 $x\to y$，二者都胜全部甲类，负于全部乙类。记 $n=4k+2$。\par
+\strong{策略目标。} 当 $k\ge10$ 时，禁止重翻的规则 B 满足\par
+\eqline{t_B\le n+\left\lfloor\frac{7k+2}{5}\right\rfloor .}{}
+在 $k\equiv9\pmod {10}$ 时还可少一天。此处计入判定日，不用一般排列的调度损失。\par
+\minor{排列与任务}
+取 $p=\lfloor(k+4)/10\rfloor$，在前 $p$ 组后插入 $x$，在末位放 $y$。逆边分两类。\par
+\point $x$ 类共 $X=k+2p$ 条，依次为 $x\to A_j$（$j\le3p$）及 $B_i\to x$（$i>p$）。\par
+\point $y$ 类共 $3k$ 条，依次为 $y\to A_j$。\par
+这些边称为任务。每天早晨罪犯所在的点称为禁点，任务接触禁点时被挡。连续三晨的禁点互异，因为昨夜所走的边今晨不能翻动。若一条未做的任务为 $u\to v$，今天在 $v$ 就不能明天在 $u$。\par
+第一阶段做完全部 $x$ 类，第二阶段做完其余 $y$ 类。只有第二阶段才可能全挡，此时在四元组内把乙类向左移一位，同时翻转对应的相邻顺边。每组有三次这样的操作，甲类只会右移。每次交换均避开禁点，故当晨位置不变，向左的边始终恰为未做的任务。任务清空后固定排列，只翻严格身后的边。下文最后核实所有备用操作。\par
+记第 $d$ 夜沿未做任务逆行后的落点位置为 $h$，控制 $d+1-h$ 即可。其余夜晚位置严格增加，故日期减位置不增。首日此差至多为零，位置始终至多为 $n$。\par
+\minor{第一阶段的优先级}
+设已做两类任务各 $a,b$ 条。记\par
+\eqline{Z=a-2b,\qquad r=\begin{cases}1,&X\text{ 偶},\\2,&X\text{ 奇}.\end{cases}}{}
+若 $Z\ge r$ 且最早的未做 $y$ 类合法，便做它。否则做最早的合法 $x$ 类。若连一条合法 $x$ 类都没有，就做最早的合法 $y$ 类。\par
+先证明这个阶段有充足的 $y$ 类可选，并且每次做的都是这类最早的未做边。暂时假定还剩至少两条 $y$ 类，直到首次可能不成立为止。此时若禁 $y$，所有 $x$ 类都合法。若不禁 $y$，至少有一条 $y$ 类合法。故可先做计数。\par
+\strong{计数范围。} 第一阶段始终有 $Z\le r+2$。确实，从下方进入 $Z\ge r$ 时先达到 $r$。只要还在此范围，每做一条 $y$ 类就减二，连续做 $x$ 类至多两天，因为同一条最早的 $y$ 类不可能连续三天被挡。\par
+直到首次仅余一条 $x$ 类为止，另有\par
+\eqline{Z\ge r-4\ge-3.}{R1}
+称在 $Z<r$ 时因 $x$ 类全挡而做 $y$ 类为一次被迫选择。还剩至少两条 $x$ 类时，被迫选择当日必禁 $x$。普通的 $y$ 类选择做完后 $Z\ge r-2$。一次被迫选择前若 $Z\ge r-2$，选择后至少为 $r-4$，接下来两天只要仍有至少两条 $x$ 类且 $Z<r$，就一定做 $x$ 类。故下次被迫选择前又有 $Z\ge r-2$，归纳即得 (R1)。\par
+因此首次仅余一条 $x$ 类时 $b\le(X+2)/2$。此后若还不做最后一条，先至多两次 $y$ 类就令 $Z<r$，再至多两次该边受阻就必能做完。故第一阶段 $b\le(X+2)/2+4<3k-1$，确有足够的 $y$ 类，不会全挡。\par
+\minor{两阶段中的逆行日期}
+\strong{最后一条 $x$ 类一定指向 $x$。} 若前 $t$ 天过后仍有 $x\to A_j$ 未做，且尚未越过首次仅余一条 $x$ 类的时刻，则\par
+\eqline{(2t-3)/3\le a\le j-1+\lceil t/3\rceil .}{}
+左边用 (R1) 与 $a+b=t$。右边是因为每次做更晚的 $x$ 类必禁 $A_j$，禁 $x$ 时整类都不能做。因此 $t\le3j+2$，再代回得 $a\le2j\le6p<X-1$。这排除了仅余一条时它还在的可能。若第 $d$ 夜沿这条边逆行，取 $t=d-1$ 得\par
+\eqline{d+1-h\le2j+4\le6p+4.}{R2}
+既然仅余一条时必是 $B_i\to x$，则 $x$ 类全挡只能禁 $x$ 或某个乙类点，均不会挡住最早的 $y$ 类。因此第一阶段做的 $y$ 类严格按序。若此阶段第 $d$ 夜沿 $y\to A_j$ 逆行，前一天结束时 $a\le X-1,b\le j-1$，故\par
+\eqline{d+1-h\le X.}{R3}
+\strong{沿 $B_i\to x$ 逆行的最迟日期。} 设第 $d$ 夜沿这条边逆行。在此以前，每次被迫选择都必禁 $x$。唯一别的可能是仅余 $B_i\to x$ 时禁 $B_i$。但若在 $Z<r$ 时因此改做 $y$ 类，以后 $Z$ 仍低于 $r$，至迟两日内必做掉该边，期间也不能再禁 $B_i$，与第 $d$ 夜的逆行矛盾。\par
+所以直到第 $d$ 天之前，(R1) 的归纳仍成立，即使只剩一条 $x$ 类也成立。并且第 $d-1$ 天不能禁 $x$，因为 $x$ 走不到 $B_i$。因此在第 $d$ 天开始时有更强的 $Z\ge r-3$。事实上前一天若做 $x$ 类则 $Z$ 加一，若做 $y$ 类就不是被迫选择，结束后至少为 $r-2$。首日该界也成立。于是\par
+\eqline{d-1=(3a-Z)/2\le (3X-r)/2,\qquad d\le\lfloor3X/2\rfloor .}{}
+由于 $x$ 的位置为 $4p+1$，这给出\par
+\eqline{d+1-h\le\lfloor3k/2\rfloor-p.}{R4}
+\minor{第二阶段的余量}
+第一阶段结束时，置 $b_*=\lfloor X/2\rfloor$。由 $Z\le r+2$ 和 $Z\equiv X\pmod2$，实际有 $Z\le r+1$，故已做 $y$ 类至少 $b_*-1$ 条。若恰少一条，则最后一次做 $x$ 类前 $Z=r$，当天最早的 $y$ 类必被挡。无论当时禁的是 $y$ 还是那条边的终点，次晨都不可能禁 $y$。因此第二阶段首日一定做一条 $y$ 类且当夜不可能沿 $y$ 类逆行。故在第二阶段任何一次全挡或逆行之前，已有至少 $b_*$ 条 $y$ 类做完。\par
+第二阶段每日做最早的合法 $y$ 类，若全挡就交换。若最早的 $y\to A_j$ 因禁 $A_j$ 而被跳过，次日既不禁 $y$ 也不禁 $A_j$，立刻补做它。因此在禁 $y$ 的早晨，已做的 $y$ 类必为一个完整前缀。全挡若因最后一条边的终点被禁，则次日就会清空，并且再无逆行。\par
+设第二阶段第 $d$ 夜沿 $y\to A_j$ 逆行。在第 $d$ 天操作前已做 $y$ 类 $b$ 条，有 $b_*\le b\le j-1$，于是 $j>3p$。此前全部 $z$ 次全挡均禁 $y$，从每次全挡到下次全挡或者到第 $d$ 天之间至少做两条 $y$ 类，故\par
+\eqline{z\le\lfloor(b-b_*)/2\rfloor .}{}
+令 $m=j-1$，$\delta$ 为 $A_j$ 已右移的位数。由 $d-1=X+b+z$ 和 $h=j+\lfloor m/3\rfloor+1+\delta$ 得\par
+\eqline{d+1-h\le X+z-\lfloor m/3\rfloor-\delta
+\le X+q(m)-\delta,\qquad
+q(m)=\lfloor(m-b_*)/2\rfloor-\lfloor m/3\rfloor .}{}
+有 $q(m+6)=q(m)+1$。在 $0\le m\le3k-1$ 内最大值为 $q(3k-1)$，因为每个三项组在组末取最大，组末值逐组不减。若 $A_j$ 不在末两组，则 $q(m)\le q(3k-1)-1$。若在末两组，规定禁 $y$ 时的前六次交换先后把末两组的乙类都移至各自组首。于是 $z\ge6$ 时有 $\delta=1$，若 $z<6$ 则直接用 $X+z-\lfloor m/3\rfloor\le 2p+7$。综上，\par
+\eqline{d+1-h\le \max\left\{2p+7,\ 2p+\left\lfloor\frac{3k-1-\lfloor X/2\rfloor}{2}\right\rfloor\right\}.}{R5}
+\minor{整数核对与合法操作}
+设 $k=10u+c$，$0\le c\le9$，则 $p=u+\mathbf1_{c\ge6}$。式 (R4) 与 (R5) 第二项扣除 $14u$ 如下。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.05}{13.2}\selectfont\begin{longtable}{M{0.21\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}M{0.079\dimexpr\linewidth-22\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries $c$ & \color{white}\bfseries 0 & \color{white}\bfseries 1 & \color{white}\bfseries 2 & \color{white}\bfseries 3 & \color{white}\bfseries 4 & \color{white}\bfseries 5 & \color{white}\bfseries 6 & \color{white}\bfseries 7 & \color{white}\bfseries 8 & \color{white}\bfseries 9\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries $c$ & \color{white}\bfseries 0 & \color{white}\bfseries 1 & \color{white}\bfseries 2 & \color{white}\bfseries 3 & \color{white}\bfseries 4 & \color{white}\bfseries 5 & \color{white}\bfseries 6 & \color{white}\bfseries 7 & \color{white}\bfseries 8 & \color{white}\bfseries 9\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+(R4) & 0 & 1 & 3 & 4 & 6 & 7 & 8 & 9 & 11 & 12\\
+\rowcolor{mist} (R5) 第二项 & $-1$ & 1 & 2 & 3 & 4 & 6 & 8 & 10 & 11 & 12\\
+\end{longtable}\endgroup
+式 (R2)、(R3) 及 (R5) 第一项均不超过 (R4)，由 $p\le(k+4)/10,\ k\ge10$ 可直接核对。于是日期减位置不超过\par
+\eqline{W=\left\lfloor(7k+2)/5\right\rfloor-\mathbf1_{c=9}.}{}
+第二阶段全挡时，禁 $y$ 的两次全挡之间至少成功两次，另外至多一次全挡是禁最后一条的终点。因此总共至多 $\lceil3k/2\rceil+1$ 次全挡。每组可交换三次，避开禁点所在组也只损失至多三次候选，必有合法操作。\par
+清空后若游戏仍在继续，当前日期至少为 $4k+2p+1$，故位置 $h\ge4k+2p+1-W>4p+2$ 且 $h\ge5$。现第 $h-1$ 位是普通点。它前面的 $h-2$ 点只须排除 $x$ 和可能曾越过它的一个乙类点，其余至少 $h-4$ 个普通点与它的边都曾是顺边，既非任务也未交换。清空后先前操作都严格在当时位置的左侧，也碰不到现第 $h-1$ 位。任选其中一条翻转，此后仍只能向右或当日被困。这样连判定日都能合法翻边，定理得证。\par
+\minor{相减及边界}
+只需证 $U=t_A-2n/3>W$。由定理 III.2 的返程论证，若 $k\ge15$，则\par
+\eqline{U\ge (11k-35)/6>(7k+2)/5\ge W .}{}
+其余三项直接用 $U\ge4k/3+2J/3-5$ 和 $t_A$ 为整数。表中 $t_B$ 上界取自本节的直接策略。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.05}{13.2}\selectfont\begin{longtable}{M{0.1\dimexpr\linewidth-14\tabcolsep\relax}M{0.1\dimexpr\linewidth-14\tabcolsep\relax}M{0.16\dimexpr\linewidth-14\tabcolsep\relax}M{0.16\dimexpr\linewidth-14\tabcolsep\relax}M{0.1\dimexpr\linewidth-14\tabcolsep\relax}M{0.18\dimexpr\linewidth-14\tabcolsep\relax}M{0.2\dimexpr\linewidth-14\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries $k$ & \color{white}\bfseries $n$ & \color{white}\bfseries $J$ 下界 & \color{white}\bfseries $t_A$ 下界 & \color{white}\bfseries $W$ & \color{white}\bfseries $t_B$ 上界 & \color{white}\bfseries 差的上界\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries $k$ & \color{white}\bfseries $n$ & \color{white}\bfseries $J$ 下界 & \color{white}\bfseries $t_A$ 下界 & \color{white}\bfseries $W$ & \color{white}\bfseries $t_B$ 上界 & \color{white}\bfseries 差的上界\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+12 & 50 & 9 & 51 & 17 & 67 & 16\\
+\rowcolor{mist} 13 & 54 & 9 & 55 & 18 & 72 & 17\\
+14 & 58 & 10 & 59 & 20 & 78 & 19\\
+\end{longtable}\endgroup
+特别地，$k=12$ 时先得到 $U\ge17$，由于 $t_A\ge100/3+17$，取整后 $U\ge53/3>17$。因此全部情形都有 $t_B-t_A<n/3$，再取整即得结论。\par
+\strong{边界一阶。} 当 $k=11$ 时，$J\ge7$ 给 $t_A\ge45$。若等号成立，定理 III.2 的返程论证中各步均须取等。特别地 $t=\lambda+B+N$ 且 $B=2a-9\ge0$，故 $a\ge5$，普通出邻集 $R$ 非空。所有普通翻边都用在 $R$ 中甲和 $L$ 中乙之间，故 $R$ 仍传递。又 $45=t+2|R|/3$ 使 $3\mid |R|$。当晚去 $R$ 中的首点，次日可任选其余点，因而至少还需 $1+\lceil2(|R|-1)/3\rceil=2|R|/3+1$ 天，矛盾。故 $t_A\ge46$，配合 $t_B\le61$ 也足够。\par
+\topic{普通次序的扰动与改边}
+\result{III.3}{定理 III.3}{同一甲乙划分的两项返程界与充分条件}{纯数学自洽}
+两个特殊点 $x\to y$ 仍都胜甲负乙，普通点仍按传递序排列，甲乙可任意交错。前 $i$ 个普通点中甲乙数为 $a_i,b_i$，乙总数为 $b$。以下极值均含空前缀。设\par
+\eqline{\mu_c=\min_i\{a_i+c(b-b_i)\},\quad \phi_c(u)=\sum_{j\ge1}(u-cj)_+,\quad c\in\{1,2,3\}.}{}
+沿用双星返程的记号，有两个同时成立的下界\par
+\eqline{U\ge\mu_1-2b/3-4,\qquad U\ge(2\mu_3+\mu_1-2b)/3-6.}{}
+\strong{返程失败的费用。} 若出发点已失去 $r$ 个甲类出邻，目标点已失去 $e$ 个乙类入邻，三步返程失败就至少翻过 $\phi_c(\mu_c-r-ce)$ 条普通边。事实上，对按原序第 $\ell$ 个仍可直达的甲，在它之前截断，得 $a_i\le r+\ell-1$。记 $u=\mu_c-r-ce$。每当 $1\le\ell\le u-cj$，该甲原来胜过的乙中至少有 $j+1$ 个仍指向目标，故至少翻过其中 $j$ 条边。按 $j$ 分层求和即得结论。这里 $\mu_c$ 不超过甲总数，所用的甲均存在。\par
+首次失败取 $c=1$。出发点失去的甲不多于 $M$，目标点失去的乙不多于 $\min(M,N)\le N$，故 $D_{\rm ord}\ge \phi_1(\mu_1-M-N)$。由 $2\phi_1(u)\ge u-1$、$M\le N+2$ 得 $2J\ge2(N+D_{\rm ord})\ge\mu_1-3$。固定返程失败时令 $e=b-s$，$B=\phi_c(\mu_c-r-ce)$。代入定理 III.2 的返程论证的两式加权，得\par
+\eqline{U\ge (2r+6e-2b+B+2J)/3-2.}{}
+利用 $\phi_c(u)\ge2u-3c$，分别取 $c=1,3$ 即得两个下界。\par
+\strong{两类充分条件。} 记 $D_+=\max_i(a_i-b_i)$，$D_-=\max_i(b_i-a_i)$，$\delta=\max_i|a_i-3b_i|$。以下任一条件都保证 $t_B-t_A\le\lfloor(n-1)/3\rfloor$。\par
+\point 若 $b>3(D_++D_-+11)$，将两特殊点置于末尾。普通前缀有 $P_i=2a_i$，每个特殊点的 $H_v(i)=a_i$，更长的前缀截到普通点末尾即可。特殊点的单点约束至多需 $D_+$，混合约束扣去日期项后为 $(a_i-b_i+a_j-b_j)/2-(j-i)/6\le D_+$。普通点逆度至多二，故取 $W=D_++2$。由 $\mu_1=b-D_-$ 及第一下界得 $U>W+5$。\par
+\point 若 $b>3(\delta+11)$，将 $x$ 置首、$y$ 置末。令 $L=\max_i(a_i-2b_i)\le b+\delta<3b/2$。非空前缀含 $t$ 个普通点时，$H_x=b,H_y=a_t,P=b+a_t$。单点约束至多需 $\max(3b/2-1,L/2-1)$，普通点逆度至多一。混合约束对 $x$ 和普通点至多需 $b$，对 $y$ 至多需 $b+L/3-1$，因为下端非空时 $P_i-H_y(i)=b$，下端为空时仅需 $L/3$。故取 $W=\lfloor3b/2\rfloor$。由 $\mu_3\ge3b-\delta,\ \mu_1\ge b-\delta$ 及第二下界得 $U\ge11b/6-\delta-6>W+5$。\par
+两条件均蕴含 $n\ge64$。由定理 II.3，$t_B\le n+W+5<t_A+n/3$，取整即得结论。\par
+\result{III.4}{定理 III.4}{允许预改边的同质双星族}{纯数学自洽}
+仍按定理 III.3 取一张参考图，普通点的甲乙次序任意，乙共 $b$ 个。选取实数 $1\le\rho\le4$，记\par
+\eqline{d=\max_{0\le i\le n-2}|a_i-\rho b_i|.}{}
+在参考图中任意改变 $E$ 条边的方向得到 $G$，可涉及特殊点，也可在普通点之间。若\par
+\eqline{b\ge17d+23E+126,}{}
+则 $G$ 满足原题上界 $t_B-t_A\le\lfloor(n-1)/3\rfloor$。这里的 $d$ 是遍历全部普通前缀的偏差，单看甲乙总数不够。\par
+例如按任意顺序串联各含两个甲和一个乙的三点组，组内可任意排列。取 $\rho=2$，则 $d\le2$，只要组数 $b\ge160+23E$ 就满足定理。它包含了普通点之间本身就有环的图。\par
+\minor{用规则 A 估计改边代价}
+把 $E$ 条改边当作开局以前已经做过的操作，只用于下界记账。从累计接触普通点次数较少的特殊点起步。仍按定理 III.2 的返程论证选返程目标。首次失败时，$M,N,D_{\rm ord}$ 都计入预先改边，故 $M\le N+2$ 仍成立，且\par
+\eqline{J=t_0+E-M\ge N+D_{\rm ord}.}{}
+首次失败使用定理 III.3 的计数，取 $c=2$。出发点失去的甲不多于 $M$，目标失去的乙不多于 $\min(M,N)\le N$。因此\par
+\eqline{D_{\rm ord}\ge \phi_2(\mu_2-M-2N)\ge\mu_2-M-2N-2,\qquad 3J\ge\mu_2-4 .}{}
+固定返程首次失败时，记出发点失去 $r$ 个甲出邻、$e$ 个乙入邻。令 $\lambda=r+e$ 和 $B=\phi_3(\mu_3-r-3e)$，则\par
+\eqline{t+E\ge J-M/2+3\lambda/2,\qquad t+E\ge\lambda+B+N.}{}
+第一式因新增轮次每三天至多两次接触出发点，第二式只数互不相交的三类操作。当晚还可在 $n-2-r-b+e$ 个普通出邻中任选起点。按定理 III.2 的返程论证以 $2:1$ 合并，得\par
+\eqline{\begin{aligned}
+U&\ge(2r+6e-2b+B+2J)/3-2-E\\
+ &\ge(6\mu_3+2\mu_2-6b-53)/9-E .
+\end{aligned}}{}
+由 $\mu_c\ge\min(\rho,c)b-d$，定义\par
+\eqline{A(\rho)=\{6\min(\rho,3)+2\min(\rho,2)-6\}/9,}{}
+即得 $U\ge A(\rho)b-(8d+53)/9-E$。所有预先改边总计只扣 $E$ 天。\par
+\minor{三种排列的统一预算}
+要在参考图上满足(II.2)，以下证明实数预算 $C(\rho)b+d+2$ 足够。三段在公共端点任取其一。普通点相对次序始终不变。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.22\dimexpr\linewidth-8\tabcolsep\relax}L{0.31\dimexpr\linewidth-8\tabcolsep\relax}M{0.14\dimexpr\linewidth-8\tabcolsep\relax}L{0.33\dimexpr\linewidth-8\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 比例 & \color{white}\bfseries $x$ 的位置 & \color{white}\bfseries $y$ 的位置 & \color{white}\bfseries $C(\rho)$\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 比例 & \color{white}\bfseries $x$ 的位置 & \color{white}\bfseries $y$ 的位置 & \color{white}\bfseries $C(\rho)$\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+$1\le\rho\le2$ & 紧挨 $y$ 之前 & 末位 & $\rho-1$\\
+\rowcolor{mist} $2\le\rho\le3$ & 第 $\lceil b/3\rceil$ 个乙之后 & 末位 & $1+5(\rho-2)/9$\\
+$3\le\rho\le4$ & 首位 & 末位 & $\max\{3/2,(\rho+1)/3\}$\\
+\end{longtable}\endgroup
+第一段用定理 III.3 末置两点的计算和 $D_+\le(\rho-1)b+d$。第三段沿用 $x$ 首、$y$ 末的计算，改用 $L\le(\rho-2)b+d$，所需预算至多 $\max\{3b/2,L/2,b+L/3\}$。\par
+\minor{中段的混合条件}
+置 $p=\lceil b/3\rceil$。在 $x$ 前有 $r$ 个甲、$p$ 个乙，令 $X=b+r-p$。一个含 $t$ 个普通点的前缀，其 $y$ 逆度为 $a_t$，其 $x$ 逆度在未含 $x$ 时为 $a_t$，含 $x$ 时为 $X$。二者之和就是 $P$。以下均把日期项移到左边，按 $a_t\le\rho b_t+d$ 估计。\par
+单点条件中，普通点逆度至多二，所需预算至多二。$y$ 和入列前的 $x$ 至多需 $(\rho-2)b/2+d/2$。含 $x$ 时它自身至多需 $3b/2+(\rho-5)p/2+d/2-1\le(\rho+4)b/6+d/2$。\par
+对角条件 $P_i-i$ 至多为 $\max\{(\rho-1)p,b+(\rho-2)p\}+d\le C(\rho)b+d$。这里用 $b/3\le p\le5b/9$。普通点混合条件至多再加二。\par
+对 $x$，若下端已含 $x$，直接用对角条件。若未含，则 $H_y(i)-i/3\le(2\rho-1)p/3+2d/3$。上端未含 $x$ 时 $H_x(j)-2j/3\le(\rho-2)p/3+d/3$，已含时至多多 $b-p$。相加恰得上述对角上界。\par
+对 $y$，由 $x$ 入列前后两式，$H_x(i)-i/3\le b+2(\rho-2)p/3+2d/3$，且 $H_y(j)-2j/3\le(\rho-2)b/3+d/3$。相加至多为 $C(\rho)b+d+4/9$，用了 $p\le(b+2)/3$。于是三段均成立。\par
+\minor{回到实际初图}
+改一条边使单点左端至多增加 $3/2$，混合左端至多增加一，因为它数的是两个不交区间的边。故取 $W=\lceil C(\rho)b+d+2+3E/2\rceil$ 即可。三段分别比较均有 $A(\rho)-C(\rho)\ge1/9$。由定理 II.3 和 $n\ge64$，\par
+\eqline{U-W-5\ge (b-17d-45E/2-125)/9>0,\qquad t_B\le n+W+5 .}{}
+\topic{任意多个特殊点的返程下界}
+定理 III.2 的两点返程可以推广到任意多个特殊点。先在任意参考竞赛图中取特殊点集 $Z$，令 $m=|Z|\ge2$，其余普通点构成 $O$。两部分内部都不要求传递。用参考图定义\par
+\eqline{A_z=N^+(z)\cap O,\quad B_z=N^-(z)\cap O,\quad b_z=|B_z|.}{}
+允许预先改变任意 $E$ 条边得到实际初图 $G$。本节的 $U=t_A(G)-2n/3$ 仍取最坏起点。\par
+\minor{同时阻断所有三步路的费用}
+对任意有序对 $z,w\in Z$，包括 $z=w$，取 $X\subseteq A_z,\ Y\subseteq B_w$，可取空集或全集。令\par
+\eqline{\begin{aligned}
+P_{zw}(X,Y)&=\sum_{u\in A_z\setminus X}\bigl(|N^+(u)\cap(B_w\setminus Y)|-1\bigr)_+,\\
+\eta_c(z,w;\alpha)&=\min_{X,Y}\{|X|+c|Y|+\alpha P_{zw}(X,Y)\}.
+\end{aligned}}{}
+这里的出邻都在参考图中计算。设特殊点 $z$ 当日操作已结束，$X,Y$ 分别是已失去的原出邻和原入邻。若有一个仍可到达的 $u$ 能走到至少两个仍可回到 $w$ 的普通点，则可保证三步到 $w$。理由同定理 III.2 的返程论证。若失败，普通点间至少已做 $P_{zw}(X,Y)$ 次操作。每个被计入的原始有向边只按其尾点计算一次，即使 $A_z,B_w$ 重叠也成立。\par
+\result{III.5}{定理 III.5}{多目标返程与普通边去重}{纯数学自洽}
+任取实数 $c\ge1$，设\par
+\eqline{q=m-\frac43,\qquad \alpha=\frac{2c}{3m-4},\qquad
+L=\min_{z,w\in Z}\frac{\eta_c(z,w;\alpha)}c.}{}
+则\par
+\eqline{U\ \ge\ q(L-3/c)-1+\frac23\min_{z\in Z}\{\eta_3(z,z;1/2)-b_z\}
+       -\frac{2m}3-E.}{X1}
+\minor{为什么优先找已经失去较多入边的目标}
+累计记 $R_z,I_z$ 为 $z$ 与原 $A_z,B_z$ 之间的操作数，$M_z=R_z+I_z$，$D_{\rm ord}$ 为普通点间操作数。预改计入，重复照计。令 $H=L-3/c,\ \theta=\alpha/c\le1$。称 $M_z+\theta D_{\rm ord}<H$ 的点合格。合格集只会缩小。\par
+日零从合格点中选 $I_z$ 最大者出发。每到特殊点，等当天操作结束，仍从合格点中选 $I_w$ 最大者作返程目标。当前点 $z$ 是上次选出的，$w$ 上次也合格，彼时 $I_z\ge I_w$，故当时 $R_z+I_w+\theta D_{\rm ord}<H$。两次选择至多隔三次操作，每次至多使此和增加一。再用当前 $I_w+\theta D_{\rm ord}<H$，得\par
+\eqline{R_z+cI_w+\alpha D_{\rm ord} < H+3+(c-1)H=cL .}{}
+这排除了返程失败。若日零已无合格点，则从 $M_z$ 最小者出发。两种情形都在首次操作后无人合格的特殊点停下，转入固定目标阶段。有限期限保证这一天必定到来。\par
+\minor{第一阶段怎样扣除共同的普通边}
+记首次无人合格的特殊点操作日为 $t_0$，当前位置为 $z$。固定此时的 $D_{\rm ord}$，写\par
+\eqline{M=M_z,\quad J=t_0+E-M,\qquad h=H-\theta D_{\rm ord}.}{}
+每个特殊点均已操作至少 $h$ 次普通关联边，故 $J-D_{\rm ord}\ge(m-1)h$。若上次由合格集选出 $z$，则 $M+\theta D_{\rm ord}\le H+3$。于是\par
+\eqline{J-D_{\rm ord}/3-M/3\ge qh+2D_{\rm ord}/3-1=qH-1,\qquad q\theta=2/3 .}{}
+若日零无人合格，则 $t_0=1$。首日不能翻 $z$ 的关联边，其余点的计数不减，故 $M\le(J-D_{\rm ord})/(m-1)$。代入左端给出 $qh+2D_{\rm ord}/3=qH$ 的下界，仍然足够。\par
+\minor{第二阶段只尝试回到当前点}
+从第 $t_0$ 天操作后开始，反复尝试用上述三步法回到 $z$。设首次失败日为 $t$，允许 $t=t_0$。当日操作后，$z$ 已失去 $r$ 个原普通出邻和 $e$ 个原普通入邻。令对应的集合为 $X,Y$，记 $\lambda=r+e,\ P=P_{zz}(X,Y)$。有\par
+\eqline{t+E\ge J-M/2+3\lambda/2,\qquad
+t+E\ge J-D_{\rm ord}+\lambda+P .}{}
+第一式来自 $t-t_0\ge3(\lambda-M)/2$，因为每轮至多两日能动 $z$ 的边。第二式把首次停下时既不在普通点之间、也不接触 $z$ 与普通点之间的操作单列，共 $J-D_{\rm ord}$ 次。另计 $z$ 的普通关联边和全部普通边的下界。这里必须扣掉 $D_{\rm ord}$，否则前期翻过的普通边可能在 $P$ 中重复出现。\par
+\minor{在剩余普通出邻中重新选择起点}
+当晚可以在 $n-m-b_z-r+e$ 个普通出邻中任选起点，以后只走其中的点。集合为空时只取 $t_A\ge t$。否则应用自由起点下界。把上面两个时间估计按 $2:1$ 加权，得\par
+\eqline{\begin{aligned}
+U&\ge J-D_{\rm ord}/3-M/3+\tfrac23(r+3e+P/2-b_z)-2m/3-E\\
+ &\ge qH-1+\tfrac23\bigl(\eta_3(z,z;1/2)-b_z\bigr)-2m/3-E .
+\end{aligned}}{}
+这就证明了 (X1)。当 $E=0$ 时，第一天以前所有特殊点完全平局，故从任何指定的特殊点出发也有同一下界。一般预改下只主张存在一个这样的起点。\par
+\topic{异构多星的精确充分条件}
+\result{III.6}{定理 III.6}{不同甲乙划分、相同乙数与任意预改边}{纯数学自洽}
+取 $m\ge2$ 个特殊点，其余点为普通点。参考图中两个集合内部各自传递。每个特殊点 $z$ 自行把普通点划为甲类 $A_z$ 和乙类 $B_z$，分别为它胜过和输给的点。要求 $|B_z|=b\ge4$ 与 $z$ 无关。不同特殊点的乙类集合可以完全不同。\par
+取 $1\le\rho<5$。普通传递序的前 $i$ 点中，$z$ 的甲乙数为 $a_{z,i},b_{z,i}$，记\par
+\eqline{d=\max_{z,i}|a_{z,i}-\rho b_{z,i}|,\quad q=m-4/3,\quad
+A=m-2+2\min(\rho,3)/3 .}{}
+定义误差和调度系数\par
+\eqline{F=q\left(1+\frac{d+4}{\rho}\right)+\frac{3q^2}{4\rho}+1+\frac{2d+9+2m}{3},}{}
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.22\dimexpr\linewidth-6\tabcolsep\relax}L{0.28\dimexpr\linewidth-6\tabcolsep\relax}L{0.5\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 特殊点数 & \color{white}\bfseries 比例 & \color{white}\bfseries $C$\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 特殊点数 & \color{white}\bfseries 比例 & \color{white}\bfseries $C$\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+$m=2$ & $1\le\rho\le2$ & $\rho-1$\\
+\rowcolor{mist} $m=2$ & $2<\rho<3$ & $1+5(\rho-2)/9$\\
+$m=2$ & $3\le\rho<5$ & $\max\{3/2,(\rho+1)/3\}$\\
+\rowcolor{mist} $m\ge3$ & $1\le\rho\le2$ & $\max\{3/2,m+\rho-3\}$\\
+$m\ge3$ & $2<\rho<5$ & $m-1+(\rho-2)/3$\\
+\end{longtable}\endgroup
+任意预改 $E$ 条边，包含特殊点内部或普通点内部的边。若 $n\ge64$ 且\par
+\eqline{\boxed{\ (A-C)b>F+d+8+5E/2\ },}{Z1}
+则实际图满足 $t_B-t_A\le\lfloor(n-1)/3\rfloor$。表中始终有 $A>C$。当 $1\le\rho\le4$，差至少 $1/6$。当 $4<\rho<5$，差为 $(5-\rho)/3$。\par
+\minor{一个可直接代入的图族}
+普通点每四点一组。每个特殊点在每一组任意选一个乙，其余三个为甲。取 $\rho=3$，则 $d\le3$。当 $m\ge3$ 时 $A-C=2/3$，代入 $d=3$ 给 $F=m^2/4+10m/3+2$。因而只需\par
+\eqline{b>\frac{3m^2}{8}+5m+\frac{39}{2}+\frac{15E}{4}.}{}
+例如 $m=3,E=0$ 时 $38$ 组即够，$m=10,E=0$ 时 $108$ 组即够。特殊点数可以随组数按平方根量级增长。若希望特殊点内部任意定向，可取一个逆边数不超过 $\lfloor m(m-1)/4\rfloor$ 的内部序，把这些边计入 $E$。这个序的存在性由任一序及其反序取较优者可知。\par
+\minor{跨两个不同的特殊点}
+在普通序的同一前缀中有\par
+\eqline{a_{z,i}-\rho b_{w,i}
+=\frac{(a_{z,i}-\rho b_{z,i})+\rho(a_{w,i}-\rho b_{w,i})}{1+\rho}\ge-d .}{}
+取定理 III.5 的 $X,Y$，令 $r=|X|,e=|Y|$。为区分误差 $F$，把定理 III.3 的函数记作 $\phi_c(u)=\sum_{j\ge1}(u-cj)_+$，允许实数 $c>0$。断言\par
+\eqline{P_{zw}(X,Y)\ge \phi_\rho(\rho b-d-1-r-\rho e).}{}
+把 $B_w\setminus Y$ 依普通序排列。对每个 $u\in A_z\setminus X$，它能指向的那些点恰好构成后缀。若后缀非空，去掉末点，其余均计入 $P_{zw}$。因此只须对每个不是最后一个的剩余乙点，数它前面的剩余甲点。\par
+具体地，若该乙点在普通序第 $i$ 位，后面恰有 $j\ge1$ 个剩余乙点，则 $b_{w,i}\ge b-e-j$。在它前面的剩余甲点至少有 $a_{z,i}-1-r\ge \rho(b-e-j)-d-1-r$ 个。减一是因为这个乙点自身可能属于 $A_z$。对 $j\ge b-e$ 右式已经非正，故求和得到断言。\par
+\minor{固定目标的费用}
+若 $w=z$，该乙不可能又是甲，因此无需减一。由 $a_{z,i}+3(b-b_{z,i})\ge\min(\rho,3)b-d$，同理有\par
+\eqline{P_{zz}(X,Y)\ge f_3\bigl(\min(\rho,3)b-d-r-3e\bigr).}{}
+用前两项给出 $\phi_3(u)\ge2u-9$，即\par
+\eqline{\eta_3(z,z;1/2)\ge\min(\rho,3)b-d-9/2 .}{}
+\minor{回到多目标下界}
+在 (X1) 取 $c=\rho$。将递减函数与从 $1$ 起的积分比较，得 $\phi_\rho(u)\ge (u-\rho)_+^2/(2\rho)$。完成平方得 $u-\alpha \phi_\rho(u)\le\rho+\rho/(2\alpha)$。故\par
+\eqline{L\ge b-\frac{d+1}{\rho}-1-\frac1{2\alpha},\qquad
+\frac1{2\alpha}=\frac{3q}{4\rho}.}{}
+连同固定目标的估计代入 (X1)，整理即得 $U\ge Ab-F-E$。这里没有假设参考图的任何两个特殊点拥有相同的出邻集。\par
+\minor{两端放置}
+除 $m=2,\ 2<\rho<3$ 外，保持两部分各自的传递序，把 $l$ 个特殊点放在最前，其余 $h=m-l$ 个放在最后。$\rho\le2$ 时 $h=2$，其余情形 $h=1$。记全序前 $i$ 位中的普通点数为 $s_i$，对后置点 $z$ 写 $a_z(i)=a_{z,s_i}$。由定义\par
+\eqline{P_i=\min(i,l)b+\sum_{z\text{ 后置}}a_z(i),\quad
+a_z(i)\le\frac{\rho s_i+d}{1+\rho},\quad s_i\le(1+\rho)b+d .}{}
+以下核对(II.2)。前置点入列时一次计入 $b$ 条。后置点的 $H_z(i)=a_z(i)$。普通点逆度至多 $m$。单点条件中前置点至多需 $3b/2$，后置点至多需 $(\rho-2)_+b/2+d/2$，普通点至多需 $3m/2-1$。均不超过 $Cb+d+2$，其中 $m=2,\rho\le2$ 时无前置点。\par
+对角条件 $P_i-i$ 在 $h=2$ 时至多为 $l(b-1)+(\rho-1)b+d$，在 $h=1$ 时至多为 $l(b-1)$。前置点混合条件除对角估计外只须考虑它尚未入列的下端 $i<l$，此时 $P_i+b\le lb$。普通点在 $i<l$ 时至多需 $(l-1)(b-1)+m\le lb+2$，在 $i\ge l$ 时对角估计再加 $h$ 即够。\par
+对后置点 $z$，混合条件扣除日期项后至多为\par
+\eqline{l(b-1)+\sum_{w\ne z\text{ 后置}}a_w(i)-s_i/3+a_z(j)-2s_j/3 .}{}
+当 $h=2$，后四项中涉及普通前缀的部分至多为 $[(2\rho-1)s_i+(\rho-2)s_j+6d]/[3(1+\rho)]\le(\rho-1)b+d$，因 $s_i\le s_j$。当 $h=1$，相应上界为 $(\rho-2)b/3+d/3$。故参考图预算 $Cb+d+2$ 足够。\par
+\minor{两点时的中间比例}
+按定理 III.4 将 $x$ 放在它自己的第 $p=\lceil b/3\rceil$ 个乙之后，$y$ 末置。此处 $b\ge4$ 仍有 $p\le5b/9$。在 $x$ 前有 $s$ 个普通点，$s\le(1+\rho)p+d$，故 $a_y(i)\le\rho p+d$ 对 $s_i\le s$ 成立。对角条件在 $x$ 入列前用 $2(\rho s_i+d)/(1+\rho)-s_i$，入列后因 $a_y(i)-s_i$ 不增，只须看入列时。两者分别至多为 $(\rho-1)p+d,\ b+(\rho-2)p+d$。\par
+对 $x$ 的混合条件，只需把定理 III.4 的下端估计改由 $a_y(i)-i/3\le(2\rho-1)p/3+2d/3$ 给出。对 $y$ 的上端仍有 $a_y(j)-2j/3\le(\rho-2)b/3+d/3$。其余各项只涉及一个特殊点，定理 III.4 的证明照用。\par
+\minor{合并}
+取 $W=\lceil Cb+d+2+3E/2\rceil$，由定理 II.3 得 $t_B\le n+W+5$。返程界和 (Z1) 给 $U-W-5\ge(A-C)b-F-d-8-5E/2>0$。于是 $t_B-t_A<n/3$，取整即证。\par
+\topic{多个星心共用返回点}
+\result{III.7}{定理 III.7}{共同返回点族的精确差值界}{依赖旧稿接口}
+取排列 $v,Y,H$，其中 $Y=(y_1,\ldots,y_m)$ 按传递序排列，$v\to Y$ 且 $Y\to H$。$H$ 内部及它与 $v$ 之间的边任意，固定 $H$ 的次序。令\par
+\eqline{Z=\{z\in H:z\to v\},\quad b=|Z|\ge1,\quad h=\lfloor b/2\rfloor,\quad a=b+h-1,\quad R=a+2.}{}
+沿用 (II.2) 的 $P_j,H_x(j)$，写 $\Delta_j=\max_xH_x(j)$。若\par
+\eqline{m\ge3R+3,\qquad \binom{m-1}{2}\ge\lfloor\Delta_n/2\rfloor+2,}{}
+且对 $H$ 中每个收到 $H$ 内部逆边的位置 $j$ 都有\par
+\eqline{P_j+\lfloor\Delta_j/2\rfloor+3\le j+a,}{}
+则 $t_B\le n+a\le S\le t_A+\delta_n$。这里 $S$ 是可跳过、可重翻的出度兑现游戏的最坏起点值。\par
+\strong{来源。} 《国王翻边，兑现余量与多个高逆度点》第 3–5 页定理 1。最后一步用该稿第 2 页的兑现余量恒等式。下界还用定理 I.1 的并列选择与第一轮切分规则。\par
+\minor{在首都循环，保留进入余图的选择权}
+罪犯在 $v$ 起步。三夜返回 $r$ 次，在第 $3r+1$ 天操作后，记初始出邻已失去 $s$ 个，其中 $Y$ 内有 $s_Y$ 个。原来指向 $v$ 的边已有 $t$ 条反向。记 $Y'$ 为仍可由 $v$ 直达的 $Y$ 点，$k=m-s_Y$，则\par
+\eqline{s+t\le2r,\qquad e(H,Y')\le L=3r+1-s-t,\qquad k-L\ge m-3r-1\ge2\quad(r\le R).}{}
+若 $r<R$ 且 $b-t\ge2$，可选一个仍胜过全部 $H$ 的 $Y'$ 点。次日最多失去一条返程边，故又能经 $Z$ 回到 $v$。\par
+转出时删去 $v$ 和失去的 $s$ 个出邻。若 $Y'$ 外还有 $d$ 点，$Y'$ 内有人出度至少 $d+(k-1)/2-L/k$。外点若能追平，至少要胜过 $(k+1)/2-L/k$ 个 $Y'$ 点。由总数至多 $L<k$，这样的点至多一个。门槛与 $d$ 无关，故再删去这一个候选点就能让所有最高出度点均可直达。记额外删点数为 $u\le1$，若 $2L<k$ 则 $u=0$。\par
+在 $N$ 点子图内按第一轮规则起步至少能兑现 $N-1$ 天，仅首日动了支配三角形时才可能少这一天。连同先前所用时间，得到 $n+3r-s-u-1$。在 $r=R$ 或 $r\ge h+2,\ t\ge b-1$ 时已经足够。若 $r\le h+1$ 则 $k-2L\ge m-6r-2>0$，只余 $r=h,\ t=b-1$ 需要补一天。此时 $3r-s\ge a$。余图若有支配三角形，进入其中一点，三点都胜过唯一尚可返回的 $z\in Z$。次日若修 $z\to v$，余图内首日相当于跳过，能兑现完整的 $N$ 天。否则又能三夜返回，此时 $s'\le s+2$，$3(r+1)-s'-1\ge a$。这就给出 $S\ge n+a$。\par
+\minor{规则 B 的例外操作和最后一天}
+每日优先修终点最早的合法逆边。若最后一条首都来边为 $z\to v$ 且人在 $z$，改翻 $v\to y_1$，将 $y_1$ 换到 $v$ 前。该例外至多一次，记次数为 $c$。所有任务全挡时，可在 $Y\setminus\{y_1\}$ 中用相邻交换逐步倒序。固定前缀剩多条边而全挡时，它们有唯一共同端点。下次多边全挡前至少修两条，单边至多再挡两日，故全体所需相邻交换至多 $\lfloor\Delta_n/2\rfloor+2$。若例外日仍有合法前缀任务，则此前不可能有多边全挡。否则先前共同端点只能是 $v$ 或 $z$。前者使前缀仅剩首都来边，后者使例外日在 $z$ 也全挡，均矛盾。计入例外日，各后方前缀至迟于 $P_j+\lfloor\Delta_j/2\rfloor+3$ 日完成或更早终止。\par
+计至首都来边修完，若有 $p$ 天在 $v$，则 $2(p-1)\le b-1+c$。修完当日至迟为 $b+p+c\le a+2+c$，当前位置至少为第 $2+c$ 位。此后逆行到 $j$ 的次晨该任务仍在，故日期减位置至多为 $a$。顺行时这个差不增。任务清空后，若上一晨的位置 $w$ 属于 $Y$，就翻 $vw$，若属于 $H$ 就翻 $y_1w$。两端均已在身后，所用边未翻过且不重复，判定日亦有操作。\par
+例如按 $v,Y,w_1,\ldots,w_p,z_1,\ldots,z_b$ 排列，仅 $z_i\to v$ 与 $z_i\to w_j$ 逆向。取 $p\ge1,\ b\ge p+1$ 及 $m=\max\{3R+3,pb+2\}$。第 $w_j$ 位有 $P_{m+1+j}=(j+1)b$，$\Delta_{m+1+j}=b$，前缀条件化为 $jb+3\le m+j$。固定 $p$ 时所有中心的逆度都可为 $\Theta(n)$。取 $p=1,b=6,m=33$ 得 $n=41$，$t_B\le49,\ t_A\ge36$，这些界本身不说明两项各自是否取等。\par
+\topic{删去一个星心后最大逆度次线性}
+\result{III.8}{定理 III.8}{一个星心与稀疏余图的渐近差值界}{计算机辅助证明}
+设 $n\to\infty$，对每个 $G_n$ 可指定一点 $v$，使 $G_n-v$ 的某个排列同时满足普通逆边总数 $O(n)$、每个普通点接触的普通逆边数一致为 $o(n)$。则\par
+\eqline{t_B(G_n)-t_A(G_n)\le n/3+o(n).}{}
+$v$ 对普通点的胜负串任意。允许 $o(n)$ 长的区间内有线性多条内部逆边，同时还有线性多条跨入和跨出逆边。\par
+\strong{来源。} 《方向二补篇》第 4 章第 18–28 页。第 18–24 页给出归约，第 24–27 页说明各分支的策略和所需不等式，第 27–28 页把极限选择转回离散对局。证书见补篇复核包 \src{one/\allowbreak{}linear.py} 和 \src{one/\allowbreak{}leaves.json.gz}。分轮、重启与备用段分别调用《方向二基础篇》第 2、5、10、18 章及第 3–4 章的调度论证。\par
+\minor{任意阶图归约为有限种不等式}
+记 $Y,Z$ 为 $v$ 的初始出邻、入邻，$y_j,z_j$ 数普通序前 $j$ 位中的两种点。星心插在 $b$ 个普通点后，需翻星边总数及其前缀量为\par
+\eqline{F(b)=|Z|+b-2z_b,\qquad f_j^b=\begin{cases}y_j&j<b,\\ F(b)&j\ge b.\end{cases}}{}
+插位的前后要分别计费。已用 $\tau$ 天，隔离前 $l$ 个普通点且人在外部，保留 $K$ 个有向三角形块，前 $i$ 位有 $K_i$ 个。对剩余普通、星边任务前缀 $b_i,g_i$，写 $D_i=U+i+K-2K_i-\tau$。除 $o(n)$ 误差外，只需在块界检验\par
+\eqline{D_l\ge0,\qquad \tfrac32g_j\le D_j,\qquad b_i+g_j\le(D_i+2D_j)/3\quad(l\le i\le j).}{}
+普通点的最大逆度为 $o(n)$，故普通点作混合条件的最大度点时，可用对角总量式及期限单调性。这正是本定理限制普通逆度的用处。\par
+若有固定 $\delta>0$ 使一列图满足 $t_B>n+U+\delta n$，由定理 I.6 可先令 $t_A=O(n)$。秩、费用与日期同时除以 $n$。线性插值后 $y,z,F$ 可取一致收敛子列，但普通费用可以跳跃，须保留每个实际见证前缀及相同极限秩下的先后关系。把基础序分成宽度 $o(n)$ 的格，格内取最少逆边序。任意两个只有 $O(n)$ 条逆边的序，其同长前缀各自独有的点数为 $O(\sqrt n)$，因为两差集之间每对点至少在一个序中逆向。配合格界附近的逆度总量估计，可把比较序投影到相同的格上，损失 $o(n)$。大费用格先整格选定，其余格按 $1/4$ 比例选取，由部分和的方差界可同时保留约 $1/4$ 的普通预付量和约 $3/4$ 的候选环块。\par
+原 A 序的插位记为 $q$，首个满足 $3F(h)/2\le U+2h/3$ 的秩记为 $h$，此处各量均已缩放。原位和移至 $h$ 的方案若均失败，第 20–21 页先证 $L=n/3-R>0$，其中 $R$ 为初图传递的特殊三点块数，再以 $L$ 作单位。在 $h$ 的混合条件失败时，按上端已入列或尚未入列分为 F、Y 两型。由 $F$ 的两个指定水平的最后交点确定 $q\le k_1<k<h$。沿同一条 A 返程历史依次记录两个时刻，再分别取两条后缀。第一次记录前已翻的跨边、第二切口的外来边、后缀内部边分开计数，才可用第 22–24 页式 (10)–(16) 同时约束两个后缀。实际切下的点数允许小于目标秩。\par
+\minor{先做共有操作，再决定保留多少点}
+B 按第 24 页式 (17) 在原稿的方案一、三间选择。人不在 $v$ 时先处理前段正星边，再从后向前处理负星边。人在 $v$ 时优先翻指入 $[k]$ 的普通边，再按方案处理部分内部边或预付后缀任务。每天操作前依次检查能否保留全图、能否丢弃整个 $[k]$、能否丢弃第一切口修整后的子集。只有已切前缀全胜外部且人在外部，才可放弃内部费用。全图分支插在 $k$，第一切口分支用 $h$，第二切口分支先试第二条 A 后缀，再试规范序的 $h$，Y 型还可按累计负邻数选择更早的插位。已付边须与最终插位相容，计算前缀时也只抵消真正属于该前缀的边。\par
+\minor{证书覆盖什么}
+F、Y 两型各与两种方案组合，共有 $13+9+16+12=50$ 组检验，原包核验输出为 \src{PASS 50 2201}。树的内节点必须覆盖所拆选择条件的每个分支。若假设写为 $e_j\ge0$、待证为 $f\le0$，每个叶子用非负有理数 $c_j$ 证明 $f+\sum c_je_j$ 的变量系数全为零且常数非正，或证明 $\sum c_je_j$ 为严格负常数，从而排除空支。$2201$ 是证明树的叶数。这些不等式的变量可取所有满足手证前提的实值。\par
+若有某列终止计数使所有候选插位的最小超额仍为线性量，取达到该超额的实际前缀子列就会违反上述某项检验。因此对全部终止计数，最小超额一致为 $o(n)$。开局先预留 $o(n)$ 个负星日，推迟实际付款，防止翻过的负星边跨到最终插位前方。再用两个长度 $\Theta(\sqrt n)$ 的备用段保证禁点日与判定日的合法操作，得到 $t_B\le n+U+o(n)$，与固定正裕量矛盾。任意阶的结论依靠这一归约和恢复步骤，证书只负责其中的线性不等式。\par
+\topic{多个高逆度点的条件渐近定理}
+\result{III.9}{定理 III.9}{普通任务能及时确定时的在线上界}{依赖旧稿接口}
+设 $t_A\le Kn$，$K$ 固定，选出 $m$ 个主星心，其余点有普通初逆边数至多 $Kn$ 的基础序。固定 $0<\epsilon<1/100$ 及 $m$，令\par
+\eqline{H=\left\lfloor\frac{\epsilon n}{100(m+1)}\right\rfloor,\qquad k=3\lfloor\epsilon H/3\rfloor,\qquad b=\lfloor H/10\rfloor .}{}
+在《方向二基础篇》第 23 章第 1 节第 66 页的普通边条件下，若普通主任务最大度 $\Delta\le\epsilon k$，例外任务合计 $E=O_K(\epsilon n)+o(n)$，则\par
+\eqline{t_B\le n+U+O_K(\epsilon n)+o(n).}{}
+若对每个充分小的固定 $\epsilon$ 均可满足条件，先令 $n\to\infty$ 再令 $\epsilon\downarrow0$，即得 $t_B-t_A\le n/3+o(n)$。$m$ 可以依赖 $\epsilon$。\par
+\strong{来源。} 《方向二基础篇》第 23 章第 66–71 页式 (1)–(8)，调用该篇第 17、18、20、22 章的切口、冻结和固定格论证。下面另列的重启与相邻交换来自《方向二补篇》第 7 章第 34–37 页。\par
+\minor{需要另外证明的条件}
+1. A 预演切下 $a$ 个普通点时，B 相应的嵌套前缀含 $c$ 个，$|a-c|\le b/4$。各已定点位置偏差至多 $b/4$，放弃的预演与真正使用的切口也必须方向相容。\par
+2. 每个 A 普通边首翻日当时至多指定一个方向永久有效的普通任务，或永久免去。常规批的内部与跨入边、有环批的跨入边都须在规定时刻已指定，缺项计入 $E$。预演至多延伸 $k+O_K(n^{3/4})$ 天，预演中实际支付的新任务在放弃时另计，重复使用的旧任务只计一次。除安全删去的整块外，已指定的普通任务都须办理。\par
+3. 可保留两个不被切口截断的连续普通段，长度各 $C_K\sqrt n+O(1)$，内部初逆边各 $O_K(\sqrt n)$。它们对外方向固定，免去段内任务不能破坏其他任务的期限。固定格情形见基础篇第 70–71 页。\par
+\minor{为什么两局不需要逐日同步}
+记 $t$ 为已采用的 A 天数，$d_B$ 为 B 已过自然日，$\mathcal P$ 为待付主任务数，$L$ 汇总额外操作。常规清理后积压至多集中在一颗活动星。若 $\mathcal P\ge H$，先在 A 预演围绕该星的三步循环及短转出，所增该星任务数 $a_v\le2k/3+O_K(n^{3/4})$。B 在星心日清跨边，其他日付旧星边。跨边清完且人位于外部星心，才正式删除有环批。若先付够 $\lceil H/2\rceil$ 条旧单或星心冻结，则放弃该预演。因而放弃次数至多 $2t_A/H+m$。\par
+在成功采用或放弃的时刻保持 $d_B+\mathcal P\le t+L$。若别的任务已清，只能等星心日过去，设专付期间实付星边 $p$ 条，历时 $s$。连续三晨互异给 $s\le3p/2+O(1)$，出现等待后 $p\le a_v+O(1)$，故 $s+\mathcal P-\mathcal P_{\rm old}\le a_v+p/2+O(1)\le k+O_K(n^{3/4})$。专门暂停的断点另计。令 $J=O_K(n/k+n/H+m+1)$，第 69 页式 (5) 给\par
+\eqline{L=O_K\bigl(mH+mb+m^2+E+J(\Delta+m+1+n^{3/4})+(n/H+m+1)k+\sqrt n\bigr).}{}
+代入参数即为 $O_K(\epsilon n)+o(n)$。再用 $t\le U+2a/3+O_K(\sqrt n+m)$，从最后一次真实有环删除算起，以最后一个人还在未清块的早晨为界，后面只须逐块右行。第 70 页式 (6)、(7) 给出所述总天数。\par
+\minor{怎样直接检验一个充分条件}
+若基础序只有 $O(n)$ 条逆边，给每条 $j\to i$、$i<j$ 的逆边在 $(i/n,j/n)$ 处放质量 $1/n$。若该序列的任一子列弱极限 $\mu$ 都满足\par
+\eqline{\mu([0,p]\times\{p\})\,\mu(\{p\}\times(p,1])=0\qquad(0\le p\le1),}{}
+则上述渐近结论成立。也可先移去固定数目的主星心，再对普通边检验此条件。第 22 章与第 23 章第 8 节的做法是再按归一化逆度极限 $c_1\ge c_2\ge\cdots$ 选取前 $m$ 点，令尾和小于 $\epsilon$ 且 $(m+1)c_{m+1}<\epsilon^3/1000$。按 $J$ 预定格界误差后，格宽取至多 $\min(b/4,\epsilon k/3)$，从而同时控制普通最大度和补发量。仅从 $t_A=O(n)$ 不能推出这些条件。\par
+\minor{重启和交换分别保留什么}
+重启时指定一个星心 $v$，其余点只须有 $O(n)$ 逆边的序。沿同一条 $t_A=O(n)$ 的 A 策略历史，第 $t$ 天操作后若至多两步可达 $v$，且 $t\le U+2i/3+\eta$，$\eta\ge0$，令 $R$ 为 $t$ 减去当前相对初图反向的星边数。用定理 III.8 的 $y,F$，对每个 $k\ge i$ 有\par
+\eqline{R+\min\left\{y_k-4k/9,\ \min_{0\le b\le k}\bigl(F(b)-4b/9\bigr)\right\}\le U+2i/9+O(\sqrt n+\eta).}{}
+这是补篇第 34 页式 (b)。由第 35 页式 (c)，若普通任务 $P$ 在该历史上除 $o(n)$ 项均已翻过，$\eta=o(n)$ 且 $i\le j\le h$，则 $P+y_j\le U+2i/9+4j/9+o(n)$。星心一旦被切走，要另证可达或改用已付正星边。\par
+相邻交换处理另一件事。固定未来依次可能丢弃的批次，跨入边可按批列出清单。丢弃前若干批后余集为 $D'$，若已翻的清单前段中还有 $J'$ 条边留在余集，就存在一个余集排列，使这些边均为初图逆边，且总逆边数至多 $\beta(D')+J'$。构造时从最少逆边序出发，把本批稳定移到最前，每次相邻交换新产生的逆边立即追加。于是随时改作完整整理只须另翻至多 $\beta(D')$ 条边，无需翻回已做跨边。它只保证固定批次和此清单次序下的费用，不能推出任意预演时刻均可逐日无损替换。补篇第 37 页给出了后一要求失败的八点例子。\par
+\topic{反例须同时满足哪些条件}
+\result{III.10}{定理 III.10}{逐阶反例与线性超额图列的必要条件}{依赖旧稿接口}
+设 $n\ge48$ 且 $t_B-t_A>\delta_n$。对任一最少逆边序，记 $D_0$ 为其逆边最大度，$\beta=\beta(G)$。则\par
+\eqline{\begin{gathered}
+t_B\ge n+U,\qquad 0<U=O(n),\qquad \beta+\lfloor D_0/2\rfloor\ge U+1,\\
+\beta+\lfloor\beta/2\rfloor\ge U+2,\qquad
+\max\{5,\lceil 2(U+2)/3\rceil\}\le\beta\le3U+O(\sqrt{U+1}).
+\end{gathered}}{}
+删去任何一个顶点后都不传递。必须有 $t_A>\lceil2n/3\rceil$，且 $n=3k$ 时还须 $t_A\ge2k+2$。在基础篇第 14 章选取的分轮中，初图已成环的特殊轮至多 $U/5+O(\sqrt{U+1})$ 个。\par
+\strong{来源。} 《方向二基础篇》第 27 章第 80–81 页，线性上界、环数与逆边数估计汇总自该篇第 13–15 章。此处用定理 I.3、I.4、I.6、I.9、I.10、I.13 加强小参数端的限制。含 $O$ 的估计为统一量级界，不能用作小阶枚举的具体截断值。\par
+\minor{精确取整与模块一的排除}
+逐图目标等价于 $t_B<n+U$。当 $3\mid n$ 时，只多一天便可能达到 $n+U$。定理 I.3、I.4 排除全部最短层，定理 I.13 还排除整除时高一层。定理 I.9、I.10 分别排除删一点传递和 $\beta\le4$。因此定理 I.6 的一般界和无公共端点时省一天的加强界都能用，移项得两条带下取整的限制。再用 $\lfloor\beta/2\rfloor\le\beta/2$ 得所列下界。候选图还须避开定理 I.11 的匹配分块，且不能同时满足定理 I.12 的两个充分条件。\par
+\minor{超额为线性量时才有的集中现象}
+若固定 $\rho>0$，有一列图满足 $t_B-t_A\ge(1/3+\rho)n$，则由定理 I.6 及上述旧稿上界，\par
+\eqline{U+\rho n+1\le3\beta/2\le9U/2+O(\sqrt{U+1}),\qquad U\ge(2\rho/7)n-O(\sqrt n),\qquad \beta=\Theta(n).}{}
+对任意一列只有 $O(n)$ 条逆边的排列，都能提取定理 III.9 中的弱极限 $\mu$ 和一点 $p$，使\par
+\eqline{\mu([0,p]\times\{p\})>0,\qquad \mu(\{p\}\times(p,1])>0.}{}
+否则定理 III.9 排除这列图。前一项允许区间内部逆边，后一项要求从较远后方指入。移去固定个星心后若余下所有极限都避开这种集中，也会被排除。由定理 III.8，还不能只删去一个星心就得到总逆边数线性、最大逆度次线性的普通序。这些图列条件不能用来排除只超出一天的单张图。\par
+基础篇第 80 页的局部例子说明为何集中处难以直接替换操作。一个格由各有 $m$ 点的 $X,Y$ 组成，$6\mid m$，$n=\Theta(m^2)$。$X$ 由三个等大的传递段循环相胜，$\beta(X)=m^2/9$，下界可用三段取标号 $i,j,i+j\pmod {m/3}$ 的边不交三角形得到。$Y$ 传递，$Y\to X$ 有 $c=m^2/18$ 条，后方另有 $m^2$ 条逆边指入 $Y$ 而无边指入 $X$。花 $c$ 次可隔离 $X$。若全改付后方来边，再隔离 $X$、隔离整格或整理 $X$，分别还需 $c,m^2-c,m^2/9$ 次。三种费用都为线性量。这里只排除了给定的局部替换，尚未推出原博弈中存在反例。\par
+\topic{一般图的线性上界}
+\result{III.11}{定理 III.11}{任意初图的 59/168 上界}{依赖旧稿接口}
+两种规则分别取同一张竞赛图上的最坏起点，则\par
+\eqline{\boxed{\displaystyle t_B-t_A\le\left(\frac13+\frac1{56}\right)n+O(\sqrt n)=\frac{59}{168}n+O(\sqrt n).}}{}
+\strong{来源。} 《十一城、三日调度与多目标返程》第 36–50 页附录 AC–AQ。下文保留附录的公式号作定位，压缩逐项估计。该证明引用基础篇第 2–6、10 章和补篇第 7 章的重新出发引理，独立于十一城计算。所有试插与在线方案都在开局前检验，在线方案必须对其每一种可能的切换历史有效。以下的失败均指不能以该方案保证期限，实际对局只选用最终通过检验的一套策略。\par
+\minor{归一化及三次静态试插　AC–AD，第 36–37 页}
+用 $e=n/56$ 作单位，令 $\widehat U=(U+K\sqrt n)/e$，$K$ 足以吸收前缀和首切口的误差。下文秩、费用和天数均除以 $e$，归一化总长为 $56$。原稿本节的 $U$ 对应这里的 $\widehat U$，插位与首段分别改记 $\xi,\mathcal I$。略去的 $O(n^{-1/2})$ 在还原时统一补进正期限，故失败条件可取弱不等号。保留 $C$ 个单位的有向三角形，前 $j$ 位有 $C_j$ 个单位。$E_j$ 计入收到的全部任务，略去保留块内部边。写\par
+\eqline{D_j=\widehat U+1+j+C-2C_j,\quad M_{ij}=(D_i+2D_j)/3.}{}
+附录 AC 式 (1) 要求各非空前缀 $i\le j$ 满足\par
+\eqline{\tfrac32\Delta(E_j)\le D_j,\qquad |E_i|+\Delta(E_j\setminus E_i)\le M_{ij}.}{}
+$\Delta$ 为最大关联度。真空前缀作下端时只需第一式。星心长度记零，同秩先补上端、再补下端，左侧不会降低，故可检查含星心的较长前缀。$\widehat U\ge84$ 时由度数至多 $56$ 及普通前缀界即够。\par
+由 A 的加权前缀序，原位至多一个过载点 $v$。删去它得普通序 $\pi$，原插位为 $q$。用归一化的 $y_j,z_j$ 和实际入邻集 $Z$ 写 $F(j)=y_j+|Z|/e-z_j$，$d=F(q)$，$3d/2-\widehat U=1+A$。令 $h$ 是首个使 $3F(h)/2\le\widehat U+2h/3$ 的秩。三次试插分别取原位、$h$ 和末位。若均失败，则 $q<h$，原位恰在 $v$ 入列时过载，末位有混合失败见证 $j_*\ge h$。原序中初图传递的特殊轮数记为 $R^0$，写\par
+\eqline{L_0=56/3-R^0,\quad l=L_0-5,\quad d'=d-12,\quad m=(h-15)/9.}{}
+把 $h$ 处失败的下端位置一并计入，附录 AD 式 (2)、(3) 给出 $d'\ge2l,\ l\ge2m+2A/3,\ 15m+A\le11$。这是控制后续切口长度的第一步。\par
+\minor{混合余量与首次在线选择　AE–AH，第 38–41 页}
+附录 AE 式 (4)–(6) 得 $0\le m\le11/15,\ 0\le A\le1,\ q\le1.5A,\ 17\le\widehat U\le23.6,\ h\le21.6$。原序普通逆边前缀 $B_j$ 计入环内边，满足\par
+\eqline{B_j\le\min\{\widehat U+2j/3-d,\ j+H\},\quad H=d'/2-l-2q/3\qquad(j\ge q).}{}
+对满足附录 AE 式 (7) 且将星心从 $\xi<h$ 后移到 $h$ 的候选序，令 $\sigma=F(\xi)-2(\widehat U+1)/3$，即附录中的局部量 $S$。$b_j$ 略去保留环内部。混合式中达到差集最大度的点若是 $v$，普通量取 $b_i$，否则取 $b_j$，星费相应取较长或较短前缀。由式 (7)–(9)，第一类余量至少 $1+F(\xi)-2y_h/3$，适用于主星非 $v$ 且 $i<h,j\ge \xi$，或主星为 $v$ 且 $\xi\le i\le j<h$。第二类至少 $\sigma-m$，适用于 $h\le i\le j$ 时统一用 $b_j+F(h)$，或主星为 $v$ 且 $\xi\le i<h\le j$ 时用 $b_i+F(h)$。后者若实际余量至多 $P$，附录 AF 式 (10) 还给\par
+\eqline{\sigma\le P+m,\qquad L\ge h/3-(P+m-\sigma),\quad L=56/3-R,}{}
+其中 $R$ 是当前序初图传递的特殊轮数。这里 $P$ 可为负，因删除首段节省的内部费用也能计入。\par
+取首段 $\mathcal I$ 长 $w$，早插秩 $b$，晚插秩 $h$，其中 $w\le b<h$。人不在 $v$ 时先修 $v\to(Y\cap \mathcal I)$ 的 $y$ 条边，再修 $h$ 后指向 $v$ 的边，后一批进度记 $s$。人在 $v$ 时先修从外部指入 $\mathcal I$ 的 $X$ 条普通边，再付其余共有普通任务，普通日数记 $x$。第一批仅剩一条且普通端点被禁时，改做一条后方星边并计入 $s$。两批的普通端点不交，这个例外至多一次。每天操作前按下述顺序检查切换。第一批已清且 $s\ge2x+2A$ 就保留全图并早插。否则若第一批及 $X$ 已清且人在 $v$，便删除已不可达的 $\mathcal I$ 并插 $h$。切换前用时 $\tau=x+y+s$，连续三晨互异给 $x\le\max(X,w/2)$，阈值首次达到时 $s\le2x+2A$，取整另计。\par
+附录 AG 先取 $w=b=r=1.5$，$p_0$ 为该段内部普通逆边数。式 (11)–(13) 给 $x\le2.875,\ s\le5.75,\ \tau\le10.125$，保留分支通过。附录 AH 式 (14) 表明删除分支净省 $p_0$，若仍失败，只能是第二类余量至多 $-p_0$。在式 (10) 代入 $\xi=q,\ \sigma=2A/3,\ P=-p_0$，并结合原序 $L_0$ 的估计，式 (14a) 得\par
+\eqline{p_0\le m-2A/3,\qquad l\ge2m+2A/3+p_0.}{}
+内部逆边太少，删除首段省不够时，改用另一条 A 走法产生的序。\par
+\minor{在同一条历史上控制新序费用　AI–AL，第 42–45 页}
+先试 $k=\max(1.5m,q)+0.001$。若仍失败，则 $F(k)-d\ge2(k-A)/3$。结合 $F(k)-d\le k-q$ 得 $k\le1.5m+0.002\le1.102$。附录 AI 取允许回到 $v$ 的 A 走法，扩充实际首段至 $k$ 附近，令 $\xi\ge k$ 为新插位。$b_j$ 现略去首段和保留三角形内部，$f_j$ 取 $y_j$ 或入列后的 $F(\xi)$。式 (15) 给\par
+\eqline{b_j+f_j\le\widehat U+j+C-2C_j-L-3R_j\le\widehat U+2j/3-C_j-2R_j\qquad(j\ge k).}{}
+若 $\xi\ge h$，需防普通点在短前缀过载。由式 (15a) 和末位见证，令\par
+\eqline{M_*=\min\{y_{j_*}-4j_*/9,\ \min_{0\le u\le j_*}(F(u)-4u/9)\}\ge2\widehat U/3-73/18.}{}
+附录 AJ 在同一条真实历史写满 $a=2,8$ 个单位时分别重启。此时 $v$ 还未入列且至多两步可达，已付普通日覆盖 $b_a+C_a$。故 $b_a+C_a+M_*\le\widehat U+2a/9$，代入得式 (16) 的两界 $\widehat U/3+4.5$ 和 $\widehat U/3+35/6$。不能把不同走法各自付过的费用相加。\par
+还须恢复首段内部任务。附录 AK–AL 式 (17)–(19) 先试沿用 $\pi$。若不足，首段中原序很靠后的点只有实际 $O(1)$ 个，逐点试放在两端。仍超额时把这组点移到原截断附近。对每个对应前缀，消失的逆边数至少抵消新增量，故保住式 (15)、(16)，并得到内部费用 $P_i\le1+i/3$（$i<k$），总量 $P\le1+k/3\le1.368$。这里比较的是逐条边的方向，单个远移点本身仍可能关联线性多条逆边。\par
+\minor{再次切换并还原天数　AM–AQ，第 46–50 页}
+附录 AM 用重启所得两界分段推出 $1.5(b_j+C_j+P)\le\widehat U+1+j$，并用 $P_i$ 控制下端早于 $k$ 的混合式。附录 AN 在 $\xi$ 处先拆环再保留环。若仍失败，只能在 $v$ 入列时，且 $\xi\ge h$ 时改插 $h$ 已能成功。因此 $\xi<h$，式 (20)、(21) 要求\par
+\eqline{\sigma\ge2\xi/3,\qquad b_\xi+C_\xi\le(\widehat U-2)/3,\qquad \xi+C-2C_\xi\le1.5\sigma.}{}
+附录 AO 再试保留环插 $h$。式 (22) 的第一类余量至少为 $6$。另一类若不足以支付 $P$，式 (10) 给 $m\le2k/3\le\sigma\le P+m$。把 $L$ 的下界代入式 (15) 在 $\xi$ 处的第一项，并用式 (21) 控制 $\xi+C-2C_\xi$，得\par
+\eqline{X\le b_\xi\le d'/2-A/3-2m+P-\sigma/2\le2.753-2.75m.}{}
+这就是式 (23) 的关键限制。令 $w=k$，在 $k,\xi$ 中取星费较小者作早插秩，再与 $h$ 在线二选一。式 (24) 给 $s\le5.506-2.5m$，$\tau\le8.261-3.75m$。附录 AP 的保留分支用 $P_i$ 支付短前缀内部任务，删除分支免去 $P$。后一分支在星心尚未入列时还须计入已用的 $s$ 天，第一类余量 $6$ 足以支付。入列后由 $\sigma\ge m$ 保证另一类余量非负。式 (25) 因而覆盖两类主星。\par
+附录 AQ 在 $h$ 后保留两个实际长度 $4\sqrt n+O(1)$ 的备用段，切换前只做共有逆边或合法备用操作，切换后扣掉 $\tau$，判定日仍有合法边。若实际删除长度为 $w_0$，余图保留环量为 $C'$，归一化总天数至多\par
+\eqline{\tau+(56-w_0)-C'+\widehat U+1+w_0+C'-\tau=56+\widehat U+1.}{}
+乘回 $e$ 并补上 $O(\sqrt n)$ 得定理。\strong{剩余瓶颈}是正期限中统一增加的一个单位，实际为 $n/56$ 天。它用于负担短前缀的内部恢复费用和切换前后的混合期限。即使完全消去该项，仍要处理 $O(\sqrt n)$ 误差、取整与判定日，才能得到逐阶精确式。\par

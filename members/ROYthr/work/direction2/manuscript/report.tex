@@ -1,0 +1,51 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+\usepackage[top=21mm,bottom=21mm,left=20mm,right=20mm,headheight=16pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,graphicx,array,booktabs,longtable,needspace,fancyhdr,tikz,ragged2e}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{colortbl}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}[Scale=0.91]
+\setmonofont{Latin Modern Mono}[Scale=0.91]
+\IfFileExists{C:/Windows/Fonts/Deng.ttf}{%
+\setCJKmainfont{Deng.ttf}[BoldFont=Dengb.ttf,Path=C:/Windows/Fonts/]
+\setCJKmonofont{Deng.ttf}[Path=C:/Windows/Fonts/]
+\setCJKsansfont{msyh.ttc}[BoldFont=msyhbd.ttc,Path=C:/Windows/Fonts/]
+}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{ink}{HTML}{192E40}\definecolor{head}{HTML}{123E59}\definecolor{sea}{HTML}{006C64}\definecolor{pale}{HTML}{EAF5F3}\definecolor{mist}{HTML}{F0F4F8}\definecolor{slate}{HTML}{4E6479}\definecolor{ochre}{HTML}{9B4929}\definecolor{cream}{HTML}{FCF2E9}\definecolor{rulecolor}{HTML}{B6C9D0}
+\usepackage[unicode,bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false,colorlinks,linkcolor=head,urlcolor=sea]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={国王翻边问题 · 方向二研究总报告},pdfsubject={竞赛图上允许重复翻边的最大时间收益}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.4pt plus 0.6pt minus .3pt}
+\setlength{\emergencystretch}{4em}\raggedbottom\widowpenalty=8000\clubpenalty=8000
+\setcounter{secnumdepth}{0}\setcounter{tocdepth}{2}
+\ctexset{section={format=\sffamily\bfseries\color{head}\fontsize{20}{27}\selectfont,beforeskip=1pt,afterskip=8pt},subsection={format=\sffamily\bfseries\color{sea}\fontsize{14.1}{19}\selectfont,beforeskip=11pt,afterskip=3pt},subsubsection={format=\sffamily\bfseries\color{head}\fontsize{11.6}{16}\selectfont,beforeskip=7pt,afterskip=2pt}}
+\newcommand{\runningtitle}{总览}
+\fancyhf{}\fancyhead[L]{\color{slate}\small 国王翻边问题\enspace /\enspace 方向二}\fancyhead[R]{\color{sea}\small\runningtitle}\fancyfoot[L]{\color{slate}\small 竞赛图上的在线翻边\hspace{6pt}$\cdot$\hspace{6pt}阶段性总报告}\fancyfoot[R]{\color{head}\sffamily\bfseries\thepage}\renewcommand{\headrulewidth}{.35pt}\pagestyle{fancy}
+\newcommand{\parttitle}[2]{\clearpage\renewcommand{\runningtitle}{#1}\section{#2}\vspace{-6pt}{\color{sea}\rule{24mm}{1.4pt}}\par\nobreak}
+\newcommand{\topic}[1]{\Needspace{8\baselineskip}\subsection{#1}}
+\newcommand{\minor}[1]{\Needspace{4.2\baselineskip}\subsubsection*{#1}}
+\newcommand{\callout}[2][pale]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{2pt}#2\end{minipage}}\par\endgroup}
+\newcommand{\result}[4]{\par\Needspace{6.4\baselineskip}\phantomsection\label{thm:#1}\pdfbookmark[3]{#2 #3}{r#1}\nopagebreak\begingroup\setlength{\fboxsep}{5.8pt}\noindent\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\raggedright\sffamily\bfseries\color{head}\fontsize{11.1}{15.3}\selectfont #2\enspace #3\hfill\mbox{\color{sea}\fontsize{9}{12}\selectfont 【#4】}\end{minipage}}\par\endgroup\nopagebreak}
+\renewcommand{\strong}[1]{{\bfseries\color{head}#1}}
+\newcommand{\point}{\par\hangindent=1.42em\hangafter=1\makebox[1.42em][l]{\color{sea}\raisebox{.22ex}{\scriptsize$\blacktriangleright$}}}
+\newcommand{\src}[1]{{\color{head}\texttt{#1}}}
+\newsavebox{\matbox}
+\newcommand{\eqline}[2]{\par\nobreak\begingroup\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\sbox{\matbox}{$\displaystyle #1$}\dimen0=\linewidth\relax\if\relax\detokenize{#2}\relax\else\advance\dimen0 by -84pt\fi\edef\eqwidth{\the\dimen0}\noindent\hbox to \linewidth{\hfil\ifdim\wd\matbox>\eqwidth\typeout{EQFIT width=\the\wd\matbox target=\eqwidth line=\the\inputlineno}\resizebox{\eqwidth}{!}{\usebox{\matbox}}\else\usebox{\matbox}\fi\hfil\if\relax\detokenize{#2}\relax\else\llap{{\color{slate}\small (#2)}}\fi}\par\endgroup}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{4pt}
+\newcommand{\bodyfont}{\fontsize{10.9}{16.25}\selectfont\color{ink}}
+\newcommand{\jumpto}[1]{\hyperref[thm:#1]{\textbf{#1}}}
+\newcommand{\navrow}[3]{\noindent\makebox[37mm][l]{\strong{#1}}\foreach \idx in {1,...,#3}{\makebox[7.35mm][c]{\hyperref[thm:#2.\idx]{\textbf{\idx}}}}\par}
+\newcommand{\navbreak}{\vfill\callout{\strong{按编号查找全部结论}\quad 先按行选择模块，再点击编号。\par
+\navrow{I\quad 精确分层}{I}{13}\navrow{II\quad 调度}{II}{8}\navrow{III\quad 多星}{III}{11}\navrow{IV\quad 兑现}{IV}{16}}\clearpage}
+\begin{document}\bodyfont
+\input{opening}
+\parttitle{模块一　精确分层}{模块一　精确分层与特殊图族}\input{m1}
+\parttitle{模块二　调度与转移}{模块二　三日调度与低逆度转移}\input{m2}
+\addtocontents{toc}{\protect\navbreak}
+\parttitle{模块三　多星与渐近上界}{模块三　多星结构与一般上界}\input{m3}
+\parttitle{模块四　兑现与锁边}{模块四　兑现比较、锁边补偿与策略转换}\input{m4}
+\parttitle{审计与复现}{证明审计与统一验证索引}\input{audit}
+\parttitle{下一阶段　两条路线}{下一阶段的精确问题清单}\input{next}
+\end{document}

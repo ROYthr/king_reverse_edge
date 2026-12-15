@@ -1,0 +1,129 @@
+king-gap-verification.zip 27 files
+king-gap-supplement-verification.zip 63 files
+manifest PASS 61
+king-gap-supplement-data.zip 6 files
+manifest PASS 4
+king-gap-11-verification.zip 25 files
+king-exact-verification.zip 61 files
+king-lock-verification.zip 28 files
+shared table 10.keys b1bc1efcedce6b929bf169f64da583fb39d9b0d55d993d9fbf15448d1cc5e3f4
+shared table 10.vals 69bb7ac1973c1a23703e44811177bd24bdb91b710ec651e538b60580fefe44ab
+crosswalk PASS 31 points 310 switches 44 worst 156 unique [(6991680, 4)]
+derived totals 1023 strict excess proved 62 undecided 31 strict equality proved 930 old point shifts 930
+>>> check_roots.py
+Verified 31 matching tournaments, distinct second starts and D+1 targets.
+D = 13 for 20 tournaments, D = 14 for 11 tournaments.
+>>> ten/replay.py
+One-exit discount, no pass or repeat: {'states': 19473, 'moves': 37412, 'sinks': 4094, 'three_days': 2700, 'discounts': 43, 'roots': 31}
+Original cash, no pass or repeat with one extra day: 31 roots verified
+Original cash, pass and repeat allowed: {'states': 18393, 'moves': 35854, 'sinks': 3673, 'three_days': 2516, 'roots': 31}
+>>> ten/replay_ten.py
+Verified n = 10 {'states': 52226, 'moves': 109423, 'sinks': 10865, 'roots': 310, 'graphs': 31}
+Verified n = 11 {'states': 80740, 'moves': 161649, 'sinks': 28514, 'roots': 341, 'graphs': 31}
+>>> initial/count.py
+K = 2 inequalities = 4032 positive rows before grouping = 50
+K = 3 inequalities = 10592 positive rows before grouping = 1
+K  J  j  q  positive columns (d or z)
+2  C  2  2   d,2
+2  C  3  3   2
+2  q  1  2   1,2
+2  q  2  3   1,2
+2  c  2  3   1,2
+2  a  0  2   0,1,2
+2  a  1  3   0,1,2
+2  b  1  2   d
+2  b  1  3   d,0,1,2
+2  b  2  4   0
+2  q  3  4   0
+3  q  3  4   1
+PASS. Every listed excess is exactly one.
+>>> mech/replay_switches.py
+5865958 preflip (5, 3) forces a reply other than 5
+5865959 preflip (5, 3) forces a reply other than 5
+5866599 preflip (6, 3) forces a reply other than 6
+5868618 preflip (5, 3) forces a reply other than 5
+5868622 preflip (5, 3) forces a reply other than 5
+5871087 preflip (5, 3) forces a reply other than 5
+5873468 preflip (5, 3) forces a reply other than 5
+5873470 preflip (5, 3) forces a reply other than 5
+5873650 preflip (5, 3) forces a reply other than 5
+5897792 preflip (8, 3) forces a reply other than 4
+5897792 preflip (4, 3) forces a reply other than 4
+5897792 preflip (3, 2) forces a reply other than 4
+5897792 preflip (3, 1) forces a reply other than 4
+5902742 preflip (10, 5) forces a reply other than 4
+5902742 preflip (4, 3) forces a reply other than 4
+5902742 preflip (3, 1) forces a reply other than 4
+6991680 preflip (10, 6) forces a reply other than 6
+6991680 preflip (9, 6) forces a reply other than 6
+6991680 preflip (6, 2) forces a reply other than 6
+6991680 preflip (5, 2) forces a reply other than 6
+6991680 preflip (3, 2) forces a reply other than 6
+6991680 preflip (2, 1) forces a reply other than 6
+PASS: every switch is forced away from x, for both 10 and 11. {'states': 16757, 'moves': 30209, 'sinks': 3106, 'three_days': 2432, 'roots': 22}
+>>> budget/replay_chain.py
+Verified n = 10 {'states': 57896, 'moves': 120754, 'sinks': 12684, 'roots': 1660, 'prefixes': 166, 'graphs': 31}
+Verified n = 11 {'states': 89923, 'moves': 178650, 'sinks': 32027, 'roots': 1826, 'prefixes': 166, 'graphs': 31}
+>>> budget/replay_triangle.py
+Verified n = 10 {'states': 66183, 'moves': 138109, 'sinks': 13634, 'roots': 1350, 'prefixes': 135, 'graphs': 31}
+Verified n = 11 {'states': 102255, 'moves': 204292, 'sinks': 36072, 'roots': 1485, 'prefixes': 135, 'graphs': 31}
+>>> budget/replay_tail_upper.py ../mech ../mech
+All designated y have value D+1. Total maximizing old starts: 156
+D = 13 maximizers = 1 graphs = 1
+D = 13 maximizers = 3 graphs = 19
+D = 14 maximizers = 8 graphs = 1
+D = 14 maximizers = 9 graphs = 10
+Appended sinks 0
+strict ordinary {'old_states': 57578, 'tail_states': 0, 'roots': 279}
+strict triangle + tail {'discounts': 43, 'old_states': 19473, 'tail_states': 0, 'roots': 31}
+loose ordinary {'old_states': 18393, 'tail_states': 0, 'roots': 31}
+Appended sinks 1
+strict ordinary {'old_states': 57578, 'tail_states': 31476, 'roots': 279}
+strict triangle + tail {'discounts': 43, 'old_states': 19473, 'tail_states': 11318, 'roots': 31}
+loose ordinary {'old_states': 18393, 'tail_states': 9994, 'roots': 31}
+Appended sinks 2
+strict ordinary {'old_states': 57578, 'tail_states': 86299, 'roots': 279}
+strict triangle + tail {'discounts': 43, 'old_states': 19473, 'tail_states': 30890, 'roots': 31}
+loose ordinary {'old_states': 18393, 'tail_states': 29077, 'roots': 31}
+>>> overlap/replay_upper.py
+states edges transitive_leaves explicit_terminal root_entries 16673 66767 778 500 328
+6967145 12 bound 15 starts 15 15 15 15 15 15 15 15 15 15 15 15
+6967145 13 bound 17 starts 16 17 16 17 17 16 16 17 16 16 16 16 16
+6967145 14 bound 18 starts 17 18 17 18 18 17 17 18 17 17 17 17 17 17
+6967145 15 bound 19 starts 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+6967141 12 bound 16 starts 15 16 15 16 16 15 15 16 15 15 15 15
+6967141 13 bound 17 starts 16 17 16 17 17 16 16 17 16 16 16 16 16
+6967141 14 bound 18 starts 17 18 17 18 18 17 17 18 17 17 17 17 17 17
+6967141 15 bound 19 starts 18 19 18 19 19 18 18 19 18 18 18 18 18 18 18
+6969648 12 bound 16 starts 15 16 15 16 16 15 15 15 16 15 15 15
+6969648 13 bound 17 starts 17 17 17 17 17 17 17 17 17 17 17 17 17
+6969648 14 bound 18 starts 18 18 18 18 18 18 18 18 18 18 18 18 18 18
+6969648 15 bound 19 starts 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+6972214 12 bound 16 starts 15 16 15 16 16 16 15 15 14 14 15 15
+6972214 13 bound 17 starts 16 17 16 17 17 17 16 16 16 16 16 16 16
+6972214 14 bound 18 starts 17 18 17 18 18 18 17 17 17 17 17 17 17 17
+6972214 15 bound 19 starts 18 19 18 19 19 19 18 18 18 18 18 18 18 18 18
+6984199 12 bound 16 starts 15 16 15 16 16 15 15 15 16 15 15 15
+6984199 13 bound 17 starts 17 17 17 17 17 17 17 17 17 17 17 17 17
+6984199 14 bound 18 starts 18 18 18 18 18 18 18 18 18 18 18 18 18 18
+6984199 15 bound 19 starts 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+6980861 12 bound 16 starts 15 16 15 16 16 15 15 16 15 15 15 15
+6980861 13 bound 17 starts 16 17 16 17 17 16 16 17 16 16 16 16 16
+6980861 14 bound 18 starts 17 18 17 18 18 17 17 18 17 17 17 17 17 17
+6980861 15 bound 19 starts 19 19 19 19 19 19 19 19 19 19 19 19 19 19 19
+PASS graphs 24 starts 324
+>>> 6967145/replay.py
+PASS good.txt.gz 15 distinct openings, 11066 states
+PASS act.txt 17 distinct openings, 18930 states
+PASS transfer via 5 day 7 [3, 4, 5, 6, 7, 8, 9, 10, 12] quotes [11, 11, 10]
+PASS transfer via 8 day 7 [3, 4, 5, 6, 7, 8, 9, 10, 12] quotes [11, 11, 10]
+PASS baseline n=12, strict all starts. At 2: 771 states. Old edge by day [(7, 1), (8, 2), (9, 3), (10, 3), (11, 10)]
+PASS trace 10 moves [(10, 5), (8, 2), (4, 2), (4, 3), (5, 2), (9, 6), (5, 7), (5, 6), (5, 9), (10, 9), (4, 8), (5, 10)]
+PASS trace 12 moves [(4, 3), (4, 2), (8, 2), (4, 5), (5, 2), (2, 1), (4, 12), (8, 5), (1, 3), (10, 5), (9, 6), (2, 3), (10, 9), (4, 8), (1, 5)]
+>>> 6991680/replay_upper.py
+PASS starts 4 and 6 avoid both locks, all states shared from day 4
+states edges transitive_leaves explicit_terminal root_entries 931 4240 113 0 25
+6991680 12 bound 18 starts 18 18 18 18 18 18 18 18 18 18 18 18
+6991680 13 bound 19 starts 19 19 19 19 19 19 19 19 19 19 19 19 19
+PASS graphs 2 starts 25
+ALL REQUESTED CHECKS PASSED
