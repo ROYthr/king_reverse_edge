@@ -1,6 +1,20 @@
 # ROYthr 的研究索引
 
-每行给出成稿和可编辑的证明源码。复核程序与对应的 TeX 文件放在同一主题目录中。四个[压缩包](outputs/)保留了各阶段发布时的文件组合。
+## 方向二阶段性总报告 · 2026-12-16
+
+[阅读总报告（PDF）](outputs/king-direction2-report.pdf) · [复核索引](outputs/king-direction2-verification.md) · [下载源包与历史原件](outputs/king-direction2-source.zip) · [下载六份原始证据包（合计约 282 MB）](https://github.com/ROYthr/king_reverse_edge/releases/download/roythr-direction2-2026-12-16/king-direction2-evidence.zip)
+
+目前已得 $\lfloor(n-1)/3\rfloor\le\Delta(n)\le 59n/168+O(\sqrt n)$。当 $n=3k\ge48$ 且 $t_A=2k+1$ 时，I.13 给出 $t_B\le n$。一般图的精确公式与渐近等式仍待证明。
+
+报告第 2 页可跳转到 48 条编号结论。第 88–111 页讨论锁边补偿，第 112–114 页区分手证和计算证据，第 115–120 页列出下一步问题。页码均以正文右下角为准。
+
+- **编辑正文**　进入[正文源码目录](work/direction2/manuscript/)，用 XeLaTeX 连续编译三遍 `report.tex`。源包另附 12 份历史原件及引用位置。
+- **检查数据**　可直接查看 [31 张图的对照表](work/direction2/verification/roots.csv)、[重放记录](work/direction2/verification/run.txt)和[六包校验值](work/direction2/verification/originals.sha256)。大文件按需下载，阅读和编译无需证据包。
+- **重放证书**　将源包和证据包解压到同一空目录，保留 `archives/` 内六个 ZIP。进入解压出的 `verification/` 目录，用 Python 3.10 或更高版本运行 `python audit.py ../archives --replay`。程序会重写该目录的 `roots.csv`。应看到 11 个 `>>>` 标记和 `ALL REQUESTED CHECKS PASSED`。这一步只重放已有检查，未覆盖从头枚举和全部 C++ 下界。
+
+## 各阶段报告
+
+每行给出成稿和可编辑的证明源码。复核程序与对应的 TeX 文件放在同一主题目录中。[压缩包](outputs/)保留了各阶段发布时的文件组合。
 
 | 主题 | 报告 | 证明源码 |
 | --- | --- | --- |
@@ -16,5 +30,5 @@
 
 - [快速复核](../../README.md#快速复核)覆盖策略证书和共同排列。更多检查见[证书包说明](work/game_compare/README.txt)。
 - 在仓库根目录运行 `node members/ROYthr/work/king_compare/verify.cjs 5`，可以和 [results.jsonl](work/king_compare/results.jsonl) 的五城记录对照。预期为 12 个同构类，最大差值为 1。
-- [十城分析脚本](work/king_new/)依赖原始数据包。完整复算需要将值表放在 `work/king_new/goal/`，证明流放在 `work/king_new/cert/`。运行这些脚本前先进入 `work/king_new/`，其中 `analysis10.py` 还需要 NumPy。大型数据和外部参考资料保存在本地。
+- [十城分析脚本](work/king_new/)使用上方证据包中的两份原包。将 `king-gap-supplement-data.zip` 的 `goal/` 和 `king-gap-supplement-verification.zip` 的 `cert/` 放在 `work/king_new/` 下。运行这些脚本前先进入 `work/king_new/`，其中 `analysis10.py` 还需要 NumPy。
 - 编译成稿时进入对应源码目录，用 XeLaTeX 连续编译两遍。例如在 `work/common_order/` 中连续运行两次 `xelatex joint_order.tex`。

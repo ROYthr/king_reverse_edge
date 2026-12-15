@@ -1,0 +1,461 @@
+\topic{从普通保证时间到出度兑现}
+本模块把原问题化为一条\strong{足够的图级比较}，再分析它在指定起点可能遇到的障碍。先给出对任意图有效的引理，再区分小阶穷举、指定图的策略证书、由有限证书推出的无穷族。点号从 1 起。$T_j$ 表示 $j$ 点传递图，$T_0$ 为空图。$F\to H$ 表示两块保留内部方向，跨块边全部从 $F$ 指向 $H$。\par
+\minor{日期、报价和图值}
+每天国王先翻一条不接触当前点的边，罪犯再沿出边移动。没有出边时，当天即为判定日，国王仍须完成合法操作。规则 A 允许重翻，规则 B 每条边至多翻一次，两者都不可跳过。$t_A(G,x),t_B(G,x)$ 分别为从 $x$ 出发的最短保证时间。初图的已用边集为空。讨论中途状态时，须把当前图、位置和已用边集一起给定。\par
+在兑现规则下，罪犯每天早晨还有一次选择，可以立即结束并按当时的出度 $d$ 加一计算含当天的剩余天数。若不兑现，则继续上述博弈。称 $1+d$ 为原价。$S$ 是国王可以跳过、可以重翻的原价兑现值，$s_B$ 要求国王遵守 B 的操作限制。下文的 $\widehat s_B,s_B^\triangle,s_B^{\mathrm{ext}}$ 也遵守 B 的操作限制，只在各自指定的状态降低报价。记号省略起点时，每种规则分别对起点取最大值。两种图值相减时，取到最大值的起点可以不同。\par
+\result{IV.1}{定理 IV.1}{兑现归约与原题的充分条件}{纯数学自洽}
+令 $\delta_n=\lfloor(n-1)/3\rfloor$。对每个起点 $x$ 及整图分别有\par
+\eqline{S(G,x)\le t_A(G,x)+\delta_n,\qquad S(G)\le t_A(G)+\delta_n.}{}
+因而只要证明 $t_B(G)\le S(G)$，就能推出该图的目标上界。更强的充分条件是 $s_B(G)=S(G)$。\par
+\strong{证明。} 沿一套普通 A 最优策略走到第 $i$ 晨，设当前出度为 $d$。今天不能改变当前位置的出邻集。若 $d>0$，今晚罪犯可在这 $d$ 个点中任选起点，在诱导子图中继续，外部操作算跳过。模块一允许跳过的分轮下界给出 $i+\lceil2d/3\rceil\le t_A(G,x)$。若 $d=0$，判定日也算一天，同式仍成立。于是今天兑现的总天数满足\par
+\eqline{i+d\le t_A(G,x)+\lfloor d/3\rfloor\le t_A(G,x)+\delta_n.}{}
+始终不兑现也不超期。宽松规则可以沿用这套策略，逐点不等式成立，取最大值得整图结论。又有 $t_B\le s_B$ 和 $S\le s_B$，故两个充分条件成立。这里不需要假设 A 增加跳过选项后最优值不变。证毕。\par
+设 $a_x=S(G)-S(G,x)$。条件 $s_B(G)=S(G)$ 等价于每个 $x$ 都满足\par
+\eqline{s_B(G,x)-S(G,x)\le a_x.}{}
+左边允许为正。后面的十城例外就恰好把右边的一天用尽。更弱的目标 $t_B(G)\le S(G)$ 即便成立，也不必要求每个 $t_B(G,x)\le S(G,x)$。\par
+\topic{三日修正、多环修正与连续折扣}
+令 $\mathcal N$ 是当前位置 $x$ 的全部出邻，$h=|\mathcal N|$。从 $\mathcal N$ 指向其补集的边称为出口。所谓未用，是指从本局开始至当晨从未翻过。$C_3$ 表示有向三角形。\par
+\point 三日修正 $\widehat s_B$ 在 $\mathcal N=C_3$、三条内部边未用、恰有一个出口且未用时，把当晨的四天降为三天。\par
+\point 多环修正 $s_B^\triangle$ 要求 $\mathcal N$ 依次为 $c\ge1$ 个 $C_3$ 和 $r\ge0$ 个单点，跨块边一律向后。$\mathcal N$ 内部全部边未用，恰有一个出口且未用。当晨由 $1+h$ 降为 $1+h-c$，其中 $h=3c+r$。\par
+各规则在指定区域外均按原价。以下所有局部等式都从所说的当晨起算。\par
+\result{IV.2}{定理 IV.2}{多环区域只兑现出一天的折扣}{纯数学自洽}
+在多环区域，有\par
+\eqline{t_B=1+h-c,\qquad s_B^\triangle=h,\qquad s_B=1+h.}{}
+在同一区域只降一天，与按环数降 $c$ 天，对所有状态的博弈值都一样。因此全局有\par
+\eqline{t_B\le s_B^\triangle\le\widehat s_B\le s_B\le s_B^\triangle+1.}{}
+\strong{证明。} 首日封掉唯一出口。每次进入一个环，翻不接触落点的那条环边。若仍留在环内，次日已在内部汇点，此时翻另外两点之间的边。随后只能进入更晚的块。第一次到达单点时，用第一环内尚未翻过的一条边。以后每到一个单点，就翻第一环某个固定点与上一个走过的单点之间的边。以上各边互不重复，判定日也有合法操作。每环最多占两天，每单点最多一天，故普通 B 至多 $1+h-c$ 天。\par
+反向，首夜可从 $\mathcal N$ 任一点起步。模块一的未动环下界说明，每个能省一天的特殊轮必须对应一个三条边均未动的有向三角形，这些三角形两两不交。首日若预翻 $\mathcal N$ 内一边，任何新生的三角形都含这条已用边，不增加可用环数。初始 $\mathcal N$ 中恰有 $c$ 个这样的环。因此进入 $\mathcal N$ 后至少还需 $h-c$ 天。此论证也适用于下一定理的交错块序。\par
+沿前述上界策略，进入第 $j$ 个环至迟在第 $2j$ 天，出度为 $h-3j+1$。若还留在其中，次日至迟为第 $2j+1$ 天，出度为 $h-3j$。第 $j$ 个单点的到达日期至多 $1+2c+j$，出度为 $r-j$。从第二晨起，日期加出度均不超过 $h$。故首晨照原价可保证 $1+h$，若首晨只减一天也可保证 $h$。\par
+罪犯可以拒绝首晨折扣。无论首日怎样翻，第一环都有未被触及的一点 $y$。选它为首夜落点。它还胜环内后继 $z$ 及全部后块，故次晨出度至少 $h-2$。若其出邻间有已用边，就不能再打折。若都未用且 $y$ 没有外部出邻，则 $z$ 全胜其余出邻。若 $y$ 是唯一出口的起点且出口仍在，则出口终点全胜其余出邻。两种情形下，新出邻集都有全胜点，不能以三角形开头。因此次晨可按原价兑现，总计至少 $2+(h-2)=h$。\par
+在触发区内，两种降价办法都给出 $h$。在区域外，两者报价相同，按剩余未用边数归纳即得全局等价。每条对局只会兑现一次，所以还原原价至多多一天。其余比较由允许的折扣和不兑现选项得到。证毕。\par
+例如取两个环、无尾点，另设当前位置和一个外点。外点胜当前位置，只输给两环中的一个点。三个值依次为 $5,6,7$。按同样方式增加环数，普通 B 与多环兑现值的差 $c-1$ 可以任意大。\par
+\minor{让折扣在下一晨仍然有效}
+扩展规则 $s_B^{\mathrm{ext}}$ 允许 $\mathcal N$ 的块是\strong{任意顺序}的单点和有向三角形，跨块边向后。$\mathcal N$ 的所有内边（含跨块边）均未用。设有 $c$ 个环，允许 $c=0$，开头连续的单点为 $p_1,\ldots,p_\ell$。再要求下列按需指定的边都未用且两两不同。\par
+1. 若恰有一个出口，$e_0$ 就是该出口。若没有出口，$e_0$ 须在 $V\setminus(\mathcal N\cup\{x\})$ 内。多个出口不适用。即使 $\mathcal N$ 为空也要求存在 $e_0$。\par
+2. 若 $\ell\ge1$，$e_1$ 在 $V\setminus \mathcal N$ 内。\par
+3. 若 $\ell\ge2$，$e_2$ 在 $V\setminus(\mathcal N\setminus\{p_1\})$ 内。\par
+一条边在某集合内，指两端均在该集合中。满足条件时按 $1+h-c$ 报价，其他情形照原价。\par
+\result{IV.3}{定理 IV.3}{交错块序中的折扣可以逐环累积}{纯数学自洽}
+在上述区域内，$t_B=s_B^{\mathrm{ext}}=1+h-c$。一般状态满足\par
+\eqline{t_B\le s_B^{\mathrm{ext}}\le s_B^\triangle\le\widehat s_B\le s_B,
+\qquad S\le s_B.}{}
+后一条不等式和前一串不能直接推出 $S$ 与任一种折扣值的大小关系。\par
+\strong{证明。} 首日翻 $e_0$，使 $\mathcal N$ 封闭。若 $h=0$ 已结束。否则验证任意落点仍有合格的备用边。下面依次写出子局的 $e_0,e_1,e_2$，后两项只在需要时取用，以 $ab$ 表示无向点对。\par
+\point 落在环 $y\to z\to u\to y$ 中的 $y$。新的出邻集是 $z$ 加所有后块，唯一出口为 $z\to u$。取 $zu,yu,yz$。\par
+\point 落在单点 $y$，且它之前至少有两点 $a,b$。新出邻是全部后块，无出口。取 $ab,ya,za$。这里 $z$ 是紧随 $y$ 的单点，只有第三条边需要时才会用到。\par
+\point 落在 $p_1$ 时取 $e_1,e_2,p_1p_2$。落在 $p_2$ 时取 $e_2,p_2p_1,p_3p_1$。\par
+新出邻集的内部边都未动。这些边符合相应的端点条件，且每次转移都使 $h-c$ 至少减少一。对 $h$ 归纳即得扩展上界。普通 B 下界沿用定理 IV.2 中的未动环论证。原多环区域以环开头，无须 $e_1,e_2$，自动满足扩展条件。证毕。\par
+\strong{首次超期的判据。} 给定目标 $M=t_A(G)+\delta_n$。如果已有一棵保证有限时间结束的普通 B 策略树，沿每个分支检查第一次出现 $i+d>M$ 的早晨。若每个这样的状态都满足扩展条件且 $i+d-M\le c$，就在该处换用定理 IV.3 的策略。没有超期的分支连判定日也在期限内，故全树合格。特别地，若 $s_B(G)\le M+1$，只需处理严格值为 $M+1$ 的起点，且在其严格策略树中每个首次超期点都属于原多环区域，就可用定理 IV.2 修正。另由定理 IV.2，若有 $s_B(G)\ge S(G)+2$，则多环规则也必有 $s_B^\triangle(G)>S(G)$。这些都是判据，没有保证任一张图必有合格的策略树。\par
+\topic{单星的局部兑现下界与两段传递图}
+本节只看原价。国王可否跳过、可否重翻，各自独立选择，共有四种规则。证明下界只需处理最宽松的 $S$，上界则只需处理最严格的 $s_B$。\par
+取一点 $v$，令 $Y=N^+(v)$，$Z=N^-(v)$，$m=|Y|$，$d=|Z|\ge1$，$e$ 为从 $Z$ 指入 $Y$ 的边数。写\par
+\eqline{r_0=\lfloor d/2\rfloor,\quad a=r_0+d-1,\quad p=\lceil\sqrt{a+e+6}\rceil,\quad n=m+d+1.}{}
+\result{IV.4}{定理 IV.4}{单星局部下界与两段传递图的精确值}{纯数学自洽}
+若 $e\le d-1$ 且 $m\ge2a+5p+1$，则 $S(G,v)\ge n+a$。$Y,Z$ 内部可任意。在相同的规模条件下，若 $e=0$ 且两段内部都传递，则四种兑现规则在 $v$ 出发和最坏起点两种口径下都恰为 $n+a$。\par
+\strong{首轮兑现。} 在 $N$ 点诱导子图中能按模块一的平局规则选取最大出度点时，使用第一轮分轮。若第 $\ell$ 天切下 $N-h$ 点，则当日局部出度为 $h$，兑现可得至少 $\ell+h$ 天。普通轮有 $\ell\ge N-h$，故下界为 $N$。唯一可能少一天的情形是首日就切下两点，当时初图必须有一个支配三角形，且国王必须翻环中不接触入口点的那条边。即使如此也有 $N-1$。罪犯只需每晨检查当天兑现是否已达到所需下界，无须预知国王当天翻哪条边。对诱导子图以外的操作均按跳过计。\par
+\strong{循环。} 从 $v$ 出发，反复走 $v\to y\to z\to v$。在第 $r$ 次返回 $v$ 当日操作后，初始为 $r=0$，设 $v\to Y$ 和 $Z\to v$ 分别缺少 $s,t$ 条，剩下的端点集合为 $Y',Z'$，大小分别为 $k=m-s$ 和 $\ell=d-t$。因为在 $v$ 的每一天不能翻星边，故\par
+\eqline{s+t\le 2r,\qquad |E(Z,Y')|\le L=3r+1-s-t+e.}{}
+这里 $E(Z,Y')$ 仅指从 $Z$ 指入 $Y'$ 的当前边。第一次遇到 $3r-s\ge a+p$ 或 $\ell\le1$ 时停止。由于 $3r-s\ge r+t$，必有 $r\le a+p$，每圈 $3r-s$ 至多上升五，故停止时和停止前都满足\par
+\eqline{k\ge3p+1+t,\qquad L\le a+p+5+e-t<p(p+1).}{}
+未停止时若 $\ell\ge p+1$，则 $L/k<p\le\ell-1$。若 $2\le\ell\le p$，由 $r+t<a+p$ 得 $k\ge3p+1+3t$，又 $L\le a+p-t+e$，所以\par
+\eqline{k(\ell-1)-L\ge f(\ell):=(\ell-1)(3p+1+3d-3\ell)-(a+p-d+\ell+e).}{}
+这里 $f(2)\ge 2p+3d-a-6>0$，且 $f(i+1)-f(i)=3p+3d-6i\ge0$ 对 $i\le\min(p,d)$ 成立。两种情形均有一个 $y\in Y'$ 胜过至少两个 $Z'$ 点。在 $y$ 当日国王只能破坏至多一条返回边，故仍可选 $z\in Z'$ 并从 $z$ 回到 $v$。\par
+\strong{转出。} 在 $H=G_{\mathrm{now}}[Y'\cup Z]$ 中，可以删去至多 $p-1$ 个 $Z$ 点，使所有最大出度点均在 $Y'$。设余下 $b$ 个 $Z$ 点，某个 $Y'$ 点的出度至少为 $b+(k-1)/2-L/k$。一个 $Z$ 点若达到这个度数，至少要胜过\par
+\eqline{(k+1)/2-L/k\ge(3p+2)/2-(p+1)/3>p+1}{}
+个 $Y'$ 点，其中 $p\ge3$。这样的点少于 $p$ 个，且这个必要条件与 $b$ 无关。把它们同时删除即可。若 $2L<k$，则 $L<(k+1)/2-L/k$，一个也不用删。\par
+若 $3r-s\ge a+p$，删去 $u\le p-1$ 点，按首轮兑现从剩余诱导子图的指定起点出发，得到\par
+\eqline{3r+1+(m+d-s-u)-1=n+3r-s-u-1\ge n+a.}{}
+\strong{只剩至多一条返回边。} 设 $3r-s<a+p$ 且 $t\ge d-1$。有 $r\ge r_0$，$k-2L\ge p+1+5t-2a-2e\ge p+3d-2-2a\ge p$，故可取 $u=0$。若 $r\ge r_0+1$，则 $3r-s-1\ge r+t-1\ge a$。只余 $r=r_0$。若 $t=d$，则 $d$ 为偶数，$s=0$，且 $3r-s-1=a$。若 $t=d-1$，则 $s\le\mathbf1_{2\mid d}$，有 $3r-s\ge a$。只须在 $H$ 中拿到完整的 $|H|$ 天。\par
+若 $H$ 无支配三角形，首轮兑现即可。若有，则三点均为最大出度点，都在 $Y'$，从而全胜 $Z'$ 唯一的点 $z$。当晚进入该三角形。若次日国王翻 $z\to v$，则在 $H$ 中等同跳过，不会出现特殊首轮。否则，经 $z$ 回到 $v$。此时 $r'=r_0+1$，$t'\ge d-3$，\par
+\eqline{k'-2L'=m-6r_0-8+s'+2t'-2e\ge5p-13>0.}{}
+仍可取 $u'=0$。又 $s'\le s+2$，所以 $3r'-s'-1\ge3r_0-s\ge a$。下界得证。\par
+\minor{传递两段的匹配策略}
+现设 $Y\to Z$ 且各自传递。按 $v,Y,Z$ 排列。国王每次尽量把 $Z\to v$ 修正。人在 $v$ 时，将 $Y$ 原末点与左邻交换一次，保留首点 $y_1$。只剩一条 $z\to v$ 而人在 $z$ 时，翻 $v\to y_1$，使 $y_1$ 全胜其余所有点，立即略去。\par
+记修正完成以前在 $v$ 的天数为 $q$，在最后一个 $z$ 受阻的天数为 $c$。受阻当夜若去更晚的 $Z$ 点，次日即可修正。若去 $v$，次日晚不能去 $z$，最迟再下一日修正。故 $c\le1$。两次访问 $v$ 之间至少两天，且末次访问以前至多修正 $d-1$ 条，故 $2(q-1)\le d-1+c$，即 $q\le r_0+1$。这也说明 $m-2\ge r_0+1$ 足以保证全部交换合法。\par
+最后修正日为 $j=d+q+c\le a+2+c$。此前既未在 $z$ 受阻且当天也未受阻时，至多到第 $d-1+q\le a+1$ 天，兑现总数至多为 $n+a$。受阻当日及之后至修正前，至多到第 $a+2$ 天，出度至多为 $n-2$，因为受阻时在 $Z$，其后已略去 $y_1$。这些估计对提前结束的分支也成立。最后修正当日人不在 $v$，按操作后计出度至多为 $n-2-c$。以后在传递序中严格右移，只需把翻边限制在身后，故每日出度至少下降一。因而任何一天兑现，连同此前已用天数总共至多为 $n+a$。\par
+后续每天记前一日所在为 $w$。若 $w\in Y$，翻 $w$ 与 $v$ 的边。若 $w\in Z$，翻 $w$ 与 $y_1$ 的边。前一种情形若已略去 $y_1$ 则 $w\ne y_1$，后一种情形 $y_1$ 和 $w$ 都已在身后。各边均未使用，且互异，判定日也可照做。这给出最严格的兑现规则的上界。结合上述下界即得定理。特别地，仍有 $t_A(G,v)\ge n+a-\lfloor(n-1)/3\rfloor$。\par
+两段传递的构造正是模块一中把所有逆边集中在一个星心的强连通族。这里还允许两段内部任意，并在给定范围内允许部分反向跨边，仍能证明相同的兑现下界。\par
+\topic{四至十城的全量检验与逐点反例}
+\result{IV.5}{定理 IV.5}{小阶全量比较及十城起的逐点反例}{计算机辅助证明}
+四至十城共 $9\,932\,000$ 张非同构图，每张都满足 $s_B(G)=S(G)$ 和逐点 $t_B(G,x)\le S(G,x)$。表中“各自最大”指 $t_A,t_B$ 在该阶图上分别取最大值，两者恰好相等。“最大差”先在同一图上相减，再对图取最大值。“取等”指达到最大差。自同构能互换的起点也分开计。这里的穷举没有覆盖原题的 $n\ge48$。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.1\dimexpr\linewidth-12\tabcolsep\relax}M{0.18\dimexpr\linewidth-12\tabcolsep\relax}M{0.19\dimexpr\linewidth-12\tabcolsep\relax}M{0.19\dimexpr\linewidth-12\tabcolsep\relax}M{0.14\dimexpr\linewidth-12\tabcolsep\relax}M{0.2\dimexpr\linewidth-12\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 城数 & \color{white}\bfseries 非同构图 & \color{white}\bfseries 标记起点 & \color{white}\bfseries 各自最大 & \color{white}\bfseries 最大差 & \color{white}\bfseries 取等图数\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 城数 & \color{white}\bfseries 非同构图 & \color{white}\bfseries 标记起点 & \color{white}\bfseries 各自最大 & \color{white}\bfseries 最大差 & \color{white}\bfseries 取等图数\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+4 & 4 & 16 & 4 & 1 & 1\\
+\rowcolor{mist} 5 & 12 & 60 & 5 & 1 & 4\\
+6 & 56 & 336 & 7 & 1 & 9\\
+\rowcolor{mist} 7 & 456 & 3,192 & 10 & 2 & 1\\
+8 & 6,880 & 55,040 & 11 & 2 & 2\\
+\rowcolor{mist} 9 & 191,536 & 1,723,824 & 15 & 2 & 8\\
+10 & 9,733,056 & 97,330,560 & 18 & 3 & 1\\
+\end{longtable}\endgroup
+七城和十城仅传递图取等。八城另有把 $1\to4$ 反转的一类，两者均有 $(t_A,t_B)=(6,8)$。九城除传递图外，还有反转 $1\to j$ 的七类，$3\le j\le9$。其中 $j=3$ 时为 $(6,8)$，其余为 $(7,9)$。十城的传递图为 $(7,10)$，十城两种差的图数分布为\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.24\dimexpr\linewidth-10\tabcolsep\relax}M{0.19\dimexpr\linewidth-10\tabcolsep\relax}M{0.19\dimexpr\linewidth-10\tabcolsep\relax}M{0.19\dimexpr\linewidth-10\tabcolsep\relax}M{0.19\dimexpr\linewidth-10\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 整图差值 & \color{white}\bfseries 0 & \color{white}\bfseries 1 & \color{white}\bfseries 2 & \color{white}\bfseries 3\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 整图差值 & \color{white}\bfseries 0 & \color{white}\bfseries 1 & \color{white}\bfseries 2 & \color{white}\bfseries 3\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+$t_B-t_A$ & 8,621,649 & 1,110,779 & 627 & 1\\
+\rowcolor{mist} $S-t_B$ & 1,723,185 & 7,672,969 & 336,889 & 13\\
+\end{longtable}\endgroup
+四至九城共 1,782,468 个标记起点全有 $s_B=S$，从而四种原价规则逐点相等。十城有 31 张图各一个指定起点满足 $s_B=S+1$，其余起点相等。31 个例外在同一起点的 $(S-t_A,t_B-t_A)$ 分别有 18 个 $(0,0)$、12 个 $(1,0)$ 和 1 个 $(1,1)$，因此仍有 $t_B\le S$。每个例外的 $S(G,x)+1=S(G)$，故图值相等。\par
+\minor{穷举依据}
+初图按同构类存储。逐次添加一个新点，枚举它与所有旧点的方向。非正则图只保留新增点取得最小颜色的情形，最高位的颜色指标为出度。偶数阶在这一步之前还用最小出度预筛。每张图删去一个最小颜色点再将其添回，说明每个同构类都可这样生成。以出度及出邻出度分布作不变着色，按颜色排序，并列组枚举全部排列，在候选标号中取最小编码。对正则图先遍历一个根点，用到该根的出邻集内的出度细化颜色。若有多种规范排列，等值起点通过自同构轨道补齐。编码的每一位对应一条边，故不同构的图不可能有同一规范编码。\par
+设 $W_k(G,x)$ 表示还剩 $k$ 天时能否保证结束，$W_0$ 恒假。必须存在合法动作 $e$，对每个 $y\in N^+_G(x)$，后继均有 $W_{k-1}(G^e,y)$。可跳过时增加空动作。原价兑现时另须 $d_G^+(x)<k$。出邻为空时仍检查当日动作。对 A 和 $S$，按期限递增，从动作后的图反向枚举可能的前图即可。对 B 和 $s_B$，把已翻边集合一起送入递归，每步只选新边。普通 B 以同一图和位置的普通 A 值为下界，严格原价 $s_B$ 以宽松原价 $S$ 为下界。相应下界超过所剩天数时可直接判败。若记录一次成功策略所需边的并集，则它与已翻边不相交时仍可用。若失败只需禁用集合 $F$，则禁用更多边也失败。计算中只在完整状态标签及相应集合条件均符合时复用这两种记录。\par
+对宽松和严格兑现值不同的 31 条记录，另以原标号逐一复查。对代表例还检验仅禁第一条边的重用，分支递归只借宽松表作下界。\par
+\strong{任取宽松最优首翻可能失败。} 六城在自然序中的逆边仅有 $3\to2,5\to3,6\to3$。从 1 起步，宽松值为 6。首翻 $2\to5$ 后各点宽松值为 $(6,4,4,5,5,4)$，所以是最优首翻。罪犯走 4 后，国王须把 5、6 的值同时压到 4 以内。在十条可翻边及跳过中，只有翻回 $\{2,5\}$ 可行。首日另选 $\{2,3\}$ 却可以避免重用。对四至六城的所有最优非跳过首步，若以后只禁首翻边，相应失败数与总数之比分别为 $0/9,0/43,4/398$。\par
+\minor{十城图 6967145 及任意全胜前缀}
+按 $1,\ldots,10$ 排，在所有从小指向大的边中，只把下列各对改为从大指向小。\par
+\eqline{\begin{aligned}
+ &(2,1),(4,2),(4,3),(5,2),(6,4),(7,4),(8,2),(8,5),\\
+ &(9,4),(9,6),(9,8),(10,4),(10,5),(10,9).
+\end{aligned}}{}
+从 $2$ 出发，$t_A=t_B=S=13$，$s_B=14$。以下两行给出宽松规则的逐点值。第二行仅翻转 $\{5,10\}$。\par
+\eqline{\begin{array}{c|rrrrrrrrrr}
+ x&1&2&3&4&5&6&7&8&9&10\\\hline
+ S(G,x)&13&13&13&14&14&13&13&14&13&13\\
+ S(G^{\{5,10\}},x)&12&13&12&13&13&12&12&13&12&12
+\end{array}}{}
+若要求兑现值至多 13，即使允许跳过，首日也只有翻 $\{5,10\}$ 可行。六个后继是 $1,3,6,7,9,10$。次日若在 $3$，可选 $\{2,8\}$ 或 $\{2,4\}$，在其余五点则只能选 $\{2,8\}$。对每个后继，以后若单独禁止再翻 $\{5,10\}$，即使其他边可以无限重翻且可以跳过，均已无法保证余下 12 天。这条边在某条延续分支上必须翻回。第二天还不能翻回它，冲突要在后面才显现。\par
+因此每个 $n\ge10$ 都存在一张图和一个起点，使 $t_A=t_B=S=13$ 且 $s_B=14$。\par
+在十点例子前加任意 $n-10$ 个全胜旧图的点，内部方向任意，起点仍为 $2$。国王完全在旧图内操作，可保持旧图之外不可达，给出所有相应上界。反向，罪犯可只走旧点。宽松兑现在旧图以外的操作均按跳过，旧图内兑现不比全图多，故 $S\ge13$。禁止重翻时即使允许跳过仍有 $s_B\ge14$，所用的是上一段核验的更强失败条件。普通 B 的下界 $13$ 则须注意跳过可能带来的变化。对十点值表的全部记录，复核程序另检验 $t_A(G,x)\le 1+\max_{y\in N^+(x)}t_A(G,y)$，空集最大值取零。于是增加跳过选项不能降低任何值，否则取最小的失败期限，用前一层的原值即得矛盾。特别地，十点例子允许跳过和任意重翻、无兑现时，12 天也不能保证结束。因此普通 A、B 在扩展图中都至少为 13。新增点不会改变这个指定起点的四个数。图级等式不能由此推翻，因为新增点也可以做起点。\par
+\minor{九城尾图的另一种无穷扩展}
+任取一个九城代表 $F$，构造 $T_k\to F$。在 $k=1,2$ 时，各 191,536 个构造均已验证四种原价规则逐点相等。其中 69,634 种 $F$ 在 $k=2$ 时整图值为 11，且从首点有完全不翻首点关联边的严格策略。\par
+对这批 $F$ 及一切 $k\ge2$，仍有 $s_B=S=9+k$。同时保持从首点不翻首点关联边的性质。由 $k=2$ 归纳。从首点先翻前缀第二、三点间的边，交换二者顺序。若走到新的第二点，在剩余图中唯一已翻边接触新首点，归纳策略不会用它。若跳得更远，保留一个 $T_{k-2}\to F$ 后段即可，已翻边不在其中。$k=3$ 时这个后段为 $T_1\to F$，从 $T_2\to F$ 投影知其宽松值至多 11，另由 $k=1$ 的逐点等式给出相同严格上界。原首点以外的初始起点直接用删去首点后的归纳策略。首点当晨兑现给出匹配下界。结合定理 IV.1，整个扩展族满足原猜想上界。\par
+\topic{一步补偿与锁边的共同端点}
+记 $F^e$ 为图 $F$ 上先翻一条边 $e$ 后的图，$e=\varnothing$ 表示跳过。$\mathcal A_y$ 为跳过及所有不接触 $y$ 的边。对于正整数 $D$，记\par
+\eqline{\mathcal B_D(v)=\{e:S(F^e,v)<D\}.}{}
+这里在定义坏动作集时先允许任意边，包括接触 $v$ 的边，因为首晨人还在 $y$。一旦固定 $y$，才与 $\mathcal A_y$ 取交集。\par
+\result{IV.6}{引理 IV.6}{一步补偿的充分条件与充要情形}{纯数学自洽}
+若 $\varnothing\ne C\subseteq N_F^+(y)$，且\par
+\eqline{\mathcal A_y\cap\bigcap_{v\in C}\mathcal B_D(v)=\varnothing,}{}
+则 $S(F,y)\ge D+1$。当 $d_F^+(y)+1\le D$ 且 $C=N_F^+(y)$ 非空时，这是充要条件。\par
+\strong{证明。} 首日国王无论怎样合法行动，出邻集均不变，总有一个 $v\in C$ 的次晨宽松值至少为 $D$。走到它，已用的一天与这 $D$ 天相加即得。反之若存在共同坏动作，国王首日使用它，所有落点都至多要 $D-1$ 天，连同首日不超过 $D$。首晨兑现也不超过 $D$。证毕。\par
+两条可直接使用的推论如下。\par
+\point 若 $S(F,x)=D$，所有单边预翻和跳过均不能使它低于 $D$，那么\strong{每个} $y\to x$ 都有 $S(F,y)\ge D+1$。只需对 $x$ 做一次鲁棒性检验。\par
+\point 若 $x$ 本身达到 $D=S(F)$，则对每个 $y\to x$，国王必有一条避开 $y$ 的边，翻后能同时把 $y$ 的\strong{全部}出邻压到至多 $D-1$。跳过不行，因为 $x$ 仍值 $D$。故最坏点还发生严格障碍的反例，必须同时具备这种首日降值能力和后续禁重翻的困难。若 $s_B(F,x)>S(F)$ 而 $x$ 并非宽松最坏点，也须在图阈值 $D=S(F)$ 检查共同坏动作，此时不能排除跳过。\par
+这个引理只用宽松规则。更强的问题是能否仅从严格超支推出某个 $y$ 自动满足空交条件。下面给出这 31 例中如何\strong{从锁边选出 $y$}，再用独立的宽松下界证实空交。对任意图，第二步还没有从第一步演绎出来。\par
+\minor{哪条已用边会被迫翻回}
+\result{IV.7}{定理 IV.7}{三十一张图的共同端点与双落点应答}{计算机辅助证明}
+记 $G$ 为任一十城例外图，$x$ 为指定例外点，$D=S(G,x)$，$H_r=G\to T_r$。20 张有 $D=13$，11 张有 $D=14$。\par
+对每张十城图，从指定 $x$ 出发存在一套罪犯应对，使任何保证 $D$ 天的宽松原价策略沿该应对都要发生第一次重翻。首次重翻的对象是开局第 $j$ 天翻过的边，其中 $j=D-12\in\{1,2\}$。第一次重翻时含当天的剩余预算属于 $\{2,4,5\}$。对同一张图，所有被这套应对逼出的候选边都有一个共同端点 $y$，并满足 $y\to x$（方向按初图）。这是存在一套逼迫应对的断言，不要求每条对局路径都会重翻。\par
+核验器在尚未重翻时记录已翻边集、当前位置、剩余天数和第 $j$ 天的边。它对每个状态检查跳过与每条合法边。若国王的选择让某个落点即使可以重翻也已来不及，就转入独立的宽松下界。其余新边或跳过必须有一个应答继续到下一层。若选择旧边，要么已经来不及，要么它恰为指定日记录的边，且剩余预算属于上述集合。天数严格下降，因而直接归纳即可。这同时排除了“只要允许跳过便能避开锁边”的解释。核验覆盖 389 个跟踪状态、14,393 个动作。锁边日期结论只对十城原局作出。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.21\dimexpr\linewidth-8\tabcolsep\relax}M{0.1\dimexpr\linewidth-8\tabcolsep\relax}L{0.25\dimexpr\linewidth-8\tabcolsep\relax}L{0.44\dimexpr\linewidth-8\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 十城分组 & \color{white}\bfseries 图数 & \color{white}\bfseries 第 $j$ 天锁边在初图的方向 & \color{white}\bfseries 选点与应答\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 十城分组 & \color{white}\bfseries 图数 & \color{white}\bfseries 第 $j$ 天锁边在初图的方向 & \color{white}\bfseries 选点与应答\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+$D=13, x=2$ & 19 & 第 1 天 $u\to y$ & 取收点 $y$，总是走 $x$。十城的 45 条预翻和跳过全部能守住 $D$\\
+\rowcolor{mist} $D=14$，第一组 & 9 & 第 2 天 $y\to x$ & 取发点 $y$，仅翻 $\{3,x\}$ 时改走 $z=4$\\
+5897792 & 1 & 第 2 天 $5\to6$ & $x=4,y=5,z=6$，有 4 种切换\\
+\rowcolor{mist} 5902742 & 1 & 第 2 天 $6\to5$ & $x=4,y=6,z=5$，有 3 种切换\\
+6991680 & 1 & 第 1 天 $8\to4$ 或 $7\to4$ & $x=6,y=4,z=2$，有 6 种切换\\
+\end{longtable}\endgroup
+最后三行需要改走 $z$ 的无向点对分别为\par
+\point 5897792 为 $(1,3),(2,3),(3,4),(3,8)$。\par
+\point 5902742 为 $(1,3),(3,4),(5,10)$。\par
+\point 6991680 为 $(1,2),(2,3),(2,5),(2,6),(6,9),(6,10)$。\par
+例如 6967145 的 $x=2,D=13$。逼出的首日边初向 $10\to5$。若从 $y=5$ 开始，国王第一天连这条边都不能翻。更强的是，任意一次预翻后，2 号的宽松值都至少为 13。因此从 5 号走到 2 号保证至少 14 天。6991680 有两条候选锁边，公共端点 4 恰是全图唯一的宽松最坏点，始终只走 6 会失败。\par
+\minor{切换有时确实必要}
+十城从 $y$ 起步有 $1+\binom92=37$ 种合法首日动作，十一城有 $1+\binom{10}2=46$ 种。对每张图的全部动作，程序分别证明十城可走到宽松值至少 $D$ 的 $x$ 或 $z$，十一城可走到至少 $D+1$ 的 $x$ 或 $z$。两种阶数需要改走的旧边清单完全一致。首组 19 张在十城还额外检查了触及 $y$ 的边。\par
+仅凭 $z$ 的下界并不能证明必须换路。另对全部 $9+4+3+6=22$ 组“图与首翻”验证了 $S(G^e,x)\le D-1$。同一上界策略接一汇点后至多增一天，所以十一城也不能走 $x$ 保住目标。共核验 16,757 个策略状态、30,209 个落点。结论是\strong{必须放弃 $x$，而指定的 $z$ 足够}，未断言 $z$ 唯一。\par
+因此在 31 张图上，锁边共同端点 $y$ 和至多两个应答给出了 $S(G,y)\ge D+1$ 以及 $S(H_1,y)\ge D+2$。这是由应对策略证明补偿的一条具体途径。单凭锁边接触 $y$ 只能禁止首日翻该边，不能保证别的首翻无效。\par
+两阶合计 44 个必须放弃 $x$ 的“图、阶数和首翻”组合。两组下界另核对 4,379,731 条宽松记录、28,729,894 个动作和 236,018 条扩展记录、10,856,828 个动作。6967145 也可取 8 得到宽松最坏值。这里特选 5，是因为它兼为锁边端点。\par
+\minor{逐图核对锁边与应答}
+$j$ 是锁边初翻日。“初向”按十城初图。“余日”是首次重翻时含当天的剩余预算。表中的锁边和余日列出核验器允许的候选集合。沿上述逼迫应对，任何宽松最优策略都只能落在这些集合内，未证明每一项都能由某套宽松最优策略实现。“切换”是从 $y$ 开始须放弃 $x$ 的合法首翻数，在十城和十一城相同。$z=x$ 表示不必切换。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.05}{13.2}\selectfont\begin{longtable}{M{0.17\dimexpr\linewidth-18\tabcolsep\relax}M{0.06\dimexpr\linewidth-18\tabcolsep\relax}M{0.06\dimexpr\linewidth-18\tabcolsep\relax}M{0.06\dimexpr\linewidth-18\tabcolsep\relax}M{0.07\dimexpr\linewidth-18\tabcolsep\relax}M{0.06\dimexpr\linewidth-18\tabcolsep\relax}M{0.18\dimexpr\linewidth-18\tabcolsep\relax}M{0.21\dimexpr\linewidth-18\tabcolsep\relax}M{0.13\dimexpr\linewidth-18\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 图号 & \color{white}\bfseries $x$ & \color{white}\bfseries $y$ & \color{white}\bfseries $z$ & \color{white}\bfseries $D$ & \color{white}\bfseries $j$ & \color{white}\bfseries 初向 & \color{white}\bfseries 余日 & \color{white}\bfseries 切换\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 图号 & \color{white}\bfseries $x$ & \color{white}\bfseries $y$ & \color{white}\bfseries $z$ & \color{white}\bfseries $D$ & \color{white}\bfseries $j$ & \color{white}\bfseries 初向 & \color{white}\bfseries 余日 & \color{white}\bfseries 切换\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+5865958 & 5 & 6 & 4 & 14 & 2 & $6\to 5$ & 2,4,5 & 1\\
+\rowcolor{mist} 5865959 & 5 & 6 & 4 & 14 & 2 & $6\to 5$ & 5 & 1\\
+5866599 & 6 & 9 & 4 & 14 & 2 & $9\to 6$ & 4 & 1\\
+\rowcolor{mist} 5868618 & 5 & 10 & 4 & 14 & 2 & $10\to 5$ & 2,4,5 & 1\\
+5868622 & 5 & 10 & 4 & 14 & 2 & $10\to 5$ & 5 & 1\\
+\rowcolor{mist} 5871087 & 5 & 7 & 4 & 14 & 2 & $7\to 5$ & 5 & 1\\
+5873468 & 5 & 6 & 4 & 14 & 2 & $6\to 5$ & 5 & 1\\
+\rowcolor{mist} 5873470 & 5 & 6 & 4 & 14 & 2 & $6\to 5$ & 2,4,5 & 1\\
+5873650 & 5 & 6 & 4 & 14 & 2 & $6\to 5$ & 2,4,5 & 1\\
+\rowcolor{mist} 5897792 & 4 & 5 & 6 & 14 & 2 & $5\to 6$ & 4,5 & 4\\
+5902742 & 4 & 6 & 5 & 14 & 2 & $6\to 5$ & 4,5 & 3\\
+\rowcolor{mist} 6860101 & 2 & 6 & 2 & 13 & 1 & $8\to 6$ & 4,5 & 0\\
+6860107 & 2 & 6 & 2 & 13 & 1 & $8\to 6$ & 4,5 & 0\\
+\rowcolor{mist} 6966980 & 2 & 5 & 2 & 13 & 1 & $8\to 5$ & 4 & 0\\
+6967141 & 2 & 5 & 2 & 13 & 1 & $10\to 5$ & 5 & 0\\
+\rowcolor{mist} 6967145 & 2 & 5 & 2 & 13 & 1 & $10\to 5$ & 2,4,5 & 0\\
+6969644 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 5 & 0\\
+\rowcolor{mist} 6969648 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 2,4,5 & 0\\
+6969651 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 2,4,5 & 0\\
+\rowcolor{mist} 6969653 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 5 & 0\\
+6972214 & 2 & 6 & 2 & 13 & 1 & $9\to 6$ & 4 & 0\\
+\rowcolor{mist} 6973654 & 2 & 5 & 2 & 13 & 1 & $9\to 5$ & 5 & 0\\
+6973656 & 2 & 5 & 2 & 13 & 1 & $9\to 5$ & 2,4,5 & 0\\
+\rowcolor{mist} 6975469 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 2,4,5 & 0\\
+6975472 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 5 & 0\\
+\rowcolor{mist} 6980861 & 2 & 5 & 2 & 13 & 1 & $10\to 5$ & 4,5 & 0\\
+6984197 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 4,5 & 0\\
+\rowcolor{mist} 6984199 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 4,5 & 0\\
+6990912 & 2 & 5 & 2 & 13 & 1 & $9\to 5$ & 4,5 & 0\\
+\rowcolor{mist} 6991680 & 6 & 4 & 2 & 13 & 1 & $8\to 4,7\to 4$ & 5 & 6\\
+6995595 & 2 & 5 & 2 & 13 & 1 & $6\to 5$ & 4,5 & 0\\
+\end{longtable}\endgroup
+\topic{加一个汇点后，三日修正的逐点比较失效}
+\result{IV.8}{定理 IV.8}{十一城投影与任意阶的三日修正反例}{计算机辅助证明}
+每张例外图在 $H_1$ 上的指定点都有\par
+\eqline{S(H_1,x)=s_B^\triangle(H_1,x)=D+1,\qquad \widehat s_B(H_1,x)=s_B(H_1,x)=D+2.}{}
+在 $H_1$ 前增加任意全胜前缀，方向任意，指定起点仍保持这四个数。于是对每个 $n\ge11$ 都有 $\widehat s_B>S$ 的逐点反例。\par
+\minor{任意旧图的投影必要条件}
+设一张任意大小的旧图增加一个初始汇点 $w$。国王可跳过，仍不能重翻。把三日折扣放宽为三点未动环向外有零条或一条出边，如有则须未用。设国王有 $K$ 天胜策。沿罪犯一直留在旧点的分支，在某个早晨记当前位置为 $u$，剩 $k$ 天，已翻旧边集为 $F$。记\par
+\eqline{d=|N^+(u)\setminus\{w\}|,\qquad p=K-k-|F|,\qquad R=N^+(w).}{}
+翻新城关联边在旧图上相当于跳过，所以 $p$ 是投影后跳过的总次数。$R$ 只增不减，$|R|\le p$，且 $w$ 的全部出边均已锁定。下文所说的邻点均指出邻。\par
+\strong{投影引理。} 总有 $k\ge d+1$，唯一容许的例外是 $k=d=3$ 且旧邻在旧图中符合放宽的三日折扣。若 $p\le2$，则更有 $k\ge d+2$。\par
+第一句由当晨兑现得出。删去 $w$ 若少算一个邻点，已能抵消一天折扣。若邻点不变，删点后只会减少出口。下证第二句。\par
+若 $u\notin R$，则 $u$ 还指向 $w$。任何含 $w$ 的有向环都用到锁边，不能折扣。若 $u\in R$，即使恰有三个旧邻，也至少有两个指向 $w$，仍不能折扣。因此只须排除 $u\in R$ 且 $k=d+1$。在所有纯旧点路径上取满足此条件且 $p\le2$、$k$ 最大的节点。记 $u$ 当日动作后的新城出邻为 $R'$。\par
+\minor{情形一，有旧邻 $y\notin R'$}
+罪犯可走 $u\to y\to w\to u$。在 $y$ 当日不能动 $y\to w$，在 $w$ 当日不能动 $w\to u$，且后一条早已锁定。若 $k\le3$ 已超期。否则回到 $u$ 时旧出度至少 $d-2$，只剩 $k-3=d-2$ 天。此分支经过了 $w$，直接看新图当晨报价，必须恰有 $d=5,k=6$ 且触发三日折扣。\par
+这要求在 $y,w$ 两日恰好各删去 $u$ 的一条旧出边，设被删的邻点为 $a,b$，余下三邻为 $\mathcal N$。因 $|R'|\le3$ 且含 $u$，$\mathcal N$ 至少有一个点指向 $w$。这用尽唯一出口，所以 $R'$ 正好是 $u$ 和 $\mathcal N$ 中两点，$a,b$ 都胜 $\mathcal N$ 且都指向 $w$。在最初 $u$ 的操作后，$a,b$ 中的胜者就已经至少有五条出边。若改走到它，只余五天，可立即兑现六天，矛盾。\par
+\minor{情形二，全部 $d$ 个旧邻都在 $R'$}
+此时 $k=d+1\le |R'|\le3$。因初始 $R$ 为空，存在上一站 $z$，且 $z\to u$。\par
+\strong{若 $z\notin R$，} 前一夜也可去 $w$，故 $|R|\le k-1$，这里 $|R|\le2$ 不能折扣。若 $d=0$ 则 $u\in R$ 已使此式矛盾。否则必有 $|R|=k-1$，$u$ 当日必须把唯一尚未纳入的邻点 $y$ 翻入 $R'$。若 $z\to y$，改走 $z\to y\to w$，此时只余 $k-1$ 天且 $w$ 至少有 $k-1$ 个邻点，三日折扣也救不了。若 $y\to z$，走 $u\to y\to z$，在 $y$ 当日不能同时去掉 $z\to u,z\to w$，到 $z$ 只余 $k-2\le1$ 天，仍败。\par
+\strong{若 $z\in R$，} $R'$ 还须多含一个 $z$，故 $d\le1$。当 $d=1$，必有 $R=\{z,u\}$，$u$ 当日须把唯一邻点 $y$ 翻入 $R'$。次日 $y$ 必为汇点，所以 $z$ 操作后已有 $z\to y$。当 $d=0$，仅用 $z\to u$ 即可。因 $z$ 当天不能翻关联边，$z$ 早晨已在 $R$。两者都说明 $z$ 早晨旧度至少 $d+1$，余 $k+1\le3$ 天，投影跳过仍至多两次。由无折扣知旧度只能等于 $d+1$，与 $k$ 的最大性矛盾。证毕。\par
+\minor{证明三十一项下界}
+假设从 $H_1,x$ 能在 $K=D+1$ 天成功。只沿罪犯一直留在旧城的分支考察。每次翻旧边，投影也翻该边。每次翻新城关联边或跳过，投影都跳过。此处允许任意多次跳过，每个旧出邻仍可由罪犯选择。若旧出度为零，直接判国王成功，但仍须先过当晨的必要条件。\par
+由投影引理，只须把初图、旧边掩码 $F$、当前点 $u$ 和期限 $k$ 交给检查器。它从 $K-k-|F|$ 恢复 $p$。检查器在 $(p,k)=(2,6)$ 还刻意放宽，只用引理第一句。任何真正的胜策都能通过这一较弱检查，所以连投影都失败就足够了。\par
+在投影失败表中，若一行没有直接违反当晨条件，就必须有旧出邻。枚举跳过及每一条避开 $u$ 的未用旧边。对每个动作，逐一检查是否至少有一个旧出邻满足下列三项之一。\par
+1. 次晨违反投影引理的必要条件。\par
+2. 次晨状态在同一根的失败表中，剩余天数减一。\par
+3. 次晨的旧图在宽松原兑现下，给 $k$ 天也失败。理由是，投影若能用 $k-1$ 天成功，按同一策略允许重翻并恢复原价，最多只多一天。宽松失败下界在这里必须用 $k$，只用 $k-1$ 不够。\par
+宽松失败表可以直接兑现，或证明次晨必能兑现。剩 $a$ 天时，若一个出邻度数已达 $a$，或两个出邻度数都至少 $a-1$，一步至多使一人的出度减少一，故次晨必能超期。也可删去当前位置以外的一点，只走子图，外部操作算跳过。其余记录逐动作反驳。按请求的（天数，点数）作字典序归纳，证明表列期限至少 $a$ 的记录均在 $a$ 天失败。动作后只需请求 $a-1$ 天，删点后仍请求 $a$ 天但点数更小。重标号时同时置换图和落点，核对完整图键。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.44\dimexpr\linewidth-6\tabcolsep\relax}L{0.24\dimexpr\linewidth-6\tabcolsep\relax}L{0.32\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 十一城失败证书 & \color{white}\bfseries 失败记录 & \color{white}\bfseries 逐个核验的动作\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 十一城失败证书 & \color{white}\bfseries 失败记录 & \color{white}\bfseries 逐个核验的动作\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+十城宽松子问题 & 14,263,201 & 94,991,791\\
+\rowcolor{mist} 十一城投影 & 2,063,230 & 66,702,851\\
+\end{longtable}\endgroup
+\minor{上界与推广}
+十城指定点有 $S,\widehat s_B$ 的 $D$ 天策略和 $s_B$ 的 $D+1$ 天策略。宽松 $D-1$ 天、严格原价 $D$ 天都失败。由定理 IV.2，十城 $s_B^\triangle=\widehat s_B=D$。将原价策略照搬到十一城，不碰新边，旧点每晨报价至多增加一天。抵达汇点前至多翻了 15 条旧边，在 45 条中再选一条即可完成判定日。十一城指定点的宽松 $D$ 天失败下界由独立证书给出，后文还会从双尾下界反推。投影失败与原价上界合起来给出 $\widehat s_B=s_B=D+2$。\par
+三日策略中确实需要减一天的状态，加汇点后出邻恰为一个环接一个单点，仍满足多环条件。所以 $s_B^\triangle\le D+1$，由定理 IV.2 得到等号。\par
+再加任意全胜前缀，上界不碰前缀。下界只走原十一点，外部操作算跳过。删掉前缀若少了出邻，少算的至少一天抵消三日折扣。出邻未少时，原三角形的出口只会减少，零或一出口均已纳入检查。因此 $\widehat s_B$ 仍至少为 $D+2$。宽松原价下界也保留，多环下界由 $s_B^\triangle\ge\widehat s_B-1$ 得到。这个投影没有保证原起点变成全图最坏点。\par
+\topic{双尾下界与十至十二城逐图比较}
+\result{IV.9}{引理 IV.9}{每个入邻有两条不同的二步路时的宽松下界}{纯数学自洽}
+设 $F$ 有 $N$ 点。若每个指向 $x$ 的点 $w$ 都至少有两个不同的中间点 $u$ 满足 $x\to u\to w$，则 $S(F,x)\ge N$。\par
+先说明阈值记账法。记 $t$ 为已计入的操作日数，$h$ 为不超过当前位置出度的非负整数，$p=N-h$。令\par
+\eqline{E_h=\sum_v(d^+(v)-h)_+,\qquad A=\binom{p-1}{2}-E_h+t.}{}
+若某天早晨操作前或刚操作完有 $A\ge1$，则可保证总天数至少为 $N$。在固定阈值下每次操作含跳过都使 $t$ 增一，$E_h$ 至多增一。若失去出边的点原先出度大于 $h$，则 $E_h$ 不增。每段首日做完操作后，设当前位置为 $v$，$\mathcal N=N^+(v)$，$P=V\setminus \mathcal N$。若 $|\mathcal N|=h$ 且 $P\to \mathcal N$，则 $E_h=\binom p2$，所以 $A=t-p+1\ge1$。在这一天早晨兑现即可得 $t+h\ge N$。虽然这里按操作后的图识别该情形，操作不改变 $v$ 的出度，罪犯只要在早晨检查该日兑现是否已够 $N$ 即可。\par
+其余情况 $\mathcal N$ 非空。在 $\mathcal N$ 及经 $\mathcal N$ 一步可达的其他点中取最高出度 $M$。若 $\mathcal N$ 内有这样的点，就一步走到它。否则经 $v\to u\to w$ 去出度为 $M$ 的点 $w$。次日操作不能翻 $uw$，故走到 $w$ 后的出度至少为 $M-1$。两种情形的段末出度都不小于段首操作后 $\mathcal N$ 内的最大出度。\par
+将 $h$ 降到它和段末出度中的较小者 $h'$。记账时把每次降一排在首日操作之后、可能的第二日操作之前。降一使 $A$ 增加 $p-1-\#\{v:d^+(v)\ge h\}$，使用下降前的 $p,h$。若需下降，首日操作后 $\mathcal N$ 中均不超过 $h'$。若 $|\mathcal N|>h$（此处取段初阈值），$P$ 至多有原来的 $p-1$ 点。若 $|\mathcal N|=h$，必有 $P$ 中一点经 $\mathcal N$ 可达。一步走时该点出度至多 $h'$，两步走时可取 $w$，它至多为 $h'+1$。所以唯一可能的负增量是两步走的最后一次下降，且 $M=h'+1$，增量至少为 $-1$。此时第二天 $w$ 必失去一条出边，按新阈值的记账至少增加一，补回损失。每段后仍有 $A\ge1$。无限走下去也足以超过任意固定期限，这就证明了记账断言。\par
+回到引理。首日操作后，每个入邻仍可经至少一条二步路到达。若 $x$ 为最大出度点，取 $h=d^+(x)$，已计首日，$E_h=0$。若某个出邻为最大出度点，第二天早晨在该点取它的出度为 $h$，也有 $t=1,E_h=0$。两者均满足 $A\ge1$。\par
+否则全部最高出度 $M$ 的点组成的集合 $K$ 都在入邻中。取 $w\in K$，经某个 $u$ 两步去 $w$。若第二天 $w$ 没有失去出边，第三天早晨以其出度为 $h$，则 $E_h\le1,t=2$。若失去一条，取 $h=M-1$，$p=N-M+1$。首日操作后每个 $K$ 中的点共输 $p-2$ 场，且至少输给 $K$ 外的一个中间点。因此 $(|K|-1)/2\le p-3$。这时首日操作后的 $E_h$ 为 $|K|$，第二天它不会增加，故\par
+\eqline{A\ge\binom{p-1}{2}-(2p-5)+2\ge2.}{}
+记账断言完成了引理。特别地，证明不要求罪犯预知国王将来的操作。\par
+\result{IV.10}{定理 IV.10}{三十一张图的旧点平移与全部起点的比较}{计算机辅助证明}
+对 31 张图的全部 310 个旧起点 $v$，有\par
+\eqline{S(H_r,v)=S(G,v)+r\quad (r=0,1,2).}{}
+\eqline{\boxed{t_B(H_r,v)\le s_B^{\mathrm{ext}}(H_r,v)\le s_B^\triangle(H_r,v)\le S(H_r,v)}}{}
+第二式适用于 $r=0,1,2$ 时所有起点 $v$，包括传递尾段中的新点。每张图都满足下表，末列为 $S(H_r)=s_B(H_r)$。指定点 $x$ 的三日修正与多环修正须分开。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.17\dimexpr\linewidth-12\tabcolsep\relax}M{0.15\dimexpr\linewidth-12\tabcolsep\relax}M{0.15\dimexpr\linewidth-12\tabcolsep\relax}M{0.19\dimexpr\linewidth-12\tabcolsep\relax}M{0.19\dimexpr\linewidth-12\tabcolsep\relax}M{0.15\dimexpr\linewidth-12\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 图 & \color{white}\bfseries $S(H_r,x)$ & \color{white}\bfseries $s_B(H_r,x)$ & \color{white}\bfseries $\widehat s_B(H_r,x)$ & \color{white}\bfseries $s_B^\triangle(H_r,x)$ & \color{white}\bfseries 图值\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 图 & \color{white}\bfseries $S(H_r,x)$ & \color{white}\bfseries $s_B(H_r,x)$ & \color{white}\bfseries $\widehat s_B(H_r,x)$ & \color{white}\bfseries $s_B^\triangle(H_r,x)$ & \color{white}\bfseries 图值\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+十城 $r=0$ & $D$ & $D+1$ & $D$ & $D$ & $D+1$\\
+\rowcolor{mist} 十一城 $r=1$ & $D+1$ & $D+2$ & $D+2$ & $D+1$ & $D+2$\\
+十二城 $r=2$ & $D+2$ & $[D+2,D+3]$ & 未定 & $\le D+2$ & $D+3$\\
+\end{longtable}\endgroup
+逐图编码是 45 位二进制串的十进制表示。由高位到低位依次为 $(2,1),(3,1),(3,2),\ldots,(10,9)$，1 表示大号胜小号。后三列给出 $S=s_B$ 的图值。中列的宽松最坏点集合在三个阶数上完全相同，旧点中其余各点的宽松值都比同图最大值少一。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.05}{13.2}\selectfont\begin{longtable}{M{0.15\dimexpr\linewidth-12\tabcolsep\relax}M{0.25\dimexpr\linewidth-12\tabcolsep\relax}M{0.31\dimexpr\linewidth-12\tabcolsep\relax}M{0.09\dimexpr\linewidth-12\tabcolsep\relax}M{0.1\dimexpr\linewidth-12\tabcolsep\relax}M{0.1\dimexpr\linewidth-12\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 图号 & \color{white}\bfseries 十城编码 & \color{white}\bfseries 宽松最坏点 & \color{white}\bfseries 十城 & \color{white}\bfseries 十一城 & \color{white}\bfseries 十二城\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 图号 & \color{white}\bfseries 十城编码 & \color{white}\bfseries 宽松最坏点 & \color{white}\bfseries 十城 & \color{white}\bfseries 十一城 & \color{white}\bfseries 十二城\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+5865958 & 14915416119393 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+\rowcolor{mist} 5865959 & 14915416123473 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+5866599 & 14916490115168 & 1,2,3,4,5,7,8,9,10 & 15 & 16 & 17\\
+\rowcolor{mist} 5868618 & 14918637342776 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+5868622 & 14918637344817 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+\rowcolor{mist} 5871087 & 14918804974616 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+5873468 & 14919727861804 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+\rowcolor{mist} 5873470 & 14919727863845 & 1,2,3,4,6,7,8,9,10 & 15 & 16 & 17\\
+5873650 & 14919845293080 & 1,2,3,4,6,8,9,10 & 15 & 16 & 17\\
+\rowcolor{mist} 5897792 & 14953081222168 & 1,2,3,5,6,7,8,9,10 & 15 & 16 & 17\\
+5902742 & 14954087602197 & 1,2,3,5,6,7,8,9,10 & 15 & 16 & 17\\
+\rowcolor{mist} 6860101 & 18909768715274 & 4,5,6 & 14 & 15 & 16\\
+6860107 & 18909768845833 & 4,5,6 & 14 & 15 & 16\\
+\rowcolor{mist} 6966980 & 19381108611232 & 4,5,10 & 14 & 15 & 16\\
+6967141 & 19381111760946 & 4,5,8 & 14 & 15 & 16\\
+\rowcolor{mist} 6967145 & 19381111761457 & 4,5,8 & 14 & 15 & 16\\
+6969644 & 19382182121512 & 4,5,9 & 14 & 15 & 16\\
+\rowcolor{mist} 6969648 & 19382182123553 & 4,5,9 & 14 & 15 & 16\\
+6969651 & 19382182125592 & 4,5,9 & 14 & 15 & 16\\
+\rowcolor{mist} 6969653 & 19382182127633 & 4,5,9 & 14 & 15 & 16\\
+6972214 & 19387551070240 & 4,5,6 & 14 & 15 & 16\\
+\rowcolor{mist} 6973654 & 19389698289688 & 4,5,6 & 14 & 15 & 16\\
+6973656 & 19389698291729 & 4,5,6 & 14 & 15 & 16\\
+\rowcolor{mist} 6975469 & 19390788805656 & 4,5,6 & 14 & 15 & 16\\
+6975472 & 19390788807697 & 4,5,6 & 14 & 15 & 16\\
+\rowcolor{mist} 6980861 & 19415471495729 & 4,5,8 & 14 & 15 & 16\\
+6984197 & 19416541859864 & 4,5,9 & 14 & 15 & 16\\
+\rowcolor{mist} 6984199 & 19416541861905 & 4,5,9 & 14 & 15 & 16\\
+6990912 & 19422984288273 & 4,5,6 & 14 & 15 & 16\\
+\rowcolor{mist} 6991680 & 19423017699336 & 4 & 14 & 15 & 16\\
+6995595 & 19425148539928 & 4,5,6 & 14 & 15 & 16\\
+\end{longtable}\endgroup
+\minor{双尾失败记录怎样给出平移下界}
+记表中目标十城宽松值为 $a_{G,v}$。十城上界策略给出 $S(G,v)\le a_{G,v}$。每加一汇点至多多一天，只需沿旧策略走，到达汇点后跳过。独立双尾下界要证明 $S(H_2,v)\ge a_{G,v}+2$。这样三阶恰好都取等。这里没有假设一般图每加一汇点都恰好多一天。\par
+罪犯可把走法限制在含当前位置的诱导子图中。子图以外的操作按跳过处理，子图中若无出路就可立即兑现，整图报价至少同样大。\par
+双尾表每行是旧图键、当前位置 $x$（从零起算）、$k$、$t$，断言含当天在内至少能保证 $k+2$ 天。这里 $t$ 是反向跨边的上界，与引理的计日变量无关。在 $t\ge0$ 的记录中，新点指向旧点的边总数至多 $t$。在 $t\le-2$ 的记录中，取 $-2-t$ 的四进制第 $i$ 位为 $R_i$，从最低位起编号，表示至多 $R_i$ 个新点指向旧点 $i$。新点间方向任意。\par
+设当前位置在旧图的出邻集为 $\mathcal N$，$d=|\mathcal N|$。删去那些指向 $x$ 且至多被 $\mathcal N$ 中一个点打败的新点。每个被删点至少耗用 $\max(1,d)$ 条指向 $\{x\}\cup \mathcal N$ 的跨边，且必指向 $x$。所以至多删去\par
+\eqline{L=\begin{cases}
+\min(2,\lfloor t/\max(1,d)\rfloor),&t\ge0,\\
+R_x,&t\le-2,\ d=0,\\
+\min(R_x,\lfloor(R_x+\sum_{i\in \mathcal N}R_i)/d\rfloor),&t\le-2,\ d>0.
+\end{cases}}{}
+留下 $x,\mathcal N$ 和未删的新点，就满足引理，故可保证 $d+3-L$ 天。若 $d+1\ge k+L$，记录可直接通过。只靠旧图立即兑现或保证次日兑现达到目标也可直接通过。例如，若有一个旧出邻的出度至少为 $k+1$，或者至少两个旧出邻的出度为 $k$，则操作后必有一个旧出邻出度至少为 $k$，次日即可兑现。\par
+否则逐一考察避开 $x$ 的每次旧边翻转，包括重翻，跨边上界不变。其余动作包括跳过、新点之间翻边和跨边翻转。总量记录统一把界放宽一。逐点记录检查保持原界，以及每个 $i\ne x$ 且 $R_i<2$ 单独加一。若某一跨边恢复原向，保持原界就覆盖了它。每个动作都必须有一个旧出邻能支持 $k-1$ 的次晨记录。查表时对图和逐点上界使用同一个重编号，逐点记录也可放宽为总量记录。还可只用旧图下界。每天 $k$ 严格减少，故不存在循环自证。\par
+旧图下界合并两份证书验证。每行依次为阶数、图键、起点、失败期限和可删点编号。删点为 $-1$ 表示需要检查立即兑现、次晨兑现或逐动作应答。删点时阶数下降，逐动作应答时期限下降。两表若含同一状态的不同期限，索引保留较强结论，但每行仍要重新核验。对查询的期限而非索引中保留的最强期限归纳。更强记录给出的逐动作应答也能支撑较弱期限减一，因而不会循环。程序最终逐一检查起点表中 31 个不同图键的所有 310 个旧起点，起点编号在该表中从一起算。\par
+下界程序检查了 16,697,334 条旧图记录和 115,107,320 个相应动作，另有 761,097 条带两个新点的记录和 28,165,926 个相应动作。双尾记录中仅 594 条需要分点上界。\par
+\minor{上界、计数与未决范围}
+每个 $r$ 都逐一重放 279 个严格原兑现起点、31 个严格修正起点和同一组 31 个宽松原兑现起点。三类策略分别覆盖 57,578、19,473、18,393 个旧点状态，各自按图去重。严格修正策略中 43 处确实需要少算一天。\par
+上述 31 个指定旧起点 $x$ 对任意 $r\ge0$ 都有\par
+\eqline{t_B(H_r,x)\le s_B^{\mathrm{ext}}(H_r,x)\le s_B^\triangle(H_r,x)\le D+r.}{}
+沿十城的三日修正策略走，不动新点关联边。遇到原策略必须减去一天的局面，出邻集正是 $C_3\to T_r$，所有内边全未用，唯一出口仍是原来的未用出口。由定理 IV.2，在此处按多环规则至多用 $3+r$ 天。其他旧点的报价至多增加 $r$。若进入尾段，首日翻一条未用旧边，旧图共 45 条边，原期限至多 15 天，必有余边。此后每天翻上一尾点与某一固定旧点之间的边。罪犯仍只能向后走，故尾段至多用 $r$ 天。多环值达到 $D+r$ 的等号这里只对 $r=0,1$ 已证。这个上界没有断言普通 B 恰好达到该期限，也没有断言更长尾段下宽松值仍逐日增加。\par
+19 张图各有三个宽松最坏点，6991680 仅一个，5873650 有八个，其余十张各九个。共 156 个，三阶合计 468 个，均有原价 $s_B=S$。新点从尾段起步可沿传递序走，用未翻旧边完成所有操作，首晨报价给出匹配下界。十城严格原价策略延长两天还给出了双尾指定起点的上界 $D+3$。\par
+两组各 930 项的计数须区别。旧点宽松平移的记录为 $310\times3=930$ 项，包含 93 项指定点。直接证明原价 $s_B=S$ 的 930 项为 $279\times3=837$ 个非指定旧点加 $31(1+2)=93$ 个新点。两组交集恰为 837 项。全部 $31(10+11+12)=1,023$ 个图与起点对都满足定理中的多环比较。双尾指定点的原价只能夹在 $D+2$ 和 $D+3$ 之间，三日修正精确值未定，多环仅有上表所列上界。十一城三日修正的整图值由指定点达到 $D+2$。十二城虽已知 $y$ 仍是宽松最坏点，尚未验证只用十城原先那两个应答就足够。\par
+\topic{两个无穷扩张族}
+\result{IV.11}{定理 IV.11}{传递前缀与任意长度传递尾段}{计算机辅助证明}
+令 $G$ 为上述表中的任一十城图，$M=S(G)=s_B(G)=D+1$，$d=M-10\in\{4,5\}$。设 $T_j$ 为 $j$ 点传递图，$T_0$ 为空图。取任意非负整数 $r,s$，令 $H=T_r\to G\to T_s$，即前块全胜后块。记 $B=\max\{M,10+r\}+s$。\par
+总有 $S(H)\le s_B(H)\le B$。若 $s\le2$ 或 $r\ge d$，则\par
+\eqline{S(H)=s_B(H)=B.}{}
+若 $r>0$，最前点当晨可兑现 $10+r+s$ 天。若 $s\le2$，再从 $G\to T_s$ 的宽松最坏点出发，罪犯只走该子图。删去前缀后外部操作算跳过，报价只减不增，子图无路可走时可直接兑现。由定理 IV.10 的双尾结论得下界 $M+s$。这给出上述取等范围内的全部下界。\par
+\minor{进入十城前先翻哪些边}
+每张图都有互异旧边 $e_1,\ldots,e_d$。对每个 $0\le j\le d$，先翻前 $j$ 条并锁定，再从任一旧点出发，严格原价兑现至多用 $M-j$ 天。例如 6967145 可依次翻 $(8,2),(5,2),(4,2),(9,6)$。验证包对含空前缀在内的 166 种情形逐一重放，覆盖 1660 个十城起点，核对了 $57\,896$ 个状态及所有落点。\par
+\minor{前缀、十城和尾段的时间}
+若从前缀出发，第 $i$ 天仍在其中，则当晨报价至多 $10+r+s-i+1$。若 $i\le d$ 就翻 $e_i$，否则翻第一个与上一个已走过的前缀点之间的边。此时 $i>d\ge4$，两点互异且这条边未用。因只动已离开的前缀点，前缀内始终向右走。\par
+经过 $i$ 个前缀日进入十城时，允许 $i=0$。不动尾段，按上述策略操作。所有旧点报价增加 $s$，所需总预算满足\par
+\eqline{i+M-\min\{i,d\}+s\le B.}{}
+若进入尾段，前面至多用去 $B-s$ 天，直接起步或从前缀跳入也如此。尾段首日翻一条未用旧边，因已用旧边至多 $M\le15<45$，必能选到。以后每天翻上一尾点与某一固定旧点之间的边。只会向右走，故含判定日和兑现均至多用 $s$ 天。\par
+\result{IV.12}{定理 IV.12}{前缀末端再接一个有向三角形}{计算机辅助证明}
+沿用定理 IV.11 的 $G,M,d,T_j$。令 $C_3$ 为有向三角形，取非负整数 $h,s$，置\par
+\eqline{H'=T_h\to C_3\to G\to T_s,\qquad B'=\max\{M,13+h\}+s.}{}
+有 $S(H')\le s_B(H')\le B'$。若 $s\le2$ 或 $h\ge d-3$，则两值均等于 $B'$。下界仍由旧图投影和最前点报价给出。若 $h=0$，因 $M\ge14$，不需要最前点报价。\par
+\minor{较短的前缀可以让罪犯暂时绕环}
+先设 $h\le d-3$，此时 $B'=M+s$。另取 $d-1$ 条互异旧边，依次预翻前 $j$ 条并锁定后，十城每个起点的严格原价预算可取\par
+\eqline{L_j=\begin{cases}M-j,&0\le j<d-2,\\ M-j-1,&d-2\le j\le d-1.\end{cases}}{}
+例如 6967145 依次翻 $(8,2),(5,2),(4,2)$，十城预算从 14 降至 13、11、10。验证包独立重放 135 种预翻情形、1350 个起点和 $66\,183$ 个状态。\par
+只要仍在十城之前，前 $d-2$ 天就依次预翻。若第 $d-1$ 天仍未离开前缀，必在环内。环内每晨报价 $12+s$，恰可维持到这天。当日翻环内不接触当前位置的边，若仍留环，第 $d$ 天已在环内汇点，报价 $11+s$，翻最后一条预备边。此后必离开前缀。\par
+经过 $i\le d-2$ 天进入十城，剩余预算至少 $L_i+s$。若在第 $d-1$ 或第 $d$ 夜进入，分别剩 $11+s=L_{d-2}+s$ 或 $10+s=L_{d-1}+s$。尾段仍按定理 IV.11处理。\par
+\minor{较长的前缀允许当天拆环}
+若 $h\ge d-2$，则 $B'\ge M+1+s$。在 $T_h$ 中沿用定理 IV.11 的策略，第 $i$ 天仍在其中时报价至多 $13+h+s-i+1$。一进入环，先翻环内不接触当前位置的边。这天报价 $12+s$，到达时至少还剩 $13+s$ 天。若留环，次日把环内汇点视为最后一个传递前缀点，接着原来的次序操作。若轮到的预翻边已全部翻完，此前已走过至少 $d$ 个传递点，可取走过的第一个与最近一个传递点之间的未用边。扣去拆环当天，用于其余各日的预算为 $B'-1=12+h+s\ge\max\{M,11+h\}+s$。若跳过整环，预算也足够。故严格上界对所有起点成立。\par
+两式中的上界对所有参数成立。第一族 $s>2$ 且 $r<d$，第二族 $s>2$ 且 $h<d-3$ 的情形，以上证明没有给出统一的匹配下界。\par
+\topic{两个十城核重叠后的比较}
+\result{IV.13}{命题 IV.13}{二十六张指定强连通图的重叠试验}{有限实验现象}
+每阶取六个十城核。按最少逆边序选取例外点 2 的前 $n-10$ 个出邻，增加它们的副本，使原点版与副本版分别诱导原十城核，共用 $20-n$ 个点，均含点 2。两核未规定的交叉边按选定序定向，同一点排在其副本前面。24 张带标号图均强连通。下表给出所用的具体次序。复制列依次取前 2、3、4、5 项，分别得到 12 至 15 城图。副本从 11 开始依次编号。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.23\dimexpr\linewidth-6\tabcolsep\relax}L{0.47\dimexpr\linewidth-6\tabcolsep\relax}L{0.3\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 核编号 & \color{white}\bfseries 旧点次序 & \color{white}\bfseries 复制次序\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 核编号 & \color{white}\bfseries 旧点次序 & \color{white}\bfseries 复制次序\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+6967145 & 2,1,3,5,6,7,10,9,4,8 & 1,3,6,7,10\\
+\rowcolor{mist} 6967141 & 2,1,3,5,6,7,9,10,4,8 & 1,3,6,7,9\\
+6969648 & 2,1,3,6,5,7,8,10,4,9 & 1,3,6,7,8\\
+\rowcolor{mist} 6972214 & 2,1,3,7,8,9,4,5,6,10 & 1,3,7,8,9\\
+6984199 & 2,1,3,6,5,7,8,4,10,9 & 1,3,6,7,8\\
+\rowcolor{mist} 6980861 & 2,1,3,5,6,7,10,4,9,8 & 1,3,6,7,10\\
+\end{longtable}\endgroup
+各核的整图严格原价上界如下。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.32\dimexpr\linewidth-10\tabcolsep\relax}M{0.17\dimexpr\linewidth-10\tabcolsep\relax}M{0.17\dimexpr\linewidth-10\tabcolsep\relax}M{0.17\dimexpr\linewidth-10\tabcolsep\relax}M{0.17\dimexpr\linewidth-10\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 核编号 & \color{white}\bfseries 12 城 & \color{white}\bfseries 13 城 & \color{white}\bfseries 14 城 & \color{white}\bfseries 15 城\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 核编号 & \color{white}\bfseries 12 城 & \color{white}\bfseries 13 城 & \color{white}\bfseries 14 城 & \color{white}\bfseries 15 城\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+6967145 & \strong{15 等号} & \strong{17 等号} & \strong{18 等号} & $\le19$\\
+\rowcolor{mist} 其余五核各自 & $\le16$ & $\le17$ & $\le18$ & $\le19$\\
+\end{longtable}\endgroup
+表中上界均为全图 $s_B$ 上界，全部 324 个起点均有严格策略。三处等号同时表示\par
+\eqline{S(H,2)=s_B(H,2)=S(H)=s_B(H).}{}
+核 6967145 原来 2 号有 $S=13<s_B=14$，在三张有等号的重叠图中它成为最坏起点，差距随之消失。三处下界经十点诱导子图投影及动作核验得到，依赖十城宽松值表。\par
+\strong{范围限制。} 15 城第一行在 260 万状态的搜索限额处仍未判定 2 号点 18 天的宽松可行性。包括这张在内，第一批有 21 张图只给出了整图严格上界。三张有等号的图也不能据此排除其他非最坏点的逐点反例。这个试验覆盖指定重叠法，未穷举所有拼接或非同构竞赛图。\par
+24 图上界核验 16,673 个状态、66,767 个后继。表中另列三张有等号的图的宽松下界。另以 6991680 为核补两张强连通图，见定理 IV.16。两批合计 26 张带标号图，349 个起点。定理 IV.15 的十二城实例已经计入第一批。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.23\dimexpr\linewidth-10\tabcolsep\relax}M{0.14\dimexpr\linewidth-10\tabcolsep\relax}M{0.2\dimexpr\linewidth-10\tabcolsep\relax}M{0.2\dimexpr\linewidth-10\tabcolsep\relax}M{0.23\dimexpr\linewidth-10\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 十城核 & \color{white}\bfseries 城数 & \color{white}\bfseries 宽松失败期限 & \color{white}\bfseries 记录数 & \color{white}\bfseries 核验动作\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 十城核 & \color{white}\bfseries 城数 & \color{white}\bfseries 宽松失败期限 & \color{white}\bfseries 记录数 & \color{white}\bfseries 核验动作\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+6967145 & 12 & 14 & 73 & 4,088\\
+\rowcolor{mist} 6967145 & 13 & 16 & 24,541 & 1,644,247\\
+6967145 & 14 & 17 & 482,827 & 38,143,333\\
+\rowcolor{mist} 6991680 & 12 & 17 & 35,235 & 1,973,160\\
+6991680 & 13 & 17 & 28,773 & 1,927,791\\
+\end{longtable}\endgroup
+逐动作检查时，所选落点或可立即或次晨兑现超期，或有下一层失败记录，或被含该点的某个诱导十城子图的宽松下界排除。最后一项依赖十城宽松值表。由期限递减归纳。严格上界逐一检查剩余报价、动作合法性和全部落点。若当前可达集传递，剩余天数与两端均在可达集外的未用边数都不少于可达集大小，则每天在外部翻一边即可收尾。\par
+\topic{前驱的共同坏动作与换序}
+假设 $x$ 取到整图宽松值 $D=S(F)$，且 $x$ 有出邻。对每个前驱 $y\to x$，引理 IV.6 都要求存在共同坏动作。它一定是翻边，跳过不能降低 $x$。能否把这条首翻用于从 $x$ 出发的严格策略，要分三步看。\par
+1. 若某个前驱没有共同坏动作，就直接得到 $S(F,y)\ge D+1$，与 $x$ 已是宽松最坏点矛盾。对于仅有 $D=S(F,x)$ 而未必最坏的起点，这一步正是找补偿点的办法。\par
+2. 若存在共同坏动作，尚需问它能否作为一套严格 $D$ 天策略的首翻。若某前驱所有共同坏动作都不行，该前驱本身便有 $s_B(F,y)>D$。但只证明其中一条不行还不够。\par
+3. 若已有这样的严格策略，可先考虑直接共用首翻，也可尝试把它在 $y,x$ 的两次翻边调换顺序。两种办法都要检查新增分支。\par
+\strong{直接共用首翻。} 设从 $y$ 出发的严格 $D$ 天策略首翻 $a$，且 $a$ 与 $\{x,y\}$ 不相交。从 $x$ 出发也可首翻 $a$，首晨报价由 $S(F,x)\le D$ 保证。两种起点在次晨有相同的图 $F^a$、已用边集 $\{a\}$ 与剩余预算 $D-1$。因此落在 $N_F^+(x)\cap N_F^+(y)$ 时可直接接上从 $y$ 出发的严格策略树。从 $x$ 共用这次首翻能守住 $D$ 天，当且仅当 $N_F^+(x)\setminus N_F^+(y)$ 中每个落点在该次晨状态都能守住 $D-1$ 天。差集为空时已完成构造。\par
+具体地，记前驱首翻为 $a$，走到 $x$ 后翻 $b$。若尝试从 $x$ 先翻 $b$，次日再翻 $a$，则 $b$ 避开 $x$，所以首夜落点集仍是 $N_F^+(x)$。按 $a$ 的端点和方向恰有三类。\par
+\point \strong{入边 $u\to x$。} $u$ 不在首夜落点集中，第二步在所有分支都合法。还要核对报价与额外落点。\par
+\point \strong{出边 $x\to v$。} 罪犯可以先去 $v$，该分支就不能原样执行第二步。这只说明固定换序有风险，不能凭方向判定前驱首翻或从 $x$ 出发的其他策略必败。\par
+\point \strong{避开 $x$ 的边。} 两端均不在 $N_F^+(x)$ 时，第二步在每条分支都合法。若有端点在内，就须为相应落点另找动作。即使动作合法，仍要核对额外落点及报价。\par
+\result{IV.14}{引理 IV.14}{入边换序后只需补齐哪些第三晨落点}{纯数学自洽}
+设竞赛图 $F$ 中 $y\to x$，$x$ 有出邻。某个从 $y$ 出发的严格 $D$ 天策略先翻 $a=u\to x$，走到 $x$ 时再翻 $b$。记 $F^e$ 为翻边后的图，令\par
+\eqline{\mathcal U=N_F^+(x),\qquad R=\mathcal U\cup\{u\},\qquad \mathcal W=\bigcup_{v\in \mathcal U}N_{F^b}^+(v).}{}
+假设从 $x$ 用 $b,a$ 开局的前两晨报价均在预算内。则这个固定开局能守住 $D$ 天，\strong{当且仅当}双翻并锁定后，$\mathcal W\setminus R$ 中每个点都能守住 $D-2$ 天。且 $\mathcal W\setminus R\subseteq N_F^-(x)\setminus\{u\}$。\par
+\strong{证明。} $b$ 避开 $x$，而 $\mathcal U$ 不含 $u,x$，故次手 $a$ 对全部落点合法。两种次序在第三晨的图、已用边集和预算相同。从 $y$ 经 $x$ 可到 $R$ 的每个点，故 $\mathcal W\cap R$ 可照用原策略。$\mathcal W$ 中每点都实际可达，故其余点也必须能守住。$b$ 不改变 $x$ 的出边，故第二夜不能回到 $x$，包含关系随即成立。证毕。\par
+\minor{6967145 的十二城重叠图}
+\result{IV.15}{定理 IV.15}{保留旧陷阱时由前驱策略重建最坏点策略}{计算机辅助证明}
+十城 $G$ 有 $S(G,2)=13<s_B(G,2)=14$。将 1、3 分别复制为 11、12，原点胜副本，得到十二城 $H$。此时 $S(H,2)=s_B(H,2)=S(H)=s_B(H)=15$。\strong{2 加入了最坏点，原来的 4、5、8 也都仍是最坏点。}\par
+\strong{旧陷阱仍然有效。} 从 2 出发，十二城宽松 15 天有 10 种可胜首翻，严格有 9 种，两份清单恰差 $10\to5$。若首翻它，罪犯走 1，哪怕国王可以跳过、任意重翻其余 65 条边，只禁止把这条边翻回来，余下 14 天也必败。严格可胜的九条为\par
+\eqline{4\to3,\ 4\to5,\ 5\to6,\ 5\to7,\ 6\to7,\ 8\to5,\ 9\to6,\ 8\to10,\ 4\to12.}{}
+\strong{对齐同一条罪犯路径。} 两图前十二晨都可以依次站在 $2,1,5,2,1,5,6,7,4,8,10,4$。以下对照两份具体策略。记 $\mathcal N_i$ 为第十二晨点 $i$ 的出邻集。\par
+\point 十城宽松 13 天策略首翻 $10\to5$，第 11 日翻 $4\to8$。此时 $\mathcal N_4=\{5\},\mathcal N_5=\{10\},\mathcal N_{10}=\{4\}$。只剩两天，4 必去 5，故当日必须翻回 $5\to10$，否则次晨 5 的报价至少为 2。\par
+\point 十二城严格 15 天策略首两日翻 $4\to3,4\to2$，第 4、8 日分别翻 $4\to5,8\to5$，第 10 日才翻 $10\to5$。此时 $\mathcal N_4=\{8\},\mathcal N_8=\{10\},\mathcal N_{10}=\{4,9\}$。第 12 至 14 日翻 $2\to3,10\to9,4\to8$，迫使罪犯走 $4\to8\to10\to4$。第 15 日翻 $1\to5$，4 已无路。\par
+关键是提前断开回到 5 的两条路，保留 $4\to8$ 到倒数第二天。该图从 2 出发的严格策略共 771 个显式可达状态，只在第 7 至 11 日的 19 个状态用到 $10\to5$。这说明该策略怎样绕开锁边，未断言所有胜法都按此时间表走。\par
+逐一检查 66 条预翻及跳过，恰有 $2\to1,4\to2,5\to2,8\to2$ 能把 2 的宽松值从 15 降至 14，没有动作能降至 13。故每个前驱走 2 都能保证总计至少 15 天。再要求避开前驱 $y$，并同时压低其全部出邻，得到以下\strong{完整清单}。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.08\dimexpr\linewidth-8\tabcolsep\relax}M{0.18\dimexpr\linewidth-8\tabcolsep\relax}L{0.4\dimexpr\linewidth-8\tabcolsep\relax}L{0.34\dimexpr\linewidth-8\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries $y$ & \color{white}\bfseries $N_H^+(y)$ & \color{white}\bfseries 宽松共同坏动作，所有落点至多 14 天 & \color{white}\bfseries 其中能守住严格 15 天的首翻\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries $y$ & \color{white}\bfseries $N_H^+(y)$ & \color{white}\bfseries 宽松共同坏动作，所有落点至多 14 天 & \color{white}\bfseries 其中能守住严格 15 天的首翻\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+4 & 2、3、5、8、12 & $5\to2,8\to2$ & 两条都行\\
+\rowcolor{mist} 5 & 2、6、7、9 & $4\to2,8\to2,2\to1$ & $4\to2,8\to2$\\
+8 & 2、5、10 & $4\to2,5\to2$ & 两条都行\\
+\end{longtable}\endgroup
+\strong{唯一失效项把旧陷阱原样带回。} 从 5 翻 $2\to1$ 后，罪犯走 2。次日的 55 条合法边和跳过中，唯一能守住宽松预算的动作是 $10\to5$。再禁止回翻这一条，其余动作全部放宽，仍必败。另两个前驱若翻 $2\to1$，罪犯可直接走 5，次晨宽松值至少 15，故连共同坏动作都算不上。\par
+\strong{其余六项全部能换序。} 记 $b=4\to3$，$a_u=u\to2$，$u\in\{4,5,8\}$。从任一前驱 $y\ne u$ 先翻 $a_u$，若走到 2，次日都可翻 $b$。从 2 则先翻 $b$，次日不论落到哪个出邻，均可翻事先任选的 $a_u$。这三套严格策略均已逐分支核验。\par
+\strong{本例的两个缺口可手工接回。} 令 $P_u$ 是从 5 首翻 $a_u$ 的已验证严格策略。只用 $P_4,P_8$。从 2 翻 $b,a_4$，前两晨最高报价为 9、11。第三晨 $\mathcal W=\{3,4,\ldots,12\}$，除 5、8 外全可接 $P_4$。\par
+\point 第三晨在 $v\in\{5,8\}$，令 $w$ 为另一点，翻 $w\to2$。若没有回 2，就在第四晨直接接回。$v=5$ 时借 $P_8$，$v=8$ 时借 $P_4$。两份策略都可沿 $5,2,1$ 走到第三晨，分别翻 $4\to2$、$5\to2$，所用三条边与相应分支恰好相同，1 的出邻覆盖所有非 2 的落点。\par
+\point 若折回 2，第 4 至 6 日依次翻 $4\to5,v\to2,2\to1$。三晨最高报价为 11、11、10，预算为 12、11、10。第五晨 2 唯一未反转的入边来自 $v$，故人不在 $v$ 或 2。第六晨人不在 1 或 2，故三步均合法。\par
+\point 第七晨可能位置恰为 $\{3,4,5,6,7,8,9,10,12\}$。在 $P_4$ 中走 $5,2,1,8,2,11$，对应六翻为 $4\to2,4\to3,5\to2,2\to1,4\to5,8\to2$。已用边集完全相同，11 的出邻恰为上面九点。于是余下九天全部接回 $P_4$。\par
+\strong{可行性与排除证据。} 按起点与首翻计，2 及三个前驱共有 17 组宽松可行首翻、15 组严格可行首翻。对从 2 首翻 $4\to3$ 的情形另核验三套次晨方案。排除证据依旧按期限递减，逐动作核验即时失败、后继失败或十城投影下界。仅禁止一条边再次翻动时，其他边允许任意重翻，并可跳过。这样证明的失败当然也排除了严格策略。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.54\dimexpr\linewidth-6\tabcolsep\relax}M{0.21\dimexpr\linewidth-6\tabcolsep\relax}L{0.25\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 检查范围 & \color{white}\bfseries 记录 & \color{white}\bfseries 动作\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 检查范围 & \color{white}\bfseries 记录 & \color{white}\bfseries 动作\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+67 个预操作的分类及从 2 起的其余 46 个宽松动作等 & 6,267 & 350,952\\
+\rowcolor{mist} 从 2 翻 $10\to5$ 后走 1，禁回翻 & 706 & 39,018\\
+从 5 翻 $2\to1$ 后走 2，限制 $10\to5$ 至多翻一次 & 151 & 8,436\\
+\rowcolor{mist} 上一局面中其余 55 个次日动作，含跳过 & 188 & 10,528\\
+\end{longtable}\endgroup
+这给出从 5 到 2 的直接构造。一般情形仍需证明存在可换序的严格前驱策略，并补齐差集。仅有宽松共同坏动作，不能保证所选动作可严格执行。\par
+\clearpage
+\minor{6991680 的两个起点可以共用后续策略}
+\result{IV.16}{定理 IV.16}{两起点从第四晨共用全部可达状态}{计算机辅助证明}
+十城图 6991680 除下列各对外均由小号指向大号。\par
+\eqline{\begin{gathered}
+(2,1),(4,2),(4,3),(5,2),(5,4),(6,2),(6,5),\\
+(7,4),(7,5),(8,4),(8,7),(9,6),(10,6).
+\end{gathered}}{}
+每个副本继承原点与其他点的方向，原点胜副本。被复制的 5、2、8 按此序传递，副本之间同序。\par
+十城只有 4 达到宽松最坏值 14，6 号点有 $S=13<s_B=14$。复制 5、2 为 11、12，得到 $J$。6 的宽松 17 天失败，全部起点都有严格 18 天策略，因此\par
+\eqline{\boxed{S(J,6)=s_B(J,6)=S(J)=s_B(J)=18.}}{}
+这里 4 和 6 可共用首翻 $2\to1$。次晨若在 12 就翻 $2\to3$，否则翻 $12\to1$。两份策略各有 319 个显式可达状态，共用 313 个，\strong{从第四晨起显式可达状态完全相同}。显式状态计数截至传递收尾，按已用边集和位置去重。两条旧锁边 $7\to4,8\to4$ 全程都能留着不用，传递收尾也有足够的其他备用边，两份策略可用同一规则选边。状态重合与避开两条锁边的核验见锁边复核包的 \src{6991680/\allowbreak{}replay\_upper.py}。\par
+再复制 8 为 13 得 $J'$，目前仅证 $18\le S(J',6)\le S(J')\le s_B(J')\le19$。18 天可行性未判定。两个十二城样本均无图级反例，尚不能据此断言一般排斥关系。\par
+两图合计 25 个起点，严格上界核验 931 个显式状态、4,240 个后继、113 个传递收尾。十三城的 18 天下界也可由删除 13 号投影至十二城得到。没有断言 6 是唯一最坏点，也没有得到普通 B 的匹配下界。\par
