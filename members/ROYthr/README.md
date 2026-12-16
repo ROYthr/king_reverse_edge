@@ -1,6 +1,15 @@
 # ROYthr 的研究索引
 
-## 方向二阶段性总报告 · 2026-12-16
+## 方向二阶段性总报告 v2 · 统一底座版
+
+[阅读总报告 v2（PDF）](outputs/king-direction2-report-v2.pdf) · [两页变更摘要](outputs/king-direction2-v2-changes.pdf) · [在线阅读摘要](outputs/king-direction2-v2-changes.md) · [统一验证索引](outputs/king-direction2-v2-verification.md) · [下载完整源包](outputs/king-direction2-v2-source.zip)
+
+本次校订沿用正文右下角的页码。第 90 页 III.6「固定目标的费用」统一使用 $\phi_3$。第 127 页 IV.17 后补入七城源点真锁例，说明最高出度档无真锁需要 $P\ne\varnothing$。该例只涉及指定首翻，图级仍有 $s_B(F)=S(F)=7$。
+
+- [正文源码](work/direction2-v2/manuscript/)可用 XeLaTeX 连续编译三遍 `report.tex`。完整源包另含 Markdown、生成程序、历史原件及复核说明。
+- 进入[七城例验证目录](work/direction2-v2/b1/)，依次运行 `python verify_asym6.py` 和 `python verify_source.py`。两项仅需 Python 标准库。七个起点的严格策略树共 173 个节点，末行应含 `PASS D=7 source=7 first=2>1 next=3 forced=1>2`。
+
+## 方向二阶段性总报告 v1 · 2026-12-16
 
 [阅读总报告（PDF）](outputs/king-direction2-report.pdf) · [复核索引](outputs/king-direction2-verification.md) · [下载源包与历史原件](outputs/king-direction2-source.zip) · [下载六份原始证据包（合计约 282 MB）](https://github.com/ROYthr/king_reverse_edge/releases/download/roythr-direction2-2026-12-16/king-direction2-evidence.zip)
 

@@ -1,0 +1,78 @@
+\topic{要比较哪两个量}
+在 $n$ 个城市间，每对城市恰有一条单向道路。这个有向图称为竞赛图。罪犯看过初图 $G$ 后自选起点，双方知道当前点、全图及此前操作。每天早晨国王必须把一条\strong{不接触当前点}的路反向。入夜，罪犯任选一条出边前往另一城，允许重访。若已无出边，当天判定被困，天数包括这一天。即使在汇点，国王也须先有合法操作。若无法操作，国王失去取胜保证。没有有限保证时间时记值为 $+\infty$。\par
+规则 A 可以重复翻同一对城市间的边。规则 B 在整局中至多用每个无向点对一次，方向改变不解除限制。以 $t_A(G,x),t_B(G,x)$ 表示国王在相应规则下、起点为 $x$ 时能保证的最少天数。任何规则 $f$ 都约定 $f(G)=\max_{x\in V(G)} f(G,x)$。初始已用边集为空。本文研究原题第二问的差值函数\par
+\eqline{\Delta(n)=\max_{|V(G)|=n}\{t_B(G)-t_A(G)\},\qquad \delta_n=\left\lfloor\frac{n-1}3\right\rfloor .}{}
+\strong{先在同一张图上各自取最坏起点，再相减。} 如果直接让两种规则共用一个起点，所得极值可能改变。原题取 $n\ge48$。本文也考察 $n\ge4$ 的自然延拓。一般调度定理要求 $n\ge64$。下文一律按每条定理所列范围调用。\par
+\callout{\strong{现阶段的判断}\quad 传递图给出 $\Delta(n)\ge\delta_n$。目前一般上界为 $59n/168+O(\sqrt n)$。精确目标等价于对每张图证明 $t_B-t_A\le\delta_n$。II.7 给出全局共同排列，II.8 把常数误差归结到单点过载。III.10 给出显式反例筛选。下一阶段以路线 A 为主。IV.17–19 归档 B1、B2 的适用边界。}
+\minor{决定一天之差的取整}
+记 $U=t_A(G)-2n/3$，$T_{\rm ref}=n-\delta_n=\lceil(2n+1)/3\rceil$。I.1 给出 $U\ge0$。由于 $t_B$ 为整数，$\lceil n+U\rceil-1=t_A+\delta_n$，所以\par
+\eqline{t_B-t_A\le\delta_n\quad\Longleftrightarrow\quad t_B\le n+t_A-T_{\rm ref}\quad\Longleftrightarrow\quad t_B<n+U.}{}
+特别地，当 $n=3k$ 时，$U=0$ 与 $U=1$ 要分别守住 $n-1$ 与 $n$ 天。把最后一个严格不等号放宽为非严格不等号，会恰好丢掉这两层所争的一天。所谓某图族“满足精确界”只承诺逐图上界。等号族另行标明。\par
+\topic{主博弈与辅助费用}
+记晨间状态为 $(F,x,L)$。$F$ 是当前图，$L$ 是已翻过的无向点对集。初局 $F=G,L=\varnothing$。从一个状态重启时，B 必须继承 $L$。写 $F^e$ 表示翻边 $e$ 后的图，$F^\varnothing=F$ 表示跳过，只有允许跳过的规则可用此动作。记 $N_F^+(x)$、$N_F^-(x)$ 为出邻集、入邻集，$d_F^+(x)=|N_F^+(x)|$。\par
+在兑现版本中，罪犯可于第 $i$ 晨、国王行动前选择立即结束，按含当天的剩余报价记时。原价为 $1+d_F^+(x)$，若兑现，总天数为 $i+d_F^+(x)$。罪犯也可拒绝报价继续走。国王今天的合法翻边不会改变 $x$ 的出邻集，故首夜可达集合在行动前已确定。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.2\dimexpr\linewidth-6\tabcolsep\relax}L{0.31\dimexpr\linewidth-6\tabcolsep\relax}L{0.49\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 值 & \color{white}\bfseries 国王的动作 & \color{white}\bfseries 罪犯可选择的报价\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 值 & \color{white}\bfseries 国王的动作 & \color{white}\bfseries 罪犯可选择的报价\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+$t_A$ & 必翻，可重翻 & 无兑现。\\
+\rowcolor{mist} $t_B$ & 必翻，禁重翻 & 无兑现。\\
+$t_A^{\rm pass}$ & 可跳过，可重翻 & 无兑现，跳过日与判定日均计时。\\
+\rowcolor{mist} $P_{\rm wait}$ & 可跳过，可重翻 & 无兑现，只计实际翻边次数，仍须保证最终结束。\\
+$S$ & 可跳过，可重翻 & 全程原价，称宽松值。\\
+\rowcolor{mist} $s_B$ & 与 B 相同 & 全程原价，称严格原价。\\
+$\widehat s_B$ & 与 B 相同 & 仅单个三角形满足 IV.2 前的出口条件时，由四降三。\\
+\rowcolor{mist} $s_B^\triangle$ & 与 B 相同 & 前环后单点且满足 IV.2 的条件时，按环数减价。\\
+$s_B^{\mathrm{ext}}$ & 与 B 相同 & 允许各块交错，须核 IV.3 前的出口与备用边条件，按环数减价。\\
+\end{longtable}\endgroup
+合订本《续篇》的 $C_A,C_B$ 有原价报价且每天要求翻边。引用其局部必要条件时在 IV.1 重证。$S$ 允许跳过，不能把这几种规则一概认作等价。I.15 的 $\widetilde R,\widetilde S,\widetilde D$ 是分量内部的计分与优化量，不按全图天数解释。\par
+对同一个初始点及相应的图值都有\par
+\eqline{t_B\le s_B^{\mathrm{ext}}\le s_B^\triangle\le\widehat s_B\le s_B,\qquad S\le s_B,\qquad S\le t_A+\delta_n.}{}
+最右一式由 IV.1 证明。这些箭头没有给出 $t_B$ 与 $S$ 的相对大小。即使 $s_B(G,x)>S(G,x)$，图级等号也完全可能成立。设 $a_x=S(G)-S(G,x)$，只须每个点的严格原价超支都不超过自己的 $a_x$。这正是模块四检验的补偿条件。\par
+\strong{如何核对期限。} 若还剩 $r$ 天，晨间报价超过 $r$ 即失败。无报价时略过此项。还须存在一个合法动作，使每个当夜落点的次晨状态均可在 $r-1$ 天内完成。无出邻时只检查本日预算和动作。严格规则把当天用边加入 $L$。空预算下不能再开始新的一天。这个有限期限递推同时给出上界策略和下界反驳所需的量词次序。\par
+\topic{排列、前缀和返程所用的量}
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.23\dimexpr\linewidth-4\tabcolsep\relax}L{0.77\dimexpr\linewidth-4\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 记号 & \color{white}\bfseries 统一含义\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 记号 & \color{white}\bfseries 统一含义\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+$T_j,C_3,F\to H$ & $j$ 点传递竞赛图、有向三角形、从 $F$ 全指向 $H$ 的有序连接。$T_0$ 为空图。$G[J]$ 表示 $J$ 的诱导子图。\\
+\rowcolor{mist} $\pi,\tau,\beta(G)$ & 沿排列看，靠后的点指向靠前的点为逆边，尾为发点，头为收点。$\beta$ 为所有排列中最小逆边数。$\tau$ 常作参考序，$\pi$ 是否最优由局部前提指定。\\
+$D_0$ & 参考序中与同一点相接的逆边条数的最大值，计入两种方向。I.6、III.10 的参考序要求最优，II.9–11 允许一般参考序。\\
+\rowcolor{mist} $P_i,H_v(i)$ & 给定同一排列，$P_i$ 数收点在前 $i$ 位的全部初逆边，$H_v(i)$ 数其中接触 $v$ 的边。下标零时均为零。\\
+$F(J),F_j$ & $F(J)=\beta(G[J])+e(V\setminus J,J)$，$e(X,Y)$ 数从 $X$ 指向 $Y$ 的边。$F_j=\min_{|J|=j}F(J)$。单独选集时内部可重排。\\
+\rowcolor{mist} $\Omega(G)$ & $\min_\pi\max_{0\le j\le n}\{3P_j(\pi)+2(n-j)\}$。II.7 对所有长度只取一个排列。\\
+$\alpha(G),g,g_j$ & 最大传递诱导子图阶数，整数 $g=t_A+\delta_n-n$，以及 II.7 后由最小的 $j$ 个入度算出的跨界费。\\
+\rowcolor{mist} $W,W_*,Q$ & $W$ 是满足 (II.2) 的非负整数预算，$W_*$ 是连排列一同优化后的最小预算。$Q=\max_j(F_j-2j/3)$ 允许逐项换序。III.1 比较这两个量。\\
+$Z,O,P_{zw}$ & III.5 中 $Z$ 是特殊点集，$O$ 是普通点集。$P_{zw}$ 数阻断从 $z$ 去 $w$ 的三步走法所需的普通边操作下界。\\
+\rowcolor{mist} $D,\mathcal U,R,\mathcal W$ & 模块四的 $D$ 是正在检验的天数，须区分指定点和整图阈值。IV.14 的三个集合是首夜落点、原树第三晨落点、换序后第三晨落点，与 $U,W$ 无关。\\
+\end{longtable}\endgroup
+局部证明中的参数只在本节定义域内使用。例如 II.5、IV.2 以 $\mathcal N$ 表示当晨局部出邻，III.9 以 $\mathcal P$ 表示积压量。模块一中的局部任务数与操作余量用 $\mathsf Q,\mathsf W$。附录的归一化天数写成 $\widehat U$，原式的局部余量改记 $\sigma$。源码及旧证书中的点号可以从零起，正文样本表一律从 1 起。图号、点号与二进制编码须按复核索引转换。\par
+\topic{哪些结论能直接调用}
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.24\dimexpr\linewidth-6\tabcolsep\relax}L{0.32\dimexpr\linewidth-6\tabcolsep\relax}L{0.44\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 证据标记 & \color{white}\bfseries 正文提供什么 & \color{white}\bfseries 复用前应核对什么\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 证据标记 & \color{white}\bfseries 正文提供什么 & \color{white}\bfseries 复用前应核对什么\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+【纯数学自洽】 & 本报告给出证明，必要时调用文内已证明的数学结论。 & 逐项核前提、剩余天数与合法操作。\\
+\rowcolor{mist} 【依赖旧稿接口】 & 陈述已知定理和推导要点，并给出原章页与公式号。 & 恢复省略的旧引理或长估计。原件定位见审计章。\\
+【计算机辅助证明】 & 手证划定有限输入或建立从有限核到任意阶的逻辑，证书处理明确的子命题。 & 核脚本、数据、状态含义和数学归约。此标记也用于实质依赖前述证书的结论。\\
+\rowcolor{mist} 【依赖外部计算机证书】 & 已复核有限化逻辑，数值依赖合作者列出的程序与数据。 & 外部包未在我方环境重跑。只在标注的阶数和子结论上使用。\\
+【有限实验现象】 & 报告具体构造上的观测及已验证方向。 & 只对列出的输入负责，未决方向不能由超时推断。\\
+\end{longtable}\endgroup
+\topic{版本演进与淘汰对照表}
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.25\dimexpr\linewidth-4\tabcolsep\relax}L{0.75\dimexpr\linewidth-4\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 历史版本 & \color{white}\bfseries 本报告采用的结论与替代原因\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 历史版本 & \color{white}\bfseries 本报告采用的结论与替代原因\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+在线延误 6 天 & II.2 给出 3 天及紧例。紧性限于抽象禁点模型。\\
+\rowcolor{mist} 调度余量 $+20,+10$ & II.3–4 分别保留一般序 $+5$、最少逆边序 $+2$，需满足同一排列的混合条件。\\
+$O(n^{2/3})$ 分批流 & II.1 对静态问题给出精确充要条件。II.5 把单前缀误差降到常数，II.7 给出共同排列，II.9–11 处理稳定转移。\\
+\rowcolor{mist} 旧一般界 $50n/141$ 的首项 & III.11 以正式附录 AC–AQ 的 $59n/168+O(\sqrt n)$ 为准。\\
+$1/57$ 余量草稿 & 未完成最终核验，排除在本报告的证明链、复现结果与参数选择之外。\\
+\rowcolor{mist} 外部一般界与调度 & $7n/12$、$19n/39$、$2n/5+O(\sqrt n)$ 以及早期排班、批处理和 $\beta\le2$ 策略由 III.11、II.1–4、I.7 覆盖。\\
+外部小阶检验 & 不并入四至九城全表和九城内 $C_A=C_B$ 核验。采用 IV.5 的我方记录，I.8 所需单个外部终叶单列。\\
+\end{longtable}\endgroup
+原始文件只作证据存档。若其中存在同一结果的早期表述，正文只按本表所指的版本调用。下文先证明能独立解决的图族，再说明哪些障碍仍阻止把这些证明推广到一般图。\par
