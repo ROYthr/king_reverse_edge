@@ -1,0 +1,63 @@
+\callout{\strong{下一阶段的首要问题}\quad II.7 已经给出一个同时控制所有前缀总量的排列。II.8 说明在这条序上至多有一个点过载。先判断能否消除这个过载并保留全部期限，再决定是否需要按对局改序。本章只陈述已有推论、待证接口和停止条件。}
+\topic{路线 A　共同排列解决了哪一步}
+假设有固定 $\rho>0$ 和任意大的图使 $t_B-t_A\ge(1/3+\rho)n$。由 III.10 的显式段及 II.8，足够大时 $\beta<12n$、$U<3n/5$。由 I.1 知 $U\ge0$。取达到 $\Omega(G)$ 的任意排列 $\pi_\Omega$，记 $W_0=\lceil U+1/3\rceil$。II.7–8 已给出\par
+\eqline{P_j(\pi_\Omega)\le U+2j/3+2/3\quad(0\le j\le n),\qquad
+ \left|\{v:\exists j,\ 3H_v(j)/2>W_0+j\}\right|=1.}{}
+后式中的存在性只对上述假想图列成立，若没有过载，II.8 直接给常数误差。这里至多一个点违反单点期限，其他点仍可能各有线性多条逆边。把该点移走会改变其余点的任务、位置与混合条件。在整个 $U<3n/5$ 区间，单凭 $j\le n$ 不能统一保证 II.8 末插证明所需的 $j\le2(W_0+j)/3$，也不能照搬 $5d/2>N+q$。这正是唯一过载留下的缺口。\par
+\strong{三种最优序。} $\pi_\Omega$ 最小化最坏前缀总量修正。最少逆边序只最小化 $P_n$。实现 $W_*$ 的序还要支付单点和混合期限。三种最优性之间没有自动的替换规则。III.1 的双星族给出 $W_*-Q=\Theta(n)$，而 $Q\le(\Omega-2n)/3\le U+2/3$。这组不等式没有给出 $W_*-U$ 的正下界。III.2 说明该族的实际返程代价可以弥补缺口。III.8 解决删一点后余序同时具有 $O(n)$ 条逆边和 $o(n)$ 最大逆度的博弈问题，未断言存在满足全部静态期限的排列。\par
+\minor{用阶梯选点明确误差的量词}
+在一条达到 $\beta$ 的序中，将每点逆度除以 $n$，按非增序记为 $a_1,\ldots,a_n$，则 $\sum a_i=2\beta/n<24$。给定精度 $\epsilon>0$，先固定整数 $K>48/\epsilon$，再取 $n>2^K$。对 $m=2^\ell$、$1\le\ell\le K$，区间 $(m/2,m]$ 互不相交，故至少一个 $m$ 满足\par
+\eqline{m a_{m+1}\le 2\sum_{m/2<r\le m} a_r <48/K<\epsilon.}{}
+取逆度最大的 $m$ 点为 $Z$，普通点为 $O$，$N=n-m$，$\theta=a_{m+1}$。限制到 $O$ 的参考序最大普通逆度 $D_0\le\theta n$。于是 $m\theta<\epsilon$，且对固定精度有 $m^2/n\le4^K/n\to0$。先令 $n$ 大，再令精度趋零。固定一个阈值只保证星心个数乘阈值有界，不能把这项丢掉。若误差含 $m^2\theta$ 或未知的随 $m$ 增长的系数，还须另证一致控制。\par
+\minor{两条普通序各能保留什么}
+令 $\sigma=\pi_\Omega|_O$，另令 $\pi_O$ 为余图任一最少逆边序。由 II.9–10，置 $B=\lfloor(3+\sqrt2)D_0\rfloor$，则 $\pi_O$ 的最大普通逆度 $d\le B$，记 $L=B+d$。上标 $O,G$ 表示在哪张图上计费。对所有 $0\le i\le N$ 同时有\par
+\eqline{\begin{aligned}
+ P^O_i(\sigma)&\le P^G_{i+m}(\pi_\Omega)\le U+2(i+m)/3+2/3,\\
+ P^O_i(\pi_O)&\le F^O_{\min(N,i+L)}\le U+2(i+L+m)/3+2/3.
+\end{aligned}}{A.1}
+第一行只需删点，前 $i$ 个普通点收到的普通逆边都已在原序前 $i+m$ 位计入。第二行先用 II.10，再以第一行的序作比较。原有逐前缀拼接步骤可省，且全图连删点都不需要。限制序 $\sigma$ 却未必有小逆度。为兼得小逆度，第二行仍要付稳定分隔损失。若要和 $S$ 比较，II.5 的另一半仍须保留。\par
+\minor{把要付的费用拆到同一个排列上}
+保留 $\pi_O$ 的相对次序，把 $Z$ 按某个次序插入，得 $\pi$。设全序前 $i$ 位含 $r_i$ 个普通点。沿用 II 的 $P_i,H_v(i)$，记 $A_i=P^O_{r_i}$，$C_i=P_i-A_i$。$C_i$ 包含全部已到期的星心关联任务，两个星心之间的任务也只算一次。每个普通点的全序逆度至多 $d+m$。把 (II.2) 的左侧超额合写为\par
+\eqline{\mathcal M(\pi)=\max_{v,\ 0\le i\le j\le n}\left\{\frac32H_v(j)-j,\quad P_i+H_v(j)-H_v(i)-\frac{i+2j}3\right\}.}{A.2}
+\strong{静态充分目标，待证。} 对上述图列构造同一排列，使\par
+\eqline{\mathcal M(\pi)\le U+\eta(\epsilon)n+o_{\epsilon}(n),\qquad \lim_{\epsilon\downarrow0}\eta(\epsilon)=0.}{A.3}
+向上取整并用 II.3 即得 $t_B\le n+U+\eta(\epsilon)n+o_{\epsilon}(n)$。先固定 $\epsilon$ 令 $n\to\infty$，再令 $\epsilon\downarrow0$，与固定的 $\rho$ 矛盾。最后用 I.2 补下界。插入后的全序未必最优，II.3 已足够。若允许重选任意排列，则目标可弱化为 $(W_*-U)_+=o(n)$。III.1 否定的是从 $Q$ 无损得到 $W_*$，并未否定这个弱化目标。\par
+\topic{路线 A 的三个接口与启动顺序}
+\label{qsA}
+\minor{A1　让各星心与普通前缀共用一次插位}
+记 $\mathcal E=\eta(\epsilon)n+o_{\epsilon}(n)$。以下三行要求同一组插位，所有指标同时满足。第一行取全部 $i$，后两行只取 $z\in Z$ 及 $0\le i\le j\le n$。\par
+\eqline{\begin{aligned}
+ A_i+C_i-i &\le U+\mathcal E,\\
+ \tfrac32 H_z(j)-j &\le U+\mathcal E,\\
+ \bigl(A_i+C_i-H_z(i)-i/3\bigr)+\bigl(H_z(j)-2j/3\bigr)&\le U+\mathcal E.
+\end{aligned}}{A.4}
+这是可直接检验的接口。若三行成立，普通点的单点式至多 $3(d+m)/2$。普通点的混合式等于第一行左边加 $H_v(j)-H_v(i)-2(j-i)/3$，至多再损失 $d+m$。所以 (A.4) 足以推出 (A.3)，仅须把 $O(\epsilon n+m)$ 吸入误差。反过来 (A.3) 直接包含三行。最后一行减去 $H_z(i)$ 至关重要，前缀已经支付过的本星任务不能重复计算。\par
+\strong{先攻的命题。} 给定普通序，试把每个候选插位的超额写成“首段任务集合与单星期限任务集合的并有多大”。若所有插位都失败且超额为线性量，需从这些失败见证中抽出可以在同一条 A 历史上依次强迫的任务，或能由同一返程下界同时覆盖的一组见证。仅对每个星心分别找到一个好位置，不能保证同一组插位的 $C_i$ 同时合格。若找到图列使每种余图最优序的所有插位都超出线性量，只能排除这类固定余序的证明。\par
+\minor{A2　在同一条 A 历史上把返程和余图重启接起来}
+III.5 的 (X1) 可以对 $m\ge2$ 的星心选取返程目标。对于 $z,w$，若去掉已有损失集 $X,Y$ 后无法保证三步到 $w$，则至少要支付 $P_{zw}(X,Y)$ 次普通边操作。它控制总数，未指定这些操作与 $A_i$ 中的任务重合多少。(A.1) 已使用全图 $U$，不能再从同一预算独立领取 (X1) 的返程费用。\par
+\strong{可以直接使用的重启式。} 固定 A 的最优保证策略及一条可达历史。第 $t$ 日操作后图为 $F_t$，当前位置能在当夜任选非空集合 $R$ 中的点作为次晨起点。记 $U_{\rm pass}(J)$ 为允许跳过并允许重翻、无兑现的 A 在图 $J$ 上的最坏起点值减 $2|J|/3$。则\par
+\eqline{U(G)\ge t-\frac{2(n-|R|)}3+U_{\rm pass}(F_t[R]).}{A.5}
+确实，罪犯先选余图最坏点，随后留在 $R$ 中，外部操作投影为跳过。局部判定日照计。若外面还有出路，真实对局只会继续。代入 $t_A(G)\ge t+2|R|/3+U_{\rm pass}(F_t[R])$ 即得。若只能经过若干夜才接近 $R$，须另证那时仍可自由选点，重启图也须随之更新。\par
+\strong{所缺的联合下界。} 针对 (A.4) 中一个混合见证 $(z,i,j)$，记其左边为 $M_{zij}$。一个充分的证明任务是找到返程历史、停止日 $t$ 和可选余集 $R$，使\par
+\eqline{M_{zij}\le t-\frac{2(n-|R|)}3+U_{\rm pass}(F_t[R])+\mathcal E.}{A.6}
+允许不同见证选择不同历史，但一个见证的两笔费用须在同一条历史上证明。第一行与单星行也需各自取得相应下界。II.7 已允许跳过，所以对 $J=F_t[R]$ 可直接用\par
+\eqline{U_{\rm pass}(J)\ge\frac{\Omega(J)-2|J|-2}{3}.}{}
+能省去的是重启后重新证明投影版前缀界这一步。还须给出可选的 $R$，并在已改动的 $J$ 中下界 $\Omega(J)$。不能把 $U_{\rm pass}$ 换成可能更大的原规则超额。\par
+\strong{核算的最小单位是一条边。} 设 $\mathcal D_t$ 是截至 $t$ 已动过的普通点对集，$\mathcal T_i$ 是 $A_i$ 对应的初始点对集。若一部分普通代价要留给重启，至少应剔除 $\mathcal T_i\cap\mathcal D_t$，并证明其余边在新图、新序下仍须支付。$|\mathcal D_t|\le D_{\rm ord}$，重翻计次与不同点对数不能互换。若使用 (X1) 中已抵扣的 $D_{\rm ord}$，还要逐项注明剩余可用量。只掌握两项各自的下界，最多可以先取较大者。\par
+\minor{A3　从局部见证回到一项可执行的策略}
+\strong{静态检验。} 固定特殊点次序，用非降整数 $0\le p_1\le\cdots\le p_m\le N$ 表示各星心之前的普通点数。首要任务是把 A2 提供的界变成同一组 $p_1,\ldots,p_m$ 满足的 (A.4)。对一个固定的 $z,j$，只需保留 $i\le j$ 中 $A_i+C_i-H_z(i)-i/3$ 的最大值及其取到位置。这样可以明确指出哪两个前缀要求彼此冲突。即使位置分别可行，也要检验换一个星心的插位后最大值是否改变。\par
+\strong{若静态方法失效。} 对每段 B 历史给出仍兼容的后继序与已付边清单。沿任何分支改序时，已付边不能要求翻回，已过自然日须从预算扣除。正式删除一个块时，人要在块外，且该块全胜剩余部分。禁点阻挡和判定日须有未用的备用操作。只有满足 III.9 的任务确定时刻、最大度与总例外数，才能调用其中的在线上界。逐条走法事后选择排列没有给出国王的一项在线策略。\par
+\minor{首批待验命题与停止条件}
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.2\dimexpr\linewidth-6\tabcolsep\relax}L{0.41\dimexpr\linewidth-6\tabcolsep\relax}L{0.39\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 先检验什么 & \color{white}\bfseries 需要的证据 & \color{white}\bfseries 失败时能排除什么\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 先检验什么 & \color{white}\bfseries 需要的证据 & \color{white}\bfseries 失败时能排除什么\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+一个指定星心 & 在 III.8 的余图条件下，先查固定 $\pi_O$ 的每个切口，再问能否对某条全序证明 (A.3)。 & 所有切口失败只淘汰这条余序。III.8 的博弈上界仍成立。\\
+\rowcolor{mist} 两个不同星心 & 两种先后均查，允许同一切口。比较 (A.4) 的超额、实际 $U$ 与 (X1) 的去重费用。 & 只和 $Q$ 或 $\Omega$ 比较不足以判伪。还须证明 $U$ 的上界。\\
+允许任意全序 & 寻找固定 $c>0$ 的图列，使所有排列均有 $\mathcal M(\pi)\ge U+cn$，或证某排列超额为 $o(n)$。 & 前者证明 $W_*-U=\Theta(n)$，应停止追求静态充分目标。它不否定动态策略或原猜想。\\
+\end{longtable}\endgroup
+这里 $W_*=O(n)$ 来自 $\beta<12n$ 与最少逆边序，故线性下界足够。先检验 $m=1,2$ 是为判定静态命题本身的强弱。只有查明固定余序、任意排列和在线博弈三个层次的差别后，才适合把 $m$ 放大到阶梯选出的范围。以上是下轮判定顺序，尚未开展新搜索。\par
+\topic{路线 B　换序归档备忘}
+\label{qsB}
+IV.1 仍给出充分归约。IV.17–19 已排除“真锁必带非出边型共同动作”、顶层前驱保证以及每个候选均可严格延拓。闭合的迁移关系可以按剩余天数验证已有策略，缺少能保证严格树存在的起步论证。B1、B2 均归档。图级 $s_B(G)=S(G)$ 与 $t_B(G)\le S(G)$ 保持开放。若将来重启，须另有能从出边型动作或独立策略出发的理由。\par

@@ -1,0 +1,38 @@
+\strong{最重要的变化是排列的量词。} v1 的单前缀界允许逐项换序。现在一条序同时控制全部前缀的总任务数，且按下述预算至多有一个点过载。一般上界仍为 $59n/168+O(\sqrt n)$。全图渐近等式与精确猜想均开放。\par
+\topic{01　共同排列给出了什么}
+合作者的第十一节与补充一给出两项纯数学结论。II.6–7 重建了共同集合归纳，复核了删去一、两点后容易漏掉的第零前缀。免费等待只计翻边，允许跳过的 A 仍逐日计时。两者分别满足\par
+\eqline{P_{\rm wait}=\beta,\qquad t_A\ge t_A^{\rm pass}\ge\beta+1,\qquad 3t_A^{\rm pass}\ge\Omega-2.}{}
+取 $U=t_A-2n/3$。使 $\max_j\{3P_j+2(n-j)\}$ 最小的任一排列，都同时满足 $P_j\le U+2j/3+2/3$。其中 $P_j$ 数收点落在前 $j$ 位的逆边，$H_v(j)$ 数其中接触 $v$ 的边。\par
+\strong{我方推论 II.8。} 取 $W_0=\lceil U+1/3\rceil$。混合条件在 $i\ge1$ 时自动成立，$i=0$ 交给单点条件。若有 $j$ 使 $3H_v(j)/2>W_0+j$，就称 $v$ 过载。两点关联任务至多重一条，故过载点至多一个。结合 II.3，对 $n\ge64$ 有下表两项结论，均无须假设 $D_0=o(n)$。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{L{0.33\dimexpr\linewidth-6\tabcolsep\relax}L{0.28\dimexpr\linewidth-6\tabcolsep\relax}L{0.39\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 共同排列或预算的条件 & \color{white}\bfseries 得到的差值上界 & \color{white}\bfseries 证明中的关键一步\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 共同排列或预算的条件 & \color{white}\bfseries 得到的差值上界 & \color{white}\bfseries 证明中的关键一步\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+存在无过载的共同排列 & $\lfloor n/3\rfloor+6$ & 同一序直接取预算 $W_0$。\\
+\rowcolor{mist} $U\ge3n/5$ & $\lfloor n/3\rfloor+8$ & 有过载时将该点移至末位，预算增加二。\\
+\end{longtable}\endgroup
+\topic{02　反例筛选有何变化}
+合订本给出 $t_B-t_A\le\alpha(G)+\lfloor(n-1)/4\rfloor+1$，其中 $\alpha$ 是最大传递子图阶数。令 $\delta_n=\lfloor(n-1)/3\rfloor$、$g=t_A+\delta_n-n$。III.10 把外部 $17n$ 截断与我方调度条件对接，得到\par
+\eqline{n\ge10,\quad g\ge11n\quad\Longrightarrow\quad t_B-t_A\le\delta_n.}{}
+10–42 城用传递子图界，43–63 城单独核对备用操作，64 城起直接用 II.3。任何反例必有 $\beta<12n$，在标号点对独立等概率定向时，反例比例至多 $2^{-n^2/2+O(n\log n)}$。这两项不依赖外部计算。至少含一个九点或更大强连通分量的必要条件另依赖 I.15。\par
+\strong{查阅顺序。} 报告 PDF 第 70–74 页为共同排列与常数界，第 97–99 页为反例筛选，第 130–133 页为证据分账，第 134–137 页为待证接口。页序含封面。\par
+\clearpage
+\topic{03　低阶补全与外部计算的边界}
+外部来源统一为《竞赛图追逃博弈-解答与进展合订本》67 页版。下表页码按该 PDF 首页起算。两组外部程序和数据未随附件提供，均未在我方环境重跑。报告已把有限输入、归约和恢复原图的证明分开列明。\par
+\par\Needspace{5\baselineskip}\begingroup\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.19}\fontsize{9.6}{13.2}\selectfont\begin{longtable}{M{0.14\dimexpr\linewidth-6\tabcolsep\relax}L{0.32\dimexpr\linewidth-6\tabcolsep\relax}L{0.54\dimexpr\linewidth-6\tabcolsep\relax}}
+\rowcolor{head} \color{white}\bfseries 正文 & \color{white}\bfseries 采用的范围与结论 & \color{white}\bfseries 来源与证据边界\\
+\endfirsthead
+\rowcolor{head} \color{white}\bfseries 正文 & \color{white}\bfseries 采用的范围与结论 & \color{white}\bfseries 来源与证据边界\\
+\endhead\arrayrulecolor{rulecolor}\bottomrule\endfoot
+I.4 & 最短层推广到 $n\ge4$。 & 整除用 I.3，其余 4–9 城用 IV.5，十城起复核外部第 33–38 页，补五城段的预修与防重翻。\\
+\rowcolor{mist} I.8 & $\beta\le3$ 推广到 $n\ge4$。 & 仅 11–47 城且 $\beta=3$ 依赖外部证书，见第 29–30、39–41 页。其余有我方证据。\\
+I.14 & 两列交错族及奇数阶正则循环图。 & 第 22–25 页。交错族保留入度、列长和同余条件。奇循环小阶另用 IV.5。\\
+\rowcolor{mist} I.15 & 任意多个强连通分量，每个至多八城。 & 第 62–67 页。任意多组的拼接已复核，局部数据依赖外部 \src{scc8} 证书。\\
+\end{longtable}\endgroup
+\topic{04　统一记号、证明与核验记录}
+编号结论从 48 条增至 56 条。新增 I.14–15、II.6–8、IV.17–19。旧 II.6–8 顺延为 II.9–11。全局排列值用 $\Omega$，调度预算用 $W$，分量计分用 $\widetilde S,\widetilde D$。外部必翻的兑现规则与允许跳过的 $S$ 分列。\par
+I.12 的未动边无环性接 II.5，III.7 的兑现余量接 IV.1。I.1 汇集出度记账，IV.4 复用 III.7 的三夜循环。I.13 改为第三夜去胜者，第四晨已在该点。仅 III.9–11 的部分长证明保留旧稿接口。索引第 1.4 节区分我方自研、外部数学复核与外部证书，第 8 节独列 B1。\par
+\topic{05　路线 B 封存，路线 A 待审定}
+\strong{B1、B2 归档。} 最高出度档有前驱则无真锁。仅有出边型共同动作的有前驱最坏点至多三个，取等成环。五点核接任意传递尾否定第一层，十、十一城强连通无克隆例否定顶层保证。232 张非对称图中 189 张证得图级等号，43 张未决。没有已证图级反例。逐动作严格延拓已否，存在性版本和图级 $s_B=S$、$t_B\le S$ 仍开放。\par
+\strong{下一轮先判断静态目标。} 在 $m=1,2$ 时分开检验固定余序与任意全序。双星例已有 $W_*-Q=\Theta(n)$，尚不能推出 $W_*-U=\Theta(n)$。推广时用阶梯选点控制 $m\epsilon$ 型损失，并在同一历史上给返程和重启费用去重。本轮没有启动新攻关或新增搜图。\par

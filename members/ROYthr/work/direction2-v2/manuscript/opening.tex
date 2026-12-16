@@ -1,0 +1,63 @@
+\hypersetup{pageanchor=false}
+\begin{titlepage}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[head] (current page.north west) rectangle ([yshift=-106mm]current page.north east);
+\fill[sea] ([yshift=-106mm]current page.north west) rectangle ([yshift=-108mm]current page.north east);
+\begin{scope}[shift={([xshift=-33mm,yshift=-55mm]current page.north east)},scale=1.1]
+\foreach \i in {0,...,6} {\coordinate (n\i) at ({90-360*\i/7}:2.1);}
+\foreach \i in {0,...,6} {\foreach \j in {1,2,3}{\pgfmathtruncatemacro{\vtx}{mod(\i+\j,7)}\draw[white!35!head,-{Stealth[length=1.6mm]},shorten >=3pt,shorten <=3pt] (n\i)--(n\vtx);}}
+\foreach \i/\j in {0/2,2/4,4/0}{\draw[white!65!sea,thick,-{Stealth[length=2.2mm]},shorten >=3pt,shorten <=3pt] (n\i)--(n\j);}
+\foreach \i in {0,...,6}{\fill[white] (n\i) circle (2.1pt);}
+\end{scope}\end{tikzpicture}
+\vspace*{1mm}{\color{white}\sffamily\large 组合博弈\quad /\quad 竞赛图\quad /\quad 方向二}\par
+\vspace{16mm}{\color{white}\sffamily\bfseries\fontsize{32}{40}\selectfont 国王翻边问题}\par
+\vspace{3mm}{\color{white}\sffamily\fontsize{18}{24}\selectfont 重复翻边最多能省多少天？}\par
+\vspace{8mm}{\color{white}\sffamily\large 阶段性研究总报告\quad v2 统一底座版}\par
+\vspace{29mm}
+{\color{sea}\sffamily\bfseries\large 当前已证范围}\par
+\vspace{2mm}
+{\color{head}\fontsize{17}{26}\selectfont\[\left\lfloor\frac{n-1}{3}\right\rfloor\ \le\ \Delta(n)\ \le\ \frac{59}{168}n+O(\sqrt n)\]}
+\noindent\begin{minipage}{.94\linewidth}\large\setlength{\baselineskip}{21pt}
+传递图达到下界。全局共同排列同时控制所有前缀的总任务数，至多一个点过载。若 $n\ge10$ 且 $t_A+\delta_n-n\ge11n$，则逐图精确上界成立。一般图的等式仍待证明。\end{minipage}\par
+\vspace{11mm}{\color{rulecolor}\rule{\linewidth}{.7pt}}\par
+\vspace{3mm}{\sffamily\color{head}\large
+\textbf{I}\enspace 精确分层与特殊图族\hfill \textbf{II}\enspace 共同排列与三日调度\par\vspace{3mm}
+\textbf{III}\enspace 多星结构与一般上界\hfill \textbf{IV}\enspace 兑现比较与策略转换\par}
+\vfill{\color{slate}\sffamily 2026 年 12 月 16 日\hfill 证明、验证索引与下一阶段问题清单}\par
+\end{titlepage}
+\hypersetup{pageanchor=true}\pagenumbering{arabic}
+\renewcommand{\runningtitle}{定理依赖总览}
+\section{定理依赖总览}
+固定同一张初图，分别计算两种规则下最坏起点的保证天数，再相减。左侧追踪天数和逆边，右侧追踪出度兑现。实线表示已有推导，虚线表示仍需要的桥接命题。框内编号对应正文书签。
+\par\vspace{3mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.style={font=\small,align=center}, box/.style={rounded corners=2pt,fill=mist,draw=rulecolor,text width=68mm,minimum height=18mm,inner sep=2mm}, top/.style={box,fill=head,text=white,draw=head,text width=136mm}, aim/.style={box,draw=ochre,fill=cream,text=ochre}, done/.style={box,draw=sea,fill=pale}, go/.style={-{Stealth[length=2mm]},draw=sea,semithick},ask/.style={go,draw=ochre,dashed}]
+\node[top] (base) at (0,0) {\textbf{I.1\quad 分轮下界}\qquad $t_A\ge\lceil2n/3\rceil$\qquad $t_B\ge n-\nu$\\自由起点、诱导子图与未动三角形};
+\node[box] (left) at (-40,-26) {\textbf{I.2--I.15\quad 逐图精确上界}\\最短层、少逆边、交错族与小分量};
+\node[box] (right) at (40,-26) {\textbf{IV.1\quad 兑现归约}\\$S(G)\le t_A(G)+\delta_n$};
+\node[box] (stat) at (-40,-52) {\textbf{II.1--II.11\quad 排列转化为策略}\\共同排列 $\Omega$、单点过载、稳定分隔};
+\node[box] (cash) at (40,-52) {\textbf{IV.2--IV.5\quad 局部兑现}\\多环、扩展折扣与小阶比较};
+\node[box] (many) at (-40,-78) {\textbf{III.1--III.7\quad 多个高逆度点}\\双星障碍、返程式 (X1)、已解多星族};
+\node[box] (lock) at (40,-78) {\textbf{IV.6--IV.13\quad 补偿}\\共同端点、双尾比较与两族扩张};
+\node[done] (asym) at (-40,-104) {\textbf{III.8--III.11\quad 渐近结论}\\显式截断、条件渐近界与一般上界};
+\node[done] (adj) at (40,-104) {\textbf{IV.14--IV.19\quad 策略转换}\\入边换序、状态合并与反例};
+\node[aim] (aa) at (-40,-133) {\textbf{主攻 A\quad 单点过载与多星返程}\\改序后能否同时守住各项期限？};
+\node[aim] (bb) at (40,-133) {\textbf{归档 B1、B2\quad 图级比较仍开放}\\$s_B=S$ 或 $t_B\le S$ 能否成立？};
+\node[aim] (at) at (-40,-159) {$\Delta(n)=n/3+o(n)$};
+\node[aim] (bt) at (40,-159) {$\Delta(n)=\delta_n$};
+\draw[go] (base.south -| left.north)--(left.north);\draw[go] (base.south -| right.north)--(right.north);
+\draw[go] (base.west)--(-78,0)|-(stat.west);\draw[go] (stat)--(many);\draw[go] (stat.west)--(-78,-52)|-(asym.west);\draw[go] (left.east)--(0,-26)|-(asym.east);
+\draw[go] (stat.north)--(left.south);\draw[go] (base.east)--(78,0)|-(cash.east);\draw[go] (cash)--(lock);\draw[go] (lock)--(adj);
+\draw[ask] (many.west)--(-80,-78)|-(aa.west);\draw[ask] (asym)--(aa);\draw[ask] (adj)--(bb);\draw[ask] (aa)--(at);\draw[ask] (bb)--(bt);\draw[go] (right.east)--(80,-26)|-(bt.east);
+\end{tikzpicture}\end{center}
+\small\textbf{如何读图}\quad 模块三的一般界沿用原证明附录，并不要求先解决多星融合。右侧从 IV.1 到精确目标的实线只提供最后一步不等式，仍需图级比较。I.8 的部分小阶和 I.15 另需外部计算机证书。两项等式的下界都来自 I.2。\par
+\normalsize\bodyfont
+\clearpage\renewcommand{\runningtitle}{目录}
+\begingroup\fontsize{9.45}{12.35}\selectfont\setlength{\parskip}{0pt}\tableofcontents
+\vfill
+\callout{\strong{按问题跳转}\quad 点击下列编号可直接打开证明。\par
+最短层与相邻层\quad \jumpto{I.4}\quad\jumpto{I.13}\hfill 共同排列与转移\quad\jumpto{II.7}\quad\jumpto{II.8}\quad\jumpto{II.11}\par
+多目标返程与一般界\quad\jumpto{III.5}\quad\jumpto{III.11}\hfill 逐图样本\quad\jumpto{IV.7}\quad\jumpto{IV.10}\par
+锁边与判伪\quad \jumpto{IV.14}\quad\jumpto{IV.15}\quad\jumpto{IV.18}\hfill \hyperref[qsA]{路线 A}\quad\hyperref[qsB]{归档备忘}}
+\endgroup
+\parttitle{问题与记号}{问题、标准记号与结论边界}\input{intro}
