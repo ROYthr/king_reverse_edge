@@ -21,6 +21,16 @@
 - **检查数据**　可直接查看 [31 张图的对照表](work/direction2/verification/roots.csv)、[重放记录](work/direction2/verification/run.txt)和[六包校验值](work/direction2/verification/originals.sha256)。大文件按需下载，阅读和编译无需证据包。
 - **重放证书**　将源包和证据包解压到同一空目录，保留 `archives/` 内六个 ZIP。进入解压出的 `verification/` 目录，用 Python 3.10 或更高版本运行 `python audit.py ../archives --replay`。程序会重写该目录的 `roots.csv`。应看到 11 个 `>>>` 标记和 `ALL REQUESTED CHECKS PASSED`。这一步只重放已有检查，未覆盖从头枚举和全部 C++ 下界。
 
+## 方向二阶段性总报告 · 38 页整理稿
+
+[阅读整理稿](outputs/国王翻边问题-方向二阶段性总报告.pdf) · [单文件 LaTeX 源稿](outputs/国王翻边问题-方向二阶段性总报告.tex) · [32 项验证索引](outputs/国王翻边问题-统一验证索引.csv) · [31 例对照表](outputs/国王翻边问题-31例对照.csv) · [完整复核资料包（54.7 MiB）](outputs/国王翻边问题-阶段报告与复核资料.zip)
+
+这份独立整理稿按四个模块汇总研究进展。第 2–4 页列出定理依赖和符号，第 27–31 页对照十城样本，第 34–38 页列出待证问题。引用时请注明版本和页码。
+
+**一般上界的证据范围**　[v2 变更摘要](outputs/king-direction2-v2-changes.md)沿用 $59n/168+O(\sqrt n)$。整理稿中的 $20n/57+O(\sqrt n)$ 来自阶段记录，仍待正式复核，详见验证索引 G0。
+
+解压资料包后，在包的根目录依次运行 `python -B check_files.py` 和 `python -B audit/reconcile.py`，可检查 104 个文件的校验值及 31 例的表间关系。验证索引中的路径均相对于解压目录。其余复核步骤见包内 `README.md`。
+
 ## 各阶段报告
 
 每行给出成稿和可编辑的证明源码。复核程序与对应的 TeX 文件放在同一主题目录中。[压缩包](outputs/)保留了各阶段发布时的文件组合。

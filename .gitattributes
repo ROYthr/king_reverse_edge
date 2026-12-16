@@ -7,3 +7,6 @@
 *.bin binary
 *.keys binary
 *.vals binary
+# 保留复核包中两份原始 CSV 的换行，便于逐字节校验。
+members/ROYthr/outputs/国王翻边问题-31例对照.csv -text
+members/ROYthr/outputs/国王翻边问题-统一验证索引.csv -text
